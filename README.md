@@ -38,11 +38,37 @@ a real-time OS, with measured latency and jitter.
 ## Build & run
 
 Prerequisites: QNX SDP 8.0 (non-commercial licence), the official QEMU Quick
-Start image, ncnn, CMake, Ninja.
+Start image, ncnn, CMake >= 3.13, Ninja.
+
+### 1. Cross-compile ncnn for QNX x86_64
+
+The upstream ncnn tree ships a QNX toolchain file for aarch64 only. This repo
+adds `toolchains/x86_64-qnx.toolchain.cmake` (same file, adapted to x86_64) so
+it matches the official QEMU Quick Start image, which is x86_64.
+
+```bat
+:: run from a cmd.exe shell, from this repo's root
+call C:\Users\Alpha\qnx800\qnxsdp-env.bat
+set "PATH=D:\anaconda\Scripts;D:\msys64\ucrt64\bin;%PATH%"
+
+git clone --depth 1 https://github.com/Tencent/ncnn.git
+cmake -S ncnn -B ncnn/build-qnx-x86_64 -G Ninja ^
+  -DCMAKE_BUILD_TYPE=Release ^
+  -DCMAKE_TOOLCHAIN_FILE=%CD%\toolchains\x86_64-qnx.toolchain.cmake ^
+  -DNCNN_BUILD_TOOLS=OFF -DNCNN_BUILD_EXAMPLES=OFF ^
+  -DNCNN_BUILD_BENCHMARK=OFF -DNCNN_BUILD_TESTS=OFF ^
+  -DNCNN_VULKAN=OFF -DNCNN_OPENMP=OFF -DNCNN_SHARED_LIB=OFF
+cmake --build ncnn/build-qnx-x86_64 -j 8
+:: result: ncnn/build-qnx-x86_64/src/libncnn.a
+```
+
+The build above was verified on 2026-12-07: it produces an ELF64 x86-64
+`libncnn.a` with QNX SDP 8.0's `x86_64-pc-nto-qnx8.0.0-g++` (GNU 12.2.0).
+
+### 2. Run inside the QEMU image
 
 ```text
-[待填：QNX x86_64 toolchain file + cmake build commands — filled in after the
-        ncnn cross-build passes on QNX/QEMU]
+[待填：从 QEMU 里启动程序、加载模型、看到推理输出的具体步骤 — 12-10 端到端跑通后补]
 ```
 
 ## Results (fill in only after measuring)
