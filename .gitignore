@@ -1,0 +1,21 @@
+# build outputs
+build/
+out/
+*.o
+*.a
+*.so
+*.exe
+
+# ncnn model files
+*.param
+*.bin
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# qemu image artifacts (do not commit)
+*.vmdk
+ifs.bin
+disk-qemu
