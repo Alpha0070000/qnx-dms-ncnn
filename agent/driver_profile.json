@@ -1,0 +1,50 @@
+{
+  "synthetic": true,
+  "driver_id": "demo-driver",
+  "history_seed": 487,
+  "history_days": 14,
+  "trip_count": 28,
+  "blink_baseline_bpm": 13.9518,
+  "blink_baseline_source": "synthetic rested samples",
+  "ear_baseline_mean": 0.308301,
+  "ear_baseline_source": {
+    "kind": "measured open-eye rows in the QNX replay clip",
+    "file": "demo_events.jsonl",
+    "sha256": "d6ac15363968fc971f4c8cd3217441031a4debe5470f9755495cabfcf1782dd3",
+    "open_samples": 46
+  },
+  "baseline_fatigue_onset_min": 149.835,
+  "context_advance_min": {
+    "night_or_dark": 59.636,
+    "hot_cabin": 12.8356,
+    "city": -55.9169
+  },
+  "hot_above_c": 26.0,
+  "night_hours": [
+    20,
+    6
+  ],
+  "vulnerable_scenarios": [
+    {
+      "night_or_dark": true,
+      "hot_cabin": true,
+      "road": "highway",
+      "mean_observed_onset_min": 79.1,
+      "trips": 4
+    },
+    {
+      "night_or_dark": true,
+      "hot_cabin": false,
+      "road": "highway",
+      "mean_observed_onset_min": 89.69,
+      "trips": 3
+    },
+    {
+      "night_or_dark": true,
+      "hot_cabin": true,
+      "road": "city",
+      "mean_observed_onset_min": 131.79,
+      "trips": 3
+    }
+  ]
+}

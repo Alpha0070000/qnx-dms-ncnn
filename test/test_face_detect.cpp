@@ -87,10 +87,6 @@ int main(int argc, char** argv)
         printf("avg_latency_ms = %.3f (over %d runs)\n", total_ms / runs, runs);
         fflush(stdout);
 
-        // KNOWN EXIT-STAGE ISSUE: ncnn::Mat destructor for extractor output
-        // aborts on QNX 8.0. All results are flushed; _exit(0) skips the
-        // aborting destructors. Detection results are unaffected.
-        fflush(stderr);
-        _exit(0);
+        return 0;
     }
 }

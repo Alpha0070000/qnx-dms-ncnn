@@ -282,9 +282,8 @@ int main(int argc, char** argv)
 
     ncnn::Net face_net, landmark_net;
     if (!load_dms_net(face_net, argv[1], argv[2]) || !load_dms_net(landmark_net, argv[3], argv[4]))
-        finish_dms(1);
-    // Reuse extracted Mats across frames as in the RFB smoke test. Keep
-    // the final outputs alive until finish_dms to bypass QNX teardown.
+        return 1;
+    // Reuse extracted Mats across frames and release them before the nets.
     ncnn::Mat scores, boxes, landmarks;
-    finish_dms(run(face_net, landmark_net, argv[5], argv[6], scores, boxes, landmarks, calibrated_threshold));
+    return run(face_net, landmark_net, argv[5], argv[6], scores, boxes, landmarks, calibrated_threshold);
 }

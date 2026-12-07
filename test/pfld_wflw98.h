@@ -86,12 +86,3 @@ inline bool predict_landmarks(const ncnn::Net& net, const unsigned char* pixels,
     }
     return true;
 }
-
-[[noreturn]] inline void finish_dms(int code)
-{
-    // Keep ncnn outputs scoped to each inference. Skip final Net cleanup on
-    // QNX, where the existing standalone tests observed a teardown abort.
-    fflush(stdout);
-    fflush(stderr);
-    _exit(code);
-}

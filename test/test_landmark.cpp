@@ -33,7 +33,7 @@ int main(int argc, char** argv)
     if (!load_dms_net(net, argv[1], argv[2]) || !predict_landmarks(net, pixels.data(), face, points, output))
     {
         fprintf(stderr, "PFLD inference failed\n");
-        finish_dms(1);
+        return 1;
     }
 
     printf("image_size = 320x240\nface_box = [%.2f, %.2f, %.2f, %.2f]\n",
@@ -51,5 +51,5 @@ int main(int argc, char** argv)
     }
     printf("ear_right = %.6f\near_left = %.6f\n",
            eye_aspect_ratio(points, right_eye), eye_aspect_ratio(points, left_eye));
-    finish_dms(0);
+    return 0;
 }

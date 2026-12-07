@@ -59,7 +59,7 @@ same parent and an existing scalar build in ncnn/build-qnx-scalar, compile the t
 ~~~
 $ncnn = (Resolve-Path ../ncnn).Path
 $build = "$ncnn/build-qnx-scalar"
-foreach ($name in 'test_face_detect', 'test_landmark', 'dms_pipeline') {
+foreach ($name in 'test_face_detect', 'test_landmark', 'test_squeezenet', 'dms_pipeline') {
     & "$env:QNX_HOST/usr/bin/x86_64-pc-nto-qnx8.0.0-g++.exe" -std=gnu++11 -O2 "-I$ncnn/src" "-I$build/src" -o $name "test/$name.cpp" "$build/src/libncnn.a"
     if ($LASTEXITCODE) { throw "QNX build failed for $name" }
 }
@@ -159,6 +159,95 @@ jitter and any image motion. Both stage times include pre/postprocessing.
 - The 5 fps interval is 200 ms. Short blinks can fall between samples.
   The per-clip calibration uses the same clip as the result, so the
   demo does not estimate detection accuracy on new inputs.
+
+## Agent layer
+
+The host-side Python 3.10+ demo generates a synthetic driver's history,
+learns a profile, and replays the 52 QNX perception rows in timestamp order.
+The [input fixture](agent/demo_events.jsonl) contains measured telemetry from
+the Pexels clip above. The trip context, driver reply, service-area lookup,
+and cabin cooling are simulated. The end-of-trip safety report uses a
+deterministic template.
+
+Run from the repository root.
+
+~~~sh
+python agent/dms_agent.py --events agent/demo_events.jsonl --output-dir out/agent
+~~~
+
+The command generates trip_history.json, driver_profile.json and
+safety_report.txt, and prints the frame observations and tool calls.
+The repository includes the [generated profile](agent/driver_profile.json)
+and [full demo transcript](agent/demo_transcript.txt).
+
+### Driver profile
+
+Seed 487 generates two trips per day for 14 days (28 trips). Each trip has
+local departure time, duration, road type, cabin temperature, light level,
+rested blink rate, and fatigue onset with blink rate at that point. The
+generator starts from 150 minutes on a cool daytime highway trip. Night
+advances onset by 60 minutes, temperature above 26 °C by 12 minutes, and
+city driving delays onset by 55 minutes, with up to 3 minutes of noise.
+
+The profile marks the driver and history as synthetic. It reports the
+rested blink rate learned from the synthetic trips, mean EAR seeded from
+46 measured open-eye rows, the baseline onset, and the scenario estimates.
+Context advances are the mean matched-cell differences across the other
+factors. A negative advance means later onset. The learned baseline was
+149.84 minutes, with advances of 59.64 minutes at night and 12.84 minutes in
+a hot cabin, and a delay of 55.92 minutes in the city.
+
+### Risk score and interventions
+
+The four inputs are scaled to [0, 1].
+
+- **C** = clip(0.5 + (minutes driven − predicted onset) / 60). Predicted
+  onset is the learned baseline minus the sum of active context advances.
+  Night hours and dark lighting share one factor. Road and cabin temperature
+  select the other learned advances.
+- **B** = clip(abs(recent blink rate − personal baseline) / personal
+  baseline), using the trailing four seconds of observed eye time.
+- **E** = clip(positive change in closed-eye share / 0.5), comparing the
+  last 1.2 seconds with the preceding 1.2 seconds.
+- **M** = clip(1 − recent mean head_move / preceding mean head_move), using
+  the same windows. Unavailable estimates contribute zero.
+
+Total risk = 100 × (0.55C + 0.25B + 0.15E + 0.05M).
+The preventive gate uses 100 × (0.55C + 0.25B) and fires at 65. The demo starts
+at 100 minutes on a night highway trip with a 27 °C cabin, compared with
+77.36 minutes of learned onset. Frame 20 (4.00 s) crosses the preventive
+gate at 73.31. The simulated tools call voice_reminder, rest_stop_lookup and
+cabin_precool in that order. They report an 8.4 km service area and a
+25 °C cabin target.
+
+Frame 30 injects the driver's reply and puts escalation on a one-second
+hold while monitoring continues. Frame 31 reaches 0.40 seconds of closure.
+Frame 32 worsens to 0.60 seconds and overrides the hold, issuing a strong
+warning. A second sustained closure issues a warning on frame 42.
+The Agent returns to monitoring after at least 0.80 seconds of open eyes
+and a decline in closed-eye share. Observed recovery refers to improvement
+in the underlying replay after the simulated intervention. The 5 fps clip
+and four-second blink window are intended for demonstrating the policy.
+
+## Challenges
+
+Earlier builds retained _exit to bypass destructors. The older failure's
+GDB stack reached ncnn::fastFree through Mat::release and Mat::~Mat.
+In this SDK the qcc wrapper defines __unix__ and the direct C++ compiler
+used for the archive omits it. ncnn's inline allocator takes different
+branches: POSIX allocation/free versus manual alignment with a stored
+base pointer. A mismatch across the application and archive can hand
+the wrong base pointer to free. The prior installed headers also differed
+from the scalar build in generated configuration. The allocator mismatch
+is the supported explanation for the observed abort; the evidence
+localizes it to the application/library build boundary.
+
+The test programs now return normally. After rebuilding with the archive's
+direct compiler and matching headers, test_face_detect, test_landmark,
+test_squeezenet and dms_pipeline all returned 0 in the QNX 8.0 guest with
+normal cleanup. The 52 replay rows match the original output field for
+field with the same input and threshold. This exit verification leaves
+the perception algorithms and ncnn upstream sources as they were.
 
 ## Demo
 

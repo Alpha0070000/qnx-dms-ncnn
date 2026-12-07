@@ -6,7 +6,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include <unistd.h>
 #include <vector>
 
 static int read_raw_bgr(const char* path, unsigned char* buf, int size)
@@ -37,13 +36,6 @@ int main(int argc, char** argv)
         return -1;
     }
 
-    // KNOWN EXIT-STAGE ISSUE (QNX-specific ncnn runtime bug):
-    // The Mat returned by Extractor::extract() shares memory with the net's
-    // internal blob. Its destructor (refcount release) aborts on QNX 8.0.
-    // We keep inference Mats in a nested scope (this also avoids ncnn's
-    // "pool allocator destroyed too early" when clearing the net too soon),
-    // print everything, flush, then _exit(0) to skip the aborting destructors.
-    // Inference results are NOT affected: they are fully printed before _exit.
     {
         ncnn::Net net;
         net.opt.use_vulkan_compute = false;
@@ -110,9 +102,7 @@ int main(int argc, char** argv)
 
             double total_ms = (t1.tv_sec - t0.tv_sec) * 1000.0 + (t1.tv_nsec - t0.tv_nsec) / 1e6;
             printf("avg_latency_ms = %.3f (over %d runs)\n", total_ms / runs, runs);
-            fflush(stdout);
-            fflush(stderr);
-            _exit(0);
+            return 0;
         }
     }
 }
