@@ -1,39 +1,15 @@
 # Real-Time Driver Monitoring on QNX 8.0
 
-A compact edge-AI demo for the QNX Global Hackathon 2026, Automotive &
-Mobility track. It runs a lightweight driver-monitoring pipeline (face and
-eye state -> fatigue/distraction events) in real time on QNX 8.0 under QEMU,
-using ncnn for on-device inference.
+An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
+perception test processes a recorded image sequence in the QEMU Quick
+Start guest and writes per-frame JSONL. It uses UltraFace for face boxes and
+PFLD for eye landmarks, then derives eye closure, sampled blinks, and
+face-box center motion. Driver profiling and intervention are planned demo
+layers.
 
-## What it does
-
-- Host side: public face-image sequences plus a synthetic driving-context
-  stream (time, temperature, illumination, road type) and a synthetic 14-day
-  trip history for the driver-profiling layer.
-- On QNX 8.0 (QEMU): a real-time process runs a lightweight face/eye model
-  through ncnn, extracts blink rate, eye-closure duration, and head-motion
-  magnitude, and emits JSON events.
-- Layered design: perception -> driver profiling & risk prediction ->
-  closed-loop intervention (reminder -> warning + rest-area lookup -> stronger
-  intervention). The LLM only writes explanations and trip reports.
-- Measures inference latency on the real-time thread, because on a real-time
-  OS "it runs" is not enough -- it has to run on time.
-
-## Why QNX
-
-The perception and decision loop runs as real-time QNX processes: separate
-acquisition and inference threads, QNX message passing where it genuinely
-helps, and priority scheduling on the real-time path. The point of the demo
-is not the model alone; it is a quantized model running deterministically on
-a real-time OS, with measured latency and jitter.
-
-## Scope (deliberately small)
-
-- One camera stream, one lightweight model, one event/alert path. No extra
-  features.
-- QEMU only -- no hardware required.
-- ncnn already has upstream QNX support (aarch64); this project adapts and
-  applies it to x86_64 QNX SDP 8.0 on the official QEMU Quick Start image.
+The project adapts ncnn's existing QNX support to the x86_64 Quick Start
+image. Timing on the QEMU TCG validation setup measures this offline
+pipeline under software emulation.
 
 ## Build & run
 
@@ -51,31 +27,138 @@ it matches the official QEMU Quick Start image, which is x86_64.
 call C:\Users\Alpha\qnx800\qnxsdp-env.bat
 set "PATH=D:\anaconda\Scripts;D:\msys64\ucrt64\bin;%PATH%"
 
-git clone --depth 1 https://github.com/Tencent/ncnn.git
-cmake -S ncnn -B ncnn/build-qnx-x86_64 -G Ninja ^
+git clone https://github.com/Tencent/ncnn.git ../ncnn
+git -C ../ncnn checkout f8cd618ea92cf9247196b7383687491ac6e84b81
+cmake -S ../ncnn -B ../ncnn/build-qnx-scalar -G Ninja ^
   -DCMAKE_BUILD_TYPE=Release ^
   -DCMAKE_TOOLCHAIN_FILE=%CD%\toolchains\x86_64-qnx.toolchain.cmake ^
   -DNCNN_BUILD_TOOLS=OFF -DNCNN_BUILD_EXAMPLES=OFF ^
   -DNCNN_BUILD_BENCHMARK=OFF -DNCNN_BUILD_TESTS=OFF ^
-  -DNCNN_VULKAN=OFF -DNCNN_OPENMP=OFF -DNCNN_SHARED_LIB=OFF
-cmake --build ncnn/build-qnx-x86_64 -j 8
-:: result: ncnn/build-qnx-x86_64/src/libncnn.a
+  -DNCNN_VULKAN=OFF -DNCNN_OPENMP=OFF -DNCNN_SHARED_LIB=OFF ^
+  -DNCNN_AVX=OFF -DNCNN_AVX2=OFF -DNCNN_AVX512=OFF -DNCNN_FMA=OFF ^
+  -DNCNN_FMA4=OFF -DNCNN_XOP=OFF -DNCNN_F16C=OFF
+cmake --build ../ncnn/build-qnx-scalar -j 8
+:: result: ../ncnn/build-qnx-scalar/src/libncnn.a
 ```
 
 The build above was verified on 2026-12-07: it produces an ELF64 x86-64
 `libncnn.a` with QNX SDP 8.0's `x86_64-pc-nto-qnx8.0.0-g++` (GNU 12.2.0).
 
-### 2. Run inside the QEMU image
+### 2. Build the perception tests
 
-```text
-[待填：从 QEMU 里启动程序、加载模型、看到推理输出的具体步骤 — 12-10 端到端跑通后补]
-```
+Use the ncnn source headers and the generated headers from the **same**
+scalar build as the archive. The validation used [ncnn f8cd618](https://github.com/Tencent/ncnn/tree/f8cd618ea92cf9247196b7383687491ac6e84b81)
+with AVX, AVX2, AVX512, FMA, FMA4, XOP and F16C disabled. The x86-64 SSE2
+baseline remained enabled. Use the direct QNX C++ compiler for both the
+archive and the applications. In this SDK, the qcc wrapper defines unix
+macros that change the inline ncnn allocator path.
 
-## Results (fill in only after measuring)
+From the QNX SDP environment, with this repo and the ncnn checkout under the
+same parent and an existing scalar build in ncnn/build-qnx-scalar, compile the three programs.
 
-- Inference latency on QNX/QEMU: [待实测] ms (mean), [待实测] ms (jitter)
-- DMS events (blink rate / eye closure / head motion): [待实测]
-- Model & quantization: [待填：model name, format, precision delta]
+~~~
+$ncnn = (Resolve-Path ../ncnn).Path
+$build = "$ncnn/build-qnx-scalar"
+foreach ($name in 'test_face_detect', 'test_landmark', 'dms_pipeline') {
+    & "$env:QNX_HOST/usr/bin/x86_64-pc-nto-qnx8.0.0-g++.exe" -std=gnu++11 -O2 "-I$ncnn/src" "-I$build/src" -o $name "test/$name.cpp" "$build/src/libncnn.a"
+    if ($LASTEXITCODE) { throw "QNX build failed for $name" }
+}
+~~~
+
+### 3. Prepare the sequence and run inside QEMU
+
+- [UltraFace RFB-320 weights](https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB/tree/dffdddda9794a50607cba8f318507a28c1c27cab/ncnn/data/version-RFB)
+- [PFLD WFLW-98 ncnn weights](https://github.com/polarisZhao/PFLD-pytorch/tree/b00750c37deaf5d133933d080d4b7a6421826812/output).
+  The upstream [ncnn example](https://github.com/polarisZhao/PFLD-pytorch/tree/b00750c37deaf5d133933d080d4b7a6421826812#5-pytorch---onnx---ncnn)
+  specifies 112×112 BGR divided by 255, with blobs named input_1 and 415.
+  [camera.py](https://github.com/polarisZhao/PFLD-pytorch/blob/b00750c37deaf5d133933d080d4b7a6421826812/camera.py)
+  supplies the padded, 1.1× square crop.
+- The test clip is [Woman Looking at Camera and Blinking](https://www.pexels.com/video/woman-looking-at-camera-and-blinking-5336774/)
+  by Andy Barbour under the [Pexels License](https://www.pexels.com/license/).
+  Download the [640×360 rendition](https://videos.pexels.com/video-files/5336774/5336774-sd_640_360_25fps.mp4)
+  as blink.mp4. The command below starts after the initial eye-closure
+  interval and preserves the aspect ratio.
+
+~~~sh
+ffmpeg -ss 1.4 -i blink.mp4 -an -vf "fps=5,scale=320:240:force_original_aspect_ratio=decrease,pad=320:240:(ow-iw)/2:(oh-ih)/2" -frames:v 60 -pix_fmt bgr24 -f rawvideo frames.bgr
+ffmpeg -f rawvideo -pixel_format bgr24 -video_size 320x240 -framerate 5 -i frames.bgr -vf "select=eq(n\,5)" -frames:v 1 -pix_fmt bgr24 -f rawvideo front.bgr
+~~~
+
+Launch QEMU from the official Quick Start image directory.
+
+~~~bat
+qemu-system-x86_64.exe -smp 8 --cpu max -m 4G ^
+  -drive file=output/disk-qemu.vmdk,if=ide -kernel output/ifs.bin -nographic ^
+  -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22 ^
+  -device virtio-net-pci,netdev=net0
+~~~
+
+From the Windows directory containing the executables and prepared assets,
+use the Quick Start guest account to transfer them.
+
+~~~sh
+ssh -p 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1 "mkdir -p dms-sequence-validation"
+scp -P 2222 -o MACs=hmac-sha2-512 test_face_detect test_landmark dms_pipeline RFB-320.param RFB-320.bin pfld-sim.param pfld-sim.bin front.bgr frames.bgr qnxuser@127.0.0.1:dms-sequence-validation/
+ssh -p 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1
+~~~
+
+Run the tests inside QNX.
+
+~~~sh
+cd ~/dms-sequence-validation
+chmod +x test_face_detect test_landmark dms_pipeline
+./test_face_detect RFB-320.bin RFB-320.param front.bgr
+./test_landmark pfld-sim.param pfld-sim.bin front.bgr 98.67 35.70 216.29 201.34
+./dms_pipeline RFB-320.param RFB-320.bin pfld-sim.param pfld-sim.bin frames.bgr events.jsonl 0.291
+~~~
+
+For a different image, replace the four coordinates with its RFB face box.
+For the automatic 70%-of-open-median threshold, omit the final argument.
+Run this command on Windows to retrieve the output file.
+
+~~~sh
+scp -P 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1:dms-sequence-validation/events.jsonl .
+~~~
+
+### EAR and events
+
+For each eye, EAR = (d(p2,p6) + d(p3,p5)) / (2 × d(p1,p4)), where d is
+Euclidean distance. The two EARs are averaged. The
+[WFLW index reference](https://huggingface.co/arthursilvadantas/drowsiness-detection-landmarks)
+gives the zero-based six-point order as (60,61,63,64,65,67) for the
+subject's right eye and (72,71,69,68,75,73) for the subject's left eye.
+
+The calibration assumes most usable frames show open eyes. EARs below 70%
+of the clip median are excluded from the provisional open set, then 70% of
+that set's median is the closure threshold. The optional last argument
+allows a measured per-clip calibration. The sample setting of 0.291 is
+the rounded midpoint between 0.286894 (highest EAR among the visually
+closed calibration frames) and 0.295071 (lowest EAR among the reopened
+calibration frames). A run of closed samples
+bracketed by open observations increments blink_count upon reopening.
+Missing faces yield unknown eye state and interrupt a possible blink.
+Each sample represents 0.2 seconds of clip time. head_move is the change
+in face-box center in pixels between adjacent detections, including detector
+jitter and any image motion. Both stage times include pre/postprocessing.
+
+
+## QEMU validation
+
+- The single-image test printed all 98 points. Both eye contours fell
+  inside the detected box [98.67, 35.70, 216.29, 201.34].
+- The clip contained 52 samples at 5 fps, with valid EAR on all frames. The
+  default threshold (0.215094) classified every frame as open.
+- With the visually calibrated threshold of 0.291, the pipeline recorded
+  two complete sampled blinks and six closed samples (1.20 s, 11.54%).
+  The first frame is already in a closure transition, so that segment
+  contributes to closure duration without incrementing blink_count.
+- The calibrated run averaged 1,506.376 ms/frame for RFB and 4,528.806
+  ms/face frame for PFLD on QNX 8.0 x86_64 under Windows QEMU 11.0.3 TCG
+  software emulation and the ncnn scalar configuration (single thread,
+  SSE2 baseline). These times characterize this emulated offline run.
+- The 5 fps interval is 200 ms. Short blinks can fall between samples.
+  The per-clip calibration uses the same clip as the result, so the
+  demo does not estimate detection accuracy on new inputs.
 
 ## Demo
 
