@@ -55,7 +55,7 @@ archive and the applications. In this SDK, the qcc wrapper defines unix
 macros that change the inline ncnn allocator path.
 
 From the QNX SDP environment, with this repo and the ncnn checkout under the
-same parent and an existing scalar build in ncnn/build-qnx-scalar, compile the three programs.
+same parent and an existing scalar build in ncnn/build-qnx-scalar, compile the four programs.
 
 ~~~
 $ncnn = (Resolve-Path ../ncnn).Path
@@ -160,6 +160,16 @@ jitter and any image motion. Both stage times include pre/postprocessing.
 - The 5 fps interval is 200 ms. Short blinks can fall between samples.
   The per-clip calibration uses the same clip as the result, so the
   demo does not estimate detection accuracy on new inputs.
+
+### Reproduction check on 2026-12-10
+
+A fresh public clone and a new ncnn source/build directory successfully
+built the static archive and all four target programs with the installed
+QNX SDP. The new landmark test returned 0 in the existing Quick Start
+guest. The new pipeline also returned 0, and all 52 JSON objects matched
+the recorded fixture. The Python host replay ran with site-packages
+disabled and reproduced the checked-in profile. This check reused the
+installed SDP, official guest disk, and the downloaded model/input assets.
 
 ## Agent layer
 
