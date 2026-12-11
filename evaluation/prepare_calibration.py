@@ -14,9 +14,10 @@ def main():
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--work-dir', type=Path, required=True)
     parser.add_argument('--split', choices=['calibration', 'test'], required=True)
+    parser.add_argument('--protocol', type=Path, default=Path(__file__).with_name('calibration_protocol.json'))
     parser.add_argument('--ffmpeg', default='ffmpeg')
     args = parser.parse_args()
-    protocol = json.loads(Path(__file__).with_name('calibration_protocol.json').read_text())
+    protocol = json.loads(args.protocol.read_text())
     if hashlib.sha256(args.archive.read_bytes()).hexdigest() != protocol['archive_sha256']:
         raise ValueError('Archive hash differs from registered source')
     with zipfile.ZipFile(args.archive) as archive:

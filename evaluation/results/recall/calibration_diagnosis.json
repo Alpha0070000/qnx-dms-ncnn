@@ -1,0 +1,22 @@
+{
+  "2": {
+    "truth_events": 25,
+    "without_both_fully_closed_samples": 0,
+    "old_matched": 9,
+    "missed_without_fully_closed_samples": 0,
+    "median_event_duration_s": 0.3680000000000021,
+    "missed_events": 16,
+    "missed_with_raw_crossing_but_filtered_not_crossing": 0,
+    "missed_with_even_raw_minimum_above_old_threshold": 16
+  },
+  "3": {
+    "truth_events": 20,
+    "without_both_fully_closed_samples": 5,
+    "old_matched": 8,
+    "missed_without_fully_closed_samples": 5,
+    "median_event_duration_s": 0.2239500000000021,
+    "missed_events": 12,
+    "missed_with_raw_crossing_but_filtered_not_crossing": 2,
+    "missed_with_even_raw_minimum_above_old_threshold": 10
+  }
+}

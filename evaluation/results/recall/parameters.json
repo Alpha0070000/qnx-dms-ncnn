@@ -1,0 +1,38 @@
+{
+  "prefix_s": 10.0,
+  "quantile": 0.9,
+  "baseline_min_samples": 30,
+  "baseline_mode": "rolling_open",
+  "history_s": 20.0,
+  "median_window_s": 0.08,
+  "ratio": 0.885,
+  "selection": {
+    "parameters": {
+      "prefix_s": 10.0,
+      "quantile": 0.9,
+      "baseline_min_samples": 30,
+      "baseline_mode": "rolling_open",
+      "history_s": 20.0,
+      "median_window_s": 0.08,
+      "ratio": 0.885
+    },
+    "macro_event_f1": 0.3954954954954955,
+    "macro_frame_f1": 0.23379749011517964,
+    "event_tp": 13,
+    "event_fp": 9,
+    "event_fn": 32,
+    "macro_event_f2": 0.32837301587301587,
+    "macro_recall": 0.295,
+    "pooled_precision": 0.5909090909090909,
+    "min_video_precision": 0.5
+  },
+  "precision_constraint_met": true,
+  "protocol_sha256": "bc2559d24d6c1595a521abe476062121e847371813f7c6e1af4dd9d15ac38b5e",
+  "code_sha256": {
+    "evaluation/optimize_recall.py": "4b3f11bf093e4baddaabf79574fa02ca63a7ba3a61c930d6a910b33bd35bba96",
+    "agent/adaptive_ear.py": "5ce606f3f6d4d18308314303936eafc97e161b69a2eadd43ef5d8a7bfab675e7",
+    "agent/ear_calibration.py": "b07c7d13f2d2e01dc222b29fd5292e83ad7976d1731a5a46e107d84185c9ae23",
+    "evaluation/calibrate_ear.py": "8b36263229f3c9a0a2cccd68fc43d78c04a98ac431f89fb56bcd346187f54fe3",
+    "evaluation/evaluate_independent.py": "1b8c7d9f093df508e9e027419a55078d8cf99a06a44120ca0497b5c3a190655b"
+  }
+}
