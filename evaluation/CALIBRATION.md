@@ -1,5 +1,7 @@
 # EAR calibration and held-out evaluation — 2026-12-11
 
+A [subsequent recall study](RECALL.md) separates blink counting from this stricter closure state and evaluates new untouched videos 9/10/11. The historical results below remain unchanged.
+
 The old absolute threshold failed on independent footage. This follow-up uses an explicit video-disjoint calibration/test split. Eyeblink8 video 1 is now development-only because its result was already inspected. No numbers below establish fatigue accuracy.
 
 **Outcome:** the relative method reduces event FP from 335 to 5, but misses 20/31 annotated blinks. Pooled event precision improves from 6.42% to 68.75%, recall drops from 74.19% to 35.48%. Video 4 detects only 4/19 events. This is a precision/recall tradeoff, not a solved threshold-transfer problem. The classifier remains opt-in and experimental.

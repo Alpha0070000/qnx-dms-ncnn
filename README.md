@@ -12,7 +12,52 @@ The project adapts ncnn's existing QNX support to the x86_64 Quick Start
 image. Timing on the QEMU TCG validation setup measures this offline
 pipeline under software emulation.
 
-Updated public [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
+Previous evaluation (2026-12-11): [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
+
+## Blink recall follow-up — 2026-12-12
+
+The [new recall study](evaluation/RECALL.md) tunes **only on calibration
+videos 2+3**, then freezes/pushes parameters and code as
+[54863b3](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/54863b3)
+before extracting/inferencing untouched videos **9+10+11**. Old test videos
+4+8 are not reused for tuning or called a new holdout. This is a same-dataset,
+video-disjoint split; subject identities were not established.
+
+| Policy on NEW holdout | TP / FP / FN | Precision | Recall | F1 |
+|---|---|---:|---:|---:|
+| Raw fixed 0.291 | 26 / 219 / 55 | 10.61% | 32.10% | 15.95% |
+| Prior fitted absolute | 31 / 102 / 50 | 23.31% | 38.27% | 28.97% |
+| Prior relative 0.890 | 53 / 157 / 28 | 25.24% | 65.43% | 36.43% |
+| New temporal event channel | 59 / 119 / 22 | 33.15% | 72.84% | 45.56% |
+
+**Improvement is limited:** the calibration precision floor did not transfer;
+test precision is only 33.15%. Video 11 alone has TP10/FP59/FN16. The new
+method is experimental and does not establish reliable generalization.
+
+The new holdout contains 10800 input frames; 81 complete annotated blinks
+are evaluated after the common 10-second prefix. These are native Windows ncnn scalar/SSE2,
+single-thread blink-event metrics, with the same truth/matching rule (IoU
+>=0.1) for all policies. They are not fatigue-accuracy or QNX full-run claims.
+
+The new host postprocessor recognizes a causal short EAR dip and recovery
+against a prior 1-second median: dip ratio 0.96, recovery 0.97, duration
+0.08–1.0 seconds. A confirmed event increments blink_count. The stricter
+**eye_state channel stays unchanged** at the earlier 0.890 startup-baseline
+rule, so severe-closure detection is not newly solved. Candidate states are
+not physical eyelid-closure labels. Source sampling, shallow landmark
+responses, drift, head motion and startup warmup remain limitations.
+
+~~~sh
+python agent/adaptive_ear.py --events events.jsonl --parameters evaluation/results/recall/parameters.json --output out/blink-events.jsonl
+python agent/dms_agent.py --events out/blink-events.jsonl --output-dir out/agent
+~~~
+
+Calibration diagnosis, the failed 600-candidate threshold-only experiment,
+the 432-candidate temporal grid, per-video results, source/code hashes and
+reproduction commands are retained. Thirty-five regression checks passed;
+100 narrow synthetic normal-blink phase trials through the new detector
+and unchanged Agent produced no alerts. These are not real-driver
+false-positive-rate estimates.
 
 ## Calibration/test separation — 2026-12-11
 

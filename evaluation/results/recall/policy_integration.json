@@ -1,0 +1,814 @@
+{
+  "synthetic": true,
+  "fps": 5,
+  "duration_s": 120,
+  "blink_bpm": 14,
+  "closed_samples_per_blink": 1,
+  "phase_seed": 20261211,
+  "trials": 100,
+  "preventive_alert_trials": 0,
+  "sustained_closure_trials": 0,
+  "caveat": "Specific synthetic one-sample 5fps blinks, not real-driver false-alarm rates; no parameter changes from this check.",
+  "details": [
+    {
+      "phase_s": 2.0718673131441485,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.4441197947540823,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.2497371560820252,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.721023245343525,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.7622679086496396,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.519046241978647,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.9101566490814418,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.5834117237150998,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.8827484340511661,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.9227159165023376,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.1567551317354416,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3557,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.4468269603286812,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.028553796960642,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.1194570837962803,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.6126479248073439,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.799093574321419,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3587,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.6851243489663577,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.32229194586447607,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.13112476928968,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.3740865978420658,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.4659577786323466,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.2031753323525138,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.1153630833753987,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.4773052470669104,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.12287744158267,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3557,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.034068245042786,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.6077294969098523,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.7390289822547467,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.6939366873248243,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.0915622235688915,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.034339465288422,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.1861838389381987,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.872185321220207,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.903401967030777,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.9010645343595944,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.423430628462139,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.7064550373493406,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.2714650832849386,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.4449629057829108,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.3436243389692715,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.0199947136670466,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.436745710842504,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.064324819683452,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.51171980810173,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.39531192444684315,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.5165492105934082,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.03406291200879684,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.100575880633711,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.6482808418332677,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.392972349327924,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.698860953872623,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.448289632741631,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.7528083262253613,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.841999260069984,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3587,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.9384847202326225,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.2582338416030563,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.8237131163583549,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.254679980374912,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.645944340919342,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.750788522068798,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.085254377217198,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3557,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.3823209324298688,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.2804302981928142,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.996280030477197,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.0547158706531565,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3557,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.457095488709498,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.9922619311902126,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.0854210784254885,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.0461120621350979,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.188465776529348,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.858480369075661,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3587,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.067480814947857,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.25651802854158134,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.3037257895046412,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.228681893133732,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.084677586388706,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.3391948433645493,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.1293580889299095,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.7563411393971435,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.704321448495153,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.381301539135978,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.9351143249295102,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.3975686475208888,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.9627193732008554,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.2529173195449026,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.8331249214413505,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.905497893643365,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.27318143509850223,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.8761532940696521,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.814620863145709,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.1891651976344018,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.5295826773877683,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 3.006477335490107,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3557,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.9731881183220135,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3557,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.944980091764404,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 52.3587,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.347632542344245,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 0.14654257789193412,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 4.0962997144596685,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 2.4697558033588054,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    },
+    {
+      "phase_s": 1.7096624706164982,
+      "first_preventive_s": null,
+      "first_sustained_closure_s": null,
+      "gate_entry_count": 0,
+      "peak_precursor": 50.1699,
+      "sample_time_lead_s": null
+    }
+  ]
+}

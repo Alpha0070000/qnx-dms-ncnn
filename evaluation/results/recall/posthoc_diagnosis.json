@@ -1,0 +1,34 @@
+{
+  "post_hoc_only": true,
+  "retuned": false,
+  "videos": {
+    "9": {
+      "glasses_publisher_tag": "NO",
+      "model_output_coverage": 1.0,
+      "false_event_count": 18,
+      "matched_event_count": 24,
+      "median_face_center_step_during_false_events": 0.0980135,
+      "median_face_center_step_during_matches": 0.152892,
+      "false_events_with_invisible_eye_tag": 0
+    },
+    "10": {
+      "glasses_publisher_tag": "NO",
+      "model_output_coverage": 1.0,
+      "false_event_count": 42,
+      "matched_event_count": 25,
+      "median_face_center_step_during_false_events": 0.28079600000000005,
+      "median_face_center_step_during_matches": 0.349148,
+      "false_events_with_invisible_eye_tag": 0
+    },
+    "11": {
+      "glasses_publisher_tag": "YES",
+      "model_output_coverage": 1.0,
+      "false_event_count": 59,
+      "matched_event_count": 10,
+      "median_face_center_step_during_false_events": 0.255702,
+      "median_face_center_step_during_matches": 0.423783,
+      "false_events_with_invisible_eye_tag": 0
+    }
+  },
+  "first_video11_false_event_frame": 314
+}

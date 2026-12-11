@@ -1,0 +1,25 @@
+{
+  "freeze_commit": "54863b3",
+  "parameters_changed_after_test": false,
+  "test_scored_once": true,
+  "sessions": {
+    "9": {
+      "source.tag": "7e2ef67c660407de01b432c4d72eee2e55976bde46d6b1e963456c059238d01c",
+      "source.txt": "fe8ddd219aca3af20d3e73e31a92d4bbb4ad30f9361e8414437bf15ed8190065",
+      "times.json": "c9b31170c4cc0ba26242e50010db49409e0af65fe5952a386d0083aa562870ed",
+      "raw-events.jsonl": "d0eebfa99396f8d140ffa40598ef202893c11de72c82c75022e15ce408d9b01e"
+    },
+    "10": {
+      "source.tag": "28e96237b1a4ec046f3f1ab1dfe4d96670fa98cdbab9370572856c1c7b3071e7",
+      "source.txt": "7b89b3b867e3a368159cc36d8185e5fd75f981710f6300470af990ea167dc14d",
+      "times.json": "b72290bb573ad5c14de37c59cb7e75a7787664918c9e0362096dcfd65838ddd1",
+      "raw-events.jsonl": "bffa04ff2d4668049ea808355c01e9970ae93cba433aec1787b528c1b4922ef9"
+    },
+    "11": {
+      "source.tag": "d4e9fc74f3452ffbb486c1fd2c6f8e9f2f805c097e6160ee8b0d9d0314ab6ff8",
+      "source.txt": "6a73cb7c0e5f5aadac73583f8efab78dd4d70ed9f89e18f38c522e31f8f5702f",
+      "times.json": "dad39f6b55f5cd3e3767804ec6d28d805bf4fa3f887ae5bdbe3f73dbbf9413a4",
+      "raw-events.jsonl": "65e916ead5be51c65d940a404e5fcd8f31c8e5ed180a860f1a25b4735f806607"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "split": "test",
+  "selected": {
+    "parameters": {
+      "history_s": 1.0,
+      "blink_quantile": 0.5,
+      "blink_median_s": 0.0,
+      "blink_ratio": 0.96,
+      "min_blink_s": 0.08,
+      "max_blink_s": 1.0,
+      "policy_family": "temporal_blink",
+      "closure_parameters": {
+        "prefix_s": 10.0,
+        "quantile": 0.9,
+        "baseline_min_samples": 30,
+        "median_window_s": 0.08,
+        "ratio": 0.89
+      }
+    },
+    "macro_event_f1": 0.7204255319148936,
+    "macro_frame_f1": 0.25841900035448423,
+    "event_tp": 35,
+    "event_fp": 17,
+    "event_fn": 10,
+    "macro_event_f2": 0.7538317757009345,
+    "macro_recall": 0.78,
+    "pooled_precision": 0.6730769230769231,
+    "min_video_precision": 0.5925925925925926
+  },
+  "precision_constraint_met": true,
+  "results": {
+    "raw_0.291": {
+      "macro_event_f1": 0.06491885143570537,
+      "macro_frame_f1": 0.11734434887508648,
+      "event_tp": 26,
+      "event_fp": 219,
+      "event_fn": 55,
+      "macro_event_f2": 0.12560386473429952,
+      "macro_recall": 0.3333333333333333,
+      "pooled_precision": 0.10612244897959183,
+      "min_video_precision": 0
+    },
+    "previous_absolute": {
+      "macro_event_f1": 0.35452418926103135,
+      "macro_frame_f1": 0.19238997703659877,
+      "event_tp": 31,
+      "event_fp": 102,
+      "event_fn": 50,
+      "macro_event_f2": 0.36429385047997975,
+      "macro_recall": 0.3868258178603006,
+      "pooled_precision": 0.23308270676691728,
+      "min_video_precision": 0.11594202898550725
+    },
+    "previous_relative": {
+      "macro_event_f1": 0.4400125629633009,
+      "macro_frame_f1": 0.24444507157079473,
+      "event_tp": 53,
+      "event_fp": 157,
+      "event_fn": 28,
+      "macro_event_f2": 0.5202494856333444,
+      "macro_recall": 0.6489832007073386,
+      "pooled_precision": 0.2523809523809524,
+      "min_video_precision": 0.14285714285714285
+    },
+    "selected": {
+      "macro_event_f1": 0.4790806673546612,
+      "macro_frame_f1": 0.24444507157079473,
+      "event_tp": 59,
+      "event_fp": 119,
+      "event_fn": 22,
+      "macro_event_f2": 0.5979984195164193,
+      "macro_recall": 0.7232537577365163,
+      "pooled_precision": 0.33146067415730335,
+      "min_video_precision": 0.14492753623188406
+    }
+  }
+}
