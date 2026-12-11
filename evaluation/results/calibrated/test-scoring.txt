@@ -1,0 +1,27 @@
+{
+  "split": "test",
+  "ratio": 0.89,
+  "results": {
+    "legacy_0.291": {
+      "macro_event_f1": 0.11779114968848181,
+      "macro_frame_f1": 0.06533655751360706,
+      "event_tp": 23,
+      "event_fp": 335,
+      "event_fn": 8
+    },
+    "fitted_absolute": {
+      "macro_event_f1": 0.44397759103641454,
+      "macro_frame_f1": 0.2748392003836042,
+      "event_tp": 19,
+      "event_fp": 39,
+      "event_fn": 12
+    },
+    "relative": {
+      "macro_event_f1": 0.47101449275362317,
+      "macro_frame_f1": 0.37036613272311214,
+      "event_tp": 11,
+      "event_fp": 5,
+      "event_fn": 20
+    }
+  }
+}

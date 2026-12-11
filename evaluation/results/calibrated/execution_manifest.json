@@ -1,0 +1,33 @@
+{
+  "frozen_commit": "ec15aff",
+  "test_scored_once": true,
+  "retuned_after_test": false,
+  "regression_checks_passed": 21,
+  "production_cli_identical_calibration_rows": 3574,
+  "sessions": {
+    "2": {
+      "source.txt": "a0253c72b90a12ec31a922e0bf84fe8c7bf1f7cb77155bd90575e3c5ab98ec40",
+      "source.tag": "10cad7f933fe0cade9f0a06d0391c0be8640de1fe4a81f98ff14331827f31c34",
+      "times.json": "63edffc75c207a834b727fedaaf3c18eec2c049da5cd7a5b7b37f397caf918ec",
+      "raw-events.jsonl": "74d51cffc08775336bd232059e0e4f500abbcd66c0982c5ca5bf2f786bd7603f"
+    },
+    "3": {
+      "source.txt": "c554b132f09b5f5723ef28dd8b2f8a88f6fc8afd326f2b6c59c9b391f632fc30",
+      "source.tag": "c1988aa068e5d27c59325bb4b747684a70903d811922e760222e0d5849a85d98",
+      "times.json": "ef2d266bc62104ca9b2730087fc003a06d7e0812b8625c2d07585306271b1e0e",
+      "raw-events.jsonl": "b83f0e6999138d88266faec7d1b18581883d3e084294e975e0939f9140d7635a"
+    },
+    "4": {
+      "source.txt": "bbf98fae4a4783b0373725ee2932f281dc7195b55f849042e1ec798c771f823d",
+      "source.tag": "631b405cbdcb64c664bfe13fb473b31d4d8d9ba59378ff18164410f1319c1b8b",
+      "times.json": "1880d39471b71f821f3ec00d6a507b9cabd39b23f5a2aa9f18ae623d1c5f5941",
+      "raw-events.jsonl": "ac8a5d6e6073d4e1f78551f648fd5dbe324e07d3bbe86ce819d26ac0b21ed9fa"
+    },
+    "8": {
+      "source.txt": "82ca491f8cc95b1b963fef2c7e6ae835144099a3e2063a421a1b97a0bea60a1a",
+      "source.tag": "644b1ab1fef58b33ac2fb35af6a0bd32190b3e3a9fbefdbe076d4e1f6c0bcf76",
+      "times.json": "01a2440034e21c9d0cda0aef99542cf640cc04453b40cb48c1ebbdd212d28c78",
+      "raw-events.jsonl": "5f0bee1d9e36461eec11ef3cc7a9782282d47b4772f22aa231a7eb16528d788f"
+    }
+  }
+}

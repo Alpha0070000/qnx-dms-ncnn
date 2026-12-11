@@ -54,12 +54,15 @@ def main():
     old, new = summary['legacy_0.291']['aggregate'], summary['relative']['aggregate']
     def pooled(a):
         tp,fp,fn = a['event_tp'],a['event_fp'],a['event_fn']
-        return f'P {100*tp/(tp+fp):.1f}% | R {100*tp/(tp+fn):.1f}% | F1 {200*tp/(2*tp+fp+fn):.1f}%'
+        precision = f'{100*tp/(tp+fp):.1f}%' if tp+fp else 'n/a'
+        recall = f'{100*tp/(tp+fn):.1f}%' if tp+fn else 'n/a'
+        f1 = f'{200*tp/(2*tp+fp+fn):.1f}%' if 2*tp+fp+fn else 'n/a'
+        return f'P {precision} | R {recall} | F1 {f1}'
     narration = [
         'Guardian Agent explores personalized driver monitoring on QNX eight. Lightweight perception produces structured events. A host side Python agent learns a synthetic driver profile and runs an explicit risk policy. This is an offline prototype, not a validated vehicle safety system.',
         'The measured QNX pipeline runs R F B face detection, P F L D landmarks, and eye aspect ratio. These are the original fifty two source frames with measured overlays. The threshold was calibrated on this footage. The old two point two second warning claim has been withdrawn from the current default.',
         'The profile comes from fourteen synthetic days and twenty eight trips, with a fixed random seed. It recovers the injected effects of night driving, cabin heat, and city roads. The open eye baseline is seeded from measured QNX output. This demonstrates the learning mechanism, not real driver prediction accuracy.',
-        f'A frozen absolute threshold failed on independent footage. We preregistered a new split. Videos two and three are calibration. Videos four and eight are held out. The new policy uses a ten second unlabeled startup baseline, then freezes a relative threshold. The ratio, {params["ratio"]:.3f}, was selected only on calibration labels.',
+        f'A frozen absolute threshold failed on independent footage. We preregistered a new split. Videos two and three are calibration. Videos four and eight are held out. A causal median filter suppresses short spikes. After a ten second unlabeled baseline, the threshold freezes. The ratio, {params["ratio"]:.3f}, was selected only on calibration labels.',
         f'On the held out videos, the old threshold produced {old["event_fp"]} false blink events and missed {old["event_fn"]}. The relative policy produced {new["event_fp"]} false events and missed {new["event_fn"]}. These are native Windows inference results. The split is by video, not verified by person. Blink labels do not validate fatigue prediction.',
         'This separate sixty second policy replay is entirely synthetic. After thirty seconds of observation, rapid blinks plus the learned high risk context trigger a reminder, a rest stop lookup, and cooling. A scripted driver reply briefly defers escalation. Worsening closure restores the strong warning. Subsequent reopening is observed, not proof that the intervention worked.',
         'The repository includes frozen protocols, calibration grids, held out results, regression checks, and reproducible commands. Limitations remain: startup calibration, pose and lighting shifts, sparse sampling, synthetic history, and no fatigue ground truth. QNX timing is from T C G software emulation and does not establish online performance.'
@@ -105,7 +108,7 @@ def main():
                 box=r['face_box'];d.rectangle((50+box[0]*1.6,190+box[1]*1.6,50+box[2]*1.6,190+box[3]*1.6),outline=TEAL,width=3)
             text(d,(620,215),f'Frame {i} | EAR {r["ear"]:.4f}',30,TEAL)
             paragraph(d,(620,280),'Original fixed threshold: 0.291. Two sampled blinks on this calibration clip.',38,26)
-            paragraph(d,(620,410),'Current 30 s window: no preventive warning on a 10.2 s clip. Sustained-closure alerts still fire.',38,26,GOLD)
+            paragraph(d,(620,410),'Retained old JSONL + current Agent: no preventive warning. New EAR calibration needs a longer recording.',38,26,GOLD)
             text(d,(50,610),'Public video: Andy Barbour / Pexels 5336774. Source frames shown at replay speed.',18,MUTED)
         elif k==2:
             for x,label in [(60,'Injected pattern'),(680,'Injected'),(950,'Recovered')]:text(d,(x,205),label,26,TEAL)
@@ -113,7 +116,7 @@ def main():
                 for x,v in zip([60,680,950],row):text(d,(x,270+j*62),v,26)
             paragraph(d,(60,555),'Matched linear generator and learner. Recovery of these injected rules does not establish generalization to real drivers.',90,26,GOLD)
         elif k==3:
-            for j,line in enumerate(['Development: original Pexels + already-seen Eyeblink8 video 1','Calibration: videos 2 + 3, first 120 s each','Held out: videos 4 + 8, first 120 s each',f'Baseline = P90 of first 10 s EAR; threshold = {params["ratio"]:.3f} x baseline','Ratio chosen by calibration event F1, committed before test inference']):text(d,(55,205+j*64),line,26,TEAL if j==3 else FG)
+            for j,line in enumerate(['Development: original Pexels + already-seen Eyeblink8 video 1','Calibration: videos 2 + 3, first 120 s each','Held out: videos 4 + 8, first 120 s each',f'80 ms median -> 10 s P90 baseline; threshold = {params["ratio"]:.3f} x baseline','Ratio chosen by calibration event F1, committed before test inference']):text(d,(55,205+j*64),line,26,TEAL if j==3 else FG)
             paragraph(d,(55,555),'Warmup uses no labels, produces unknown states, and is excluded from every policy score. Session identities are not verified as different people.',95,22,GOLD)
         elif k==4:
             text(d,(55,205),'Blink-event comparison on the SAME held-out frames',26,TEAL)

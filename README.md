@@ -1,4 +1,4 @@
-# Real-Time Driver Monitoring on QNX 8.0
+# Driver Monitoring Prototype on QNX 8.0
 
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
 perception test processes a recorded image sequence in the QEMU Quick
@@ -12,7 +12,57 @@ The project adapts ncnn's existing QNX support to the x86_64 Quick Start
 image. Timing on the QEMU TCG validation setup measures this offline
 pipeline under software emulation.
 
-## Evaluation update — 2026-12-11
+Updated public [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
+
+## Calibration/test separation — 2026-12-11
+
+The [calibration follow-up](evaluation/CALIBRATION.md) separates Eyeblink8
+videos 2+3 for calibration from videos 4+8 for held-out testing. Previously
+inspected video 1 is development-only. The split is by video, with no
+verified subject-disjointness. Parameters and code were frozen and pushed
+as [ec15aff](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/ec15aff)
+before held-out media were extracted or inferred.
+
+On the two held-out sessions (7181 frames, 31 annotated complete blinks
+after the common prefix), the results were:
+
+| Policy | TP / FP / FN | Precision | Recall | F1 |
+|---|---|---:|---:|---:|
+| Original raw EAR, fixed 0.291 | 23 / 335 / 8 | 6.42% | 74.19% | 11.83% |
+| Calibration-fitted absolute 0.264 + filter | 19 / 39 / 12 | 32.76% | 61.29% | 42.70% |
+| Calibration-fitted relative 0.890 + filter | 11 / 5 / 20 | 68.75% | 35.48% | 46.81% |
+
+Precision improved, but the relative policy missed 20/31 blinks, including
+15/19 in video 4. **Threshold transfer is not fully solved.** These are
+pooled blink-event metrics on native Windows host inference, using
+one-to-one IoU >=0.1. They do not measure fatigue accuracy. The absolute
+comparator uses the same filter; the raw-to-relative comparison combines
+filtering and normalization.
+
+The experimental host postprocessor uses a causal 80 ms median, a P90
+baseline from the first 10 seconds, then a frozen threshold of
+`0.890 * session_baseline`. Only calibration labels selected this ratio.
+Every compared policy excludes the same prefix. Warmup produces unknown
+states and cannot provide eye-closure warnings. Mostly open eyes at startup
+are an assumption; pose/light drift and model error remain limitations.
+QNX C++ inference is unchanged; the new classifier runs on the host.
+The EAR prefix plus the Agent's rate window require roughly 40 seconds
+before a full blink-rate feature is available.
+
+~~~sh
+python agent/ear_calibration.py --events events.jsonl --parameters evaluation/results/calibrated/ear_parameters.json --output out/calibrated-events.jsonl
+python agent/dms_agent.py --events out/calibrated-events.jsonl --output-dir out/agent
+python agent/make_policy_demo.py --output-dir out/policy_demo
+~~~
+
+The new 60-second policy fixture is **entirely synthetic** and uses the
+current 30-second blink window. Its scripted preventive timing and tool
+calls exercise the state machine; they do not measure fatigue prediction
+or intervention efficacy. Actual held-out results, fitted absolute-threshold
+comparison, failed intermediate calibration and reproduction commands are
+retained in the linked report and `evaluation/results/calibrated`.
+
+## Earlier evaluation — 2026-12-11
 
 The new [scenario and independent evaluation](evaluation/README.md) found
 two material limitations. A four-second no-blink interval could trigger

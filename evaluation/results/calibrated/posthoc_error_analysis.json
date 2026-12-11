@@ -1,0 +1,20 @@
+{
+  "post_hoc_diagnostic_only": true,
+  "parameters_changed": false,
+  "videos": {
+    "4": {
+      "prefix_baseline": 0.27388060000000003,
+      "post_prefix_nonblink_filtered_ear_median": 0.2859575,
+      "fully_closed_filtered_ear_median": 0.25016,
+      "fully_closed_samples": 82,
+      "fully_closed_samples_above_or_equal_frozen_threshold": 50
+    },
+    "8": {
+      "prefix_baseline": 0.30310239999999994,
+      "post_prefix_nonblink_filtered_ear_median": 0.294339,
+      "fully_closed_filtered_ear_median": 0.269358,
+      "fully_closed_samples": 40,
+      "fully_closed_samples_above_or_equal_frozen_threshold": 19
+    }
+  }
+}

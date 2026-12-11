@@ -1,5 +1,9 @@
 # Evaluation — 2026-12-11
 
+The subsequent [calibration/held-out follow-up](CALIBRATION.md) has now
+been completed on new videos. It reduces false blink events while leaving
+substantial missed events. The original failure below remains unchanged.
+
 The policy evaluation found a short-window nuisance-alert problem. The
 independent perception test found a separate, substantial threshold-transfer
 failure. Both are retained in the results.
@@ -180,8 +184,8 @@ submission.
 
 ## Remaining work
 
-Use an explicitly separate calibration set to estimate an eye-opening
-normalization or threshold, then evaluate a new untouched test set. Longer
+The separate calibration/held-out study is documented in the follow-up.
+Its precision/recall tradeoff does not establish reliable transfer. Longer
 rate windows address one count-noise mechanism while potentially delaying
 warnings. Further independent subjects, higher-rate capture and
 fatigue-labeled observations are needed before making performance claims
