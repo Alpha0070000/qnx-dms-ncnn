@@ -12,7 +12,8 @@ from typing import Iterator
 from driver_profile import Context, fit_profile, generate_history, predicted_onset
 
 
-BLINK_WINDOW_S = 4.0
+BLINK_WINDOW_S = 30.0
+LEGACY_BLINK_WINDOW_S = 4.0
 TREND_WINDOW_S = 1.2
 MAX_SAMPLE_GAP_S = 0.5
 SEVERE_CLOSED_S = 0.4
@@ -85,7 +86,8 @@ class Risk:
 
 
 class PerceptionWindow:
-    def __init__(self) -> None:
+    def __init__(self, blink_window_s: float = BLINK_WINDOW_S) -> None:
+        self.blink_window_s = blink_window_s
         self.frames: deque[tuple[Frame, float, int]] = deque()
         self.previous: Frame | None = None
         self.closed_s = 0.0
@@ -103,13 +105,13 @@ class PerceptionWindow:
         self.previous = frame
         self.frames.append((frame, step, increment))
 
-        cutoff = frame.ts - BLINK_WINDOW_S
+        cutoff = frame.ts - self.blink_window_s
         while self.frames[0][0].ts <= cutoff + EPS:
             self.frames.popleft()
         valid_seconds = sum(min(dt, row.ts - cutoff) for row, dt, _ in self.frames if row.eye != "unknown")
         blink_bpm = None
         blink_deviation = 0.0
-        if valid_seconds + EPS >= BLINK_WINDOW_S:
+        if valid_seconds + EPS >= self.blink_window_s:
             blink_bpm = sum(inc for row, _, inc in self.frames if row.eye != "unknown") * 60 / valid_seconds
             baseline = profile["blink_baseline_bpm"]
             blink_deviation = clip(abs(blink_bpm - baseline) / baseline)
@@ -166,11 +168,12 @@ class SimulatedTools:
 
 def safety_report(profile: dict, tools: SimulatedTools, peak: tuple[float, Frame],
                   preventive: Frame | None, severe: Frame | None,
-                  escalations: list[Frame], recoveries: list[Frame], frame_count: int) -> str:
+                  escalations: list[Frame], recoveries: list[Frame], frame_count: int,
+                  initial_context: Context, initial_driven_min: float) -> str:
     def stamp(frame: Frame | None) -> str:
         return f"f{frame.index} at {frame.ts:.2f}s" if frame else "none"
 
-    onset = predicted_onset(profile, INITIAL_CONTEXT)
+    onset = predicted_onset(profile, initial_context)
     lead = f"{severe.ts - preventive.ts:.2f}s" if severe and preventive else "unavailable"
     return "\n".join((
         "Safety report [deterministic template; simulated trip and actuators]",
@@ -179,16 +182,18 @@ def safety_report(profile: dict, tools: SimulatedTools, peak: tuple[float, Frame
         f"Tool calls: {len(tools.calls)} ({', '.join(tools.calls) or 'none'})",
         f"Strong warnings: {', '.join(map(stamp, escalations)) or 'none'}",
         f"Observed recoveries after interventions: {', '.join(map(stamp, recoveries)) or 'none'}",
-        f"Profile comparison: {INITIAL_DRIVEN_MIN:.0f} min at night on a {INITIAL_CONTEXT.cabin_c:.0f} C highway trip "
-        f"vs {onset:.2f} min predicted onset; exposure margin {INITIAL_DRIVEN_MIN - onset:+.2f} min.",
+        f"Profile comparison: {initial_driven_min:.0f} min in {initial_context.light} light on a {initial_context.cabin_c:.0f} C {initial_context.road} trip "
+        f"vs {onset:.2f} min predicted onset; exposure margin {initial_driven_min - onset:+.2f} min.",
         "Recovery records improved closure indicators after a simulated intervention in the replay.",
     ))
 
 
-def replay(frames: Iterator[Frame], profile: dict) -> str:
-    window = PerceptionWindow()
+def replay(frames: Iterator[Frame], profile: dict, *,
+           initial_context: Context = INITIAL_CONTEXT, initial_driven_min: float = INITIAL_DRIVEN_MIN,
+           blink_window_s: float = BLINK_WINDOW_S) -> str:
+    window = PerceptionWindow(blink_window_s)
     tools = SimulatedTools()
-    context = INITIAL_CONTEXT
+    context = initial_context
     cool_at = None
     target_c = None
     preventive = first_severe = None
@@ -207,7 +212,7 @@ def replay(frames: Iterator[Frame], profile: dict) -> str:
             context = replace(context, cabin_c=target_c)
             cool_at = None
             log(frame, f"Simulation: cabin reaches {context.cabin_c:.1f} C.")
-        driven = INITIAL_DRIVEN_MIN + frame.ts / 60
+        driven = initial_driven_min + frame.ts / 60
         risk = window.update(frame, profile, context, driven)
         if peak is None or risk.score > peak[0]:
             peak = (risk.score, frame)
@@ -268,14 +273,18 @@ def replay(frames: Iterator[Frame], profile: dict) -> str:
 
     if peak is None:
         raise ValueError("Replay did not contain any frames")
-    return safety_report(profile, tools, peak, preventive, first_severe, escalations, recoveries, count)
+    return safety_report(profile, tools, peak, preventive, first_severe, escalations, recoveries, count, initial_context, initial_driven_min)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--events", type=Path, default=Path(__file__).with_name("demo_events.jsonl"))
     parser.add_argument("--output-dir", type=Path, default=Path("out/agent"))
+    parser.add_argument("--blink-window-s", type=float, default=BLINK_WINDOW_S,
+                        help="Valid observation time before using blink rate (default 30; legacy demo used 4)")
     args = parser.parse_args()
+    if not 0 < args.blink_window_s < float("inf"):
+        parser.error("--blink-window-s must be finite and positive")
     events = args.events
     history = generate_history()
     open_ears = [frame.ear for frame in read_frames(events) if frame.eye == "open" and frame.ear is not None]
@@ -288,7 +297,8 @@ def main() -> None:
     print(f"Trip at night on highway, cabin={INITIAL_CONTEXT.cabin_c:.1f}C, driven={INITIAL_DRIVEN_MIN:.0f}min.")
     print(f"Personal baselines: blink={profile['blink_baseline_bpm']:.4f} bpm (synthetic), "
           f"open-eye EAR={profile['ear_baseline_mean']:.6f} (QNX clip).")
-    summary = replay(read_frames(events), profile)
+    print(f"Blink-rate window: {args.blink_window_s:g}s of valid observations; unavailable windows contribute zero.")
+    summary = replay(read_frames(events), profile, blink_window_s=args.blink_window_s)
     print("\n" + summary)
     (args.output_dir / "safety_report.txt").write_text(summary + "\n", encoding="utf-8", newline="\n")
 

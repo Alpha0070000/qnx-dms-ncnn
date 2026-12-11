@@ -1,0 +1,9 @@
+{
+  "frames": 16,
+  "selection": "first 16 consecutive held-out frames",
+  "max_absolute_ear_difference": 1.0000000000287557e-06,
+  "matching_eye_states": 16,
+  "host": "native Windows GCC 16.2 scalar/SSE2, 1 thread",
+  "guest": "QNX 8.0 x86_64 / Windows QEMU TCG / scalar/SSE2, 1 thread",
+  "full_independent_metrics_environment": "Windows native host only"
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "context": "day_city_short",
+    "policy": "closure_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_city_short",
+    "policy": "context_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_city_short",
+    "policy": "generic_30s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_city_short",
+    "policy": "personal_4s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_city_short",
+    "policy": "personal_30s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_highway_100",
+    "policy": "closure_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_highway_100",
+    "policy": "context_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_highway_100",
+    "policy": "generic_30s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_highway_100",
+    "policy": "personal_4s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_highway_100",
+    "policy": "personal_30s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_cool_100",
+    "policy": "closure_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_cool_100",
+    "policy": "context_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 37.4007,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_cool_100",
+    "policy": "generic_30s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_cool_100",
+    "policy": "personal_4s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 62.4007,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_cool_100",
+    "policy": "personal_30s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 62.0464,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_hot_100",
+    "policy": "closure_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_hot_100",
+    "policy": "context_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 49.1666,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_hot_100",
+    "policy": "generic_30s",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 25.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "night_highway_hot_100",
+    "policy": "personal_4s",
+    "first_preventive_s": 4.111904,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 6,
+    "peak_precursor": 74.1666,
+    "sample_time_lead_s": -3.631
+  },
+  {
+    "context": "night_highway_hot_100",
+    "policy": "personal_30s",
+    "first_preventive_s": 30.383014,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 17,
+    "peak_precursor": 73.8124,
+    "sample_time_lead_s": -29.902
+  },
+  {
+    "context": "day_highway_180",
+    "policy": "closure_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_highway_180",
+    "policy": "context_only",
+    "first_preventive_s": null,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 18,
+    "peak_precursor": 55.0,
+    "sample_time_lead_s": null
+  },
+  {
+    "context": "day_highway_180",
+    "policy": "generic_30s",
+    "first_preventive_s": 30.383014,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 17,
+    "peak_precursor": 80.0,
+    "sample_time_lead_s": -29.902
+  },
+  {
+    "context": "day_highway_180",
+    "policy": "personal_4s",
+    "first_preventive_s": 4.111904,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 6,
+    "peak_precursor": 80.0,
+    "sample_time_lead_s": -3.631
+  },
+  {
+    "context": "day_highway_180",
+    "policy": "personal_30s",
+    "first_preventive_s": 30.383014,
+    "first_sustained_closure_s": 0.48065599999999997,
+    "gate_entry_count": 17,
+    "peak_precursor": 80.0,
+    "sample_time_lead_s": -29.902
+  }
+]

@@ -240,7 +240,11 @@ int run(const ncnn::Net& face_net, const ncnn::Net& landmark_net,
     else
         printf("ear_threshold = unavailable\n");
 
+#if defined(__QNXNTO__)
     printf("runtime = QNX 8.0 x86_64 / QEMU TCG (software emulation) / ncnn scalar, 1 thread\n");
+#else
+    printf("runtime = native host / ncnn, 1 thread; see evaluation manifest for compiler and build flags\n");
+#endif
     printf("rfb_avg_frame_ms = %.3f (over %zu frames)\n", face_time / frames.size(), frames.size());
     if (landmark_runs)
         printf("pfld_avg_face_frame_ms = %.3f (over %zu face frames)\n",

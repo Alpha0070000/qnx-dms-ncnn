@@ -12,6 +12,31 @@ The project adapts ncnn's existing QNX support to the x86_64 Quick Start
 image. Timing on the QEMU TCG validation setup measures this offline
 pipeline under software emulation.
 
+## Evaluation update — 2026-12-11
+
+The new [scenario and independent evaluation](evaluation/README.md) found
+two material limitations. A four-second no-blink interval could trigger
+the original personal policy. The default now requires 30 seconds of
+valid blink-rate observation. In 100 synthetic regular-blink phase trials,
+the old policy alerted in 100 cases and the revised one in zero cases.
+These counts characterize the scripted stress cases.
+
+With the original EAR threshold frozen at 0.291, an independent Eyeblink8
+60-second capture slice produced 65 complete predicted blinks against
+four annotated intervals: three matches, 62 false positives and one missed
+event (precision 4.62%, recall 75.00%, F1 8.70%). The full independent run
+used the native Windows host; the first 16 frames were checked on QNX,
+with matching eye states and maximum absolute EAR difference 0.000001.
+
+The 52-frame demo is shorter than the new observation window and produces
+no preventive alert under the current default. Its two sustained-closure
+warnings remain. The earlier 2.20-second lead is retained as a legacy
+four-second-window replay, reproducible with --blink-window-s 4.
+The [current transcript](agent/demo_transcript.txt) and
+[historical transcript](agent/demo_transcript_legacy.txt) identify the change.
+The fixed threshold failed to generalize; fatigue-prediction accuracy
+remains unmeasured.
+
 ## Build & run
 
 Prerequisites: QNX SDP 8.0 (non-commercial licence), the official QEMU Quick
@@ -217,7 +242,7 @@ The four inputs are scaled to [0, 1].
   Night hours and dark lighting share one factor. Road and cabin temperature
   select the other learned advances.
 - **B** = clip(abs(recent blink rate − personal baseline) / personal
-  baseline), using the trailing four seconds of observed eye time.
+  baseline), using the trailing 30 seconds of valid observed eye time. The legacy\n  configuration used four seconds.
 - **E** = clip(positive change in closed-eye share / 0.5), comparing the
   last 1.2 seconds with the preceding 1.2 seconds.
 - **M** = clip(1 − recent mean head_move / preceding mean head_move), using
@@ -226,7 +251,7 @@ The four inputs are scaled to [0, 1].
 Total risk = 100 × (0.55C + 0.25B + 0.15E + 0.05M).
 The preventive gate uses 100 × (0.55C + 0.25B) and fires at 65. The demo starts
 at 100 minutes on a night highway trip with a 27 °C cabin, compared with
-77.36 minutes of learned onset. Frame 20 (4.00 s) crosses the preventive
+77.36 minutes of learned onset. In the legacy four-second-window demonstration, frame 20 (4.00 s) crosses the preventive
 gate at 73.31. The simulated tools call voice_reminder, rest_stop_lookup and
 cabin_precool in that order. They report an 8.4 km service area and a
 25 °C cabin target.

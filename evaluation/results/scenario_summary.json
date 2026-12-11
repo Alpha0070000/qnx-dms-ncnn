@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "duration_s_per_case": 120,
+  "fps": 5,
+  "scenarios": 125,
+  "phase_trials_per_policy": 100,
+  "nuisance_alert_trials": {
+    "personal_4s": 100,
+    "personal_30s": 0
+  },
+  "caveat": "Synthetic normal-blink stress cases; these counts are not real-driver false-positive rates.",
+  "ablation": "Removed feature weights are set to zero without renormalizing or retuning threshold 65."
+}

@@ -1,0 +1,61 @@
+{
+  "dataset": "Eyeblink8/video1",
+  "independent_of_original_calibration_clip": true,
+  "threshold": 0.291,
+  "threshold_retuned": false,
+  "frames": 1665,
+  "capture_duration_s": 59.984614,
+  "time_source": "original capture sidecar; nominal container rate is 30 fps",
+  "inference": "Windows native x86_64 host, ncnn scalar configuration with SSE2 baseline, one thread",
+  "fatigue_ground_truth": false,
+  "coverage": {
+    "landmark_frames": 1665,
+    "total_frames": 1665,
+    "ratio": 1.0,
+    "visible_both_eyes": 1665
+  },
+  "frame_fully_closed": {
+    "tp": 14,
+    "fp": 1525,
+    "fn": 0,
+    "precision": 0.009096816114359974,
+    "recall": 1.0,
+    "f1": 0.0180296200901481,
+    "tn": 126,
+    "definition": "positive = both eyes tagged 90-100% closed; invisible frames excluded"
+  },
+  "blink_events": {
+    "tp": 3,
+    "fp": 62,
+    "fn": 1,
+    "precision": 0.046153846153846156,
+    "recall": 0.75,
+    "f1": 0.08695652173913043,
+    "matches": [
+      {
+        "predicted": 21,
+        "truth": 0,
+        "iou": 1.0
+      },
+      {
+        "predicted": 39,
+        "truth": 2,
+        "iou": 0.8818114874815911
+      },
+      {
+        "predicted": 64,
+        "truth": 3,
+        "iou": 0.32671921717858365
+      }
+    ],
+    "predicted_complete": 65,
+    "truth_complete": 4,
+    "predicted_boundary_or_interrupted": 2,
+    "truth_boundary": 0,
+    "matching": "one-to-one interval IoU >= 0.1; no timing tolerance added"
+  },
+  "source_sha256": {
+    "26122013_223310_cam.tag": "81b2ea287ec0b960d38763931d9b6007b941948866097074681b68340d912ffe",
+    "26122013_223310_cam.txt": "792dae6354bcc4b7fc19a40567e9883ba03bf49fe33fa4a7e0d57fb61e8cc59a"
+  }
+}
