@@ -1,0 +1,110 @@
+{
+  "protocol_id": "recall-optimization-20261212-v1",
+  "calibration_video_ids": [
+    2,
+    3
+  ],
+  "test_video_ids": [
+    9,
+    10,
+    11
+  ],
+  "excluded_seen_videos": [
+    1,
+    4,
+    8
+  ],
+  "selection": "First 120 seconds of original capture time in every video; all native frames. If shorter, use all available frames. No selection by outcomes.",
+  "split_unit": "video/session only; identities not verified, do not claim subject-disjoint",
+  "duration_s": 120.0,
+  "prefix_s": 10.0,
+  "baseline_min_samples": 30,
+  "quantile": 0.9,
+  "candidates": {
+    "baseline_mode": [
+      "frozen",
+      "rolling_open"
+    ],
+    "history_s": [
+      2.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "median_window_s": [
+      0.0,
+      0.04,
+      0.08
+    ],
+    "ratio": [
+      0.8,
+      0.805,
+      0.81,
+      0.815,
+      0.82,
+      0.825,
+      0.83,
+      0.835,
+      0.84,
+      0.845,
+      0.85,
+      0.855,
+      0.86,
+      0.865,
+      0.87,
+      0.875,
+      0.88,
+      0.885,
+      0.89,
+      0.895,
+      0.9,
+      0.905,
+      0.91,
+      0.915,
+      0.92,
+      0.925,
+      0.93,
+      0.935,
+      0.94,
+      0.945,
+      0.95,
+      0.955,
+      0.96,
+      0.965,
+      0.97,
+      0.975,
+      0.98,
+      0.985,
+      0.99,
+      0.995
+    ]
+  },
+  "rolling_policy": "P90 of prior valid predicted-open filtered EAR observations in a time window; classify current sample against prior baseline, then update. Freeze baseline during predicted closure. Never infer a new baseline from future frames or test labels.",
+  "diagnosis": "Calibration videos 2/3 only: compare raw and filtered blink minima, prior open baseline drift, and label/prediction overlap. Existing test 4/8 metrics are historical only, not used for parameter selection.",
+  "selection_rule": "Prefer candidates with pooled calibration event precision >=0.50 and each calibration video precision >=0.35. Among feasible candidates maximize macro event F2, then macro recall, macro F1, macro strict-frame F1, fewer FP, then candidate enumeration order. If none feasible use highest macro F1 and mark precision target failed. Recall >=0.70 is an unmet-or-met target, not a promised result.",
+  "metrics": "Reuse committed calibration evaluator score(): one-to-one greedy IoU>=0.1; same prefix excluded for every comparator; strict both-fully-closed frame metrics separately. Gaps>0.5s, missing labels and incomplete event boundaries handled as previous study.",
+  "comparators": [
+    "raw_0.291",
+    "previous_fitted_absolute_0.264_median_0.08",
+    "previous_relative_0.890_median_0.08",
+    "selected_new_policy"
+  ],
+  "freeze": "Commit/push selected parameters, diagnostics and scoring code BEFORE extracting, inferring or reading held-out labels for videos 9/10/11. One final score run; no retuning from outcomes.",
+  "source": "https://www.blinkingmatters.com/research",
+  "archive_url": "https://www.blinkingmatters.com/files/upload/research/eyeblink8.zip",
+  "archive_sha256": "856cb82f3437f3c0d94633027cb74cf74186920ca5926aeebb630d715eba9295",
+  "models": {
+    "RFB-320.param": "182288b3e1919b66d6de0a82c0e63f67eee09207d7c46f1d55144a03a751f980",
+    "RFB-320.bin": "4f2554426934e9623f0e25c0825c3a14e807277bdffba8ad69aa4881a935bf47",
+    "pfld-sim.param": "a7f08130dff4d611b0e2f2f155aa59213a9b18a3a7386ba0710e55602f633a04",
+    "pfld-sim.bin": "d9d3fe52bf40684aaa7792ea6a37d60929af7fd0e133a6bcd91d388245c4fb30"
+  },
+  "license_as_stated_by_publisher": "GPL-3.0 (dataset kept outside source repository)",
+  "environment": "Unchanged native Windows ncnn scalar/SSE2, 1 thread. New full inference is not a QNX full run.",
+  "limits": [
+    "No fatigue ground truth",
+    "No real-driver warning or intervention efficacy claim",
+    "Unlabeled startup calibration is explicit test-time normalization, with prefix excluded",
+    "5 fps cannot resolve all short blinks"
+  ]
+}
