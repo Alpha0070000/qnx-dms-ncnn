@@ -40,4 +40,4 @@ Publication URL and saved-draft status are recorded after upload.
 
 ## Publication
 
-[Public narrated video](https://www.youtube.com/watch?v=uHOWshWpifg), 176.2 seconds, 1280x720 H.264/AAC. YouTube completed checks without reporting issues. The Devpost draft update is awaiting a renewed browser verification; final hackathon submission has not been performed.
+[Public narrated video](https://www.youtube.com/watch?v=uHOWshWpifg), 176.2 seconds, 1280x720 H.264/AAC. YouTube completed checks without reporting issues. The Devpost story and public video URL were saved successfully after resolving a stale draft version and manual browser verification. The draft shows **4/5 steps done**, with no error banner. Final hackathon submission has not been performed.
