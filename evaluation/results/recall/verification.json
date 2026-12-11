@@ -1,0 +1,10 @@
+{
+  "regression_checks_passed": 35,
+  "production_cli_identical_rows": 3574,
+  "old_eye_state_identical_calibration_rows": 7152,
+  "test_folders_absent_before_freeze": [
+    9,
+    10,
+    11
+  ]
+}

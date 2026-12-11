@@ -1,5 +1,5 @@
 {
-  "protocol_id": "recall-optimization-20261212-v1",
+  "protocol_id": "recall-optimization-20261212-v2",
   "calibration_video_ids": [
     2,
     3
@@ -82,7 +82,7 @@
   "rolling_policy": "P90 of prior valid predicted-open filtered EAR observations in a time window; classify current sample against prior baseline, then update. Freeze baseline during predicted closure. Never infer a new baseline from future frames or test labels.",
   "diagnosis": "Calibration videos 2/3 only: compare raw and filtered blink minima, prior open baseline drift, and label/prediction overlap. Existing test 4/8 metrics are historical only, not used for parameter selection.",
   "selection_rule": "Prefer candidates with pooled calibration event precision >=0.50 and each calibration video precision >=0.35. Among feasible candidates maximize macro event F2, then macro recall, macro F1, macro strict-frame F1, fewer FP, then candidate enumeration order. If none feasible use highest macro F1 and mark precision target failed. Recall >=0.70 is an unmet-or-met target, not a promised result.",
-  "metrics": "Reuse committed calibration evaluator score(): one-to-one greedy IoU>=0.1; same prefix excluded for every comparator; strict both-fully-closed frame metrics separately. Gaps>0.5s, missing labels and incomplete event boundaries handled as previous study.",
+  "metrics": "Same frozen truth intervals, prefix, gaps and greedy one-to-one IoU>=0.1 matcher. New detector predictions are confirmed blink intervals (with an explicit duration rule), not all eye_state runs. Strict fully-closed frame metrics are still computed from unchanged eye_state. Missing detections count as FN; no truth is excluded because a candidate is absent/unknown.",
   "comparators": [
     "raw_0.291",
     "previous_fitted_absolute_0.264_median_0.08",
@@ -106,5 +106,39 @@
     "No real-driver warning or intervention efficacy claim",
     "Unlabeled startup calibration is explicit test-time normalization, with prefix excluded",
     "5 fps cannot resolve all short blinks"
-  ]
+  ],
+  "calibration_only_amendment": "600 threshold-only configurations did not meet recall target. Preserve those artifacts. Add a separate temporal blink event channel; original severe-eye-state channel stays exactly previous 0.890/P90/80ms configuration. No held-out media have been extracted.",
+  "temporal_candidates": {
+    "history_s": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "blink_quantile": [
+      0.5,
+      0.9
+    ],
+    "blink_median_s": [
+      0.0,
+      0.04
+    ],
+    "blink_ratio": [
+      0.9,
+      0.92,
+      0.94,
+      0.96,
+      0.98,
+      0.99
+    ],
+    "min_blink_s": [
+      0.04,
+      0.08,
+      0.12
+    ],
+    "max_blink_s": [
+      0.6,
+      1.0
+    ]
+  },
+  "temporal_algorithm": "Rolling quantile of PRIOR filtered EAR is a local blink reference. A dip below ratio starts a candidate; freeze its reference until recovery at min(1,ratio+0.01)*reference. Confirm blink only after observed recovery and duration in [min,max]. Gaps/missing frames interrupt candidates. Timeout invalidates candidate without counting a blink; suppression ends after return to rolling reference. Original eye_state remains the historical stricter classifier, while blink_count uses confirmed temporal events."
 }

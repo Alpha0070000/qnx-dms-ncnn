@@ -42,6 +42,13 @@ class AdaptiveEar(EarCalibration):
         return result
 
 
+def make_policy(parameters):
+    if parameters.get('policy_family') == 'temporal_blink':
+        from temporal_blink import TemporalBlink
+        return TemporalBlink(parameters)
+    return AdaptiveEar(parameters)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--events',type=Path,required=True)
@@ -51,7 +58,7 @@ def main():
     args = parser.parse_args()
     if args.events.resolve() == args.output.resolve():
         parser.error('Preserve raw events; use a separate output path')
-    policy = AdaptiveEar(json.loads(args.parameters.read_text()))
+    policy = make_policy(json.loads(args.parameters.read_text()))
     rows = [json.loads(l) for l in args.events.read_text().splitlines()]
     if args.timestamps_json:
         times = json.loads(args.timestamps_json.read_text())
@@ -61,7 +68,7 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open('w',encoding='utf-8',newline='\n') as out:
         for row in rows:out.write(json.dumps(policy.update(row),separators=(',',':'),allow_nan=False)+'\n')
-    print(f'Final baseline={policy.baseline}; threshold={policy.threshold}; blinks={policy.blink_count}')
+    print(f'Complete confirmed blinks={policy.blink_count}')
 
 
 if __name__ == '__main__':
