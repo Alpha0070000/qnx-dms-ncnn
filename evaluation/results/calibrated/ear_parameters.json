@@ -1,0 +1,41 @@
+{
+  "prefix_s": 10.0,
+  "quantile": 0.9,
+  "baseline_min_samples": 30,
+  "median_window_s": 0.08,
+  "ratio": 0.89,
+  "absolute_comparator": 0.264,
+  "calibration_video_ids": [
+    2,
+    3
+  ],
+  "test_video_ids": [
+    4,
+    8
+  ],
+  "protocol_sha256": "56d9a769c3973277d16bbe8a1f0179039c10e7b39afbcd8934267bc30514c3f8",
+  "code_sha256": {
+    "evaluation/calibrate_ear.py": "8b36263229f3c9a0a2cccd68fc43d78c04a98ac431f89fb56bcd346187f54fe3",
+    "agent/ear_calibration.py": "b07c7d13f2d2e01dc222b29fd5292e83ad7976d1731a5a46e107d84185c9ae23"
+  },
+  "selection": {
+    "relative": {
+      "family": "relative",
+      "value": 0.89,
+      "macro_event_f1": 0.4,
+      "macro_frame_f1": 0.25841900035448423,
+      "event_tp": 17,
+      "event_fp": 30,
+      "event_fn": 28
+    },
+    "absolute": {
+      "family": "absolute",
+      "value": 0.264,
+      "macro_event_f1": 0.4175438596491228,
+      "macro_frame_f1": 0.2442293534277424,
+      "event_tp": 14,
+      "event_fp": 9,
+      "event_fn": 31
+    }
+  }
+}

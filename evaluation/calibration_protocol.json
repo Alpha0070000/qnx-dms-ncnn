@@ -1,5 +1,5 @@
 {
-  "protocol_id": "ear-calibration-holdout-v2",
+  "protocol_id": "ear-calibration-holdout-v3",
   "development_only": [
     "Pexels 5336774 (original)",
     "Eyeblink8/video1 (already evaluated)"
@@ -14,7 +14,7 @@
   ],
   "split_unit": "video/session; subject identities not established, do not claim subject-disjoint",
   "selection": "First 120 seconds of capture time from each selected video, all native frames, no cherry-picking",
-  "baseline": "P90 EAR from valid samples in [0,10) seconds. Freeze after prefix; prefix produces unknown eye state and is excluded from all policies metrics. No labels used in test prefix.",
+  "baseline": "P90 of causal 0.08s median EAR in [0,10) seconds. Freeze after prefix; prefix unknown and excluded from every policy score; no labels used in test prefix.",
   "baseline_min_samples": 30,
   "prefix_s": 10.0,
   "duration_s": 120.0,
@@ -185,7 +185,7 @@
     0.348,
     0.35
   ],
-  "selection_objective": "Maximum macro event F1 across calibration videos; ties: macro frame F1, fewer event FP, lower threshold. No hysteresis or temporal smoothing added.",
+  "selection_objective": "Maximum macro event F1 across calibration videos; ties: macro frame F1, fewer event FP, lower threshold. Fixed causal 0.08s median preprocessing for fitted policies; no hysteresis. Original fixed 0.291 comparator retains raw EAR.",
   "runtime_policy": "Relative threshold = frozen fitted ratio * per-session prefix baseline. Absolute grid is a comparison, not selectable on test results.",
   "test_rule": "Commit selected parameters and code SHA before extracting/inferring/scoring test videos. Run held-out tests once; no changes from their labels.",
   "metric": "Same one-to-one greedy IoU >=0.1 event matcher as v1; complete runs after prefix only; strict both fully closed visible-frame metrics; unknown predictions negative, coverage separate.",
@@ -205,5 +205,7 @@
     "No fatigue truth or online latency claims",
     "Only video-disjoint; no subject-generalization claim",
     "Test-time unlabeled warmup is explicit calibration, not labeled test tuning"
-  ]
+  ],
+  "amendment_before_holdout": "After initial calibration-only macro event F1 0.2972, add fixed causal 0.08s median preprocessing. No held-out data extracted or scored at amendment. Retain unsmoothed calibration artifacts.",
+  "median_window_s": 0.08
 }

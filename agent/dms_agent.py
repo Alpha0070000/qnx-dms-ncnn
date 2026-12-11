@@ -190,7 +190,7 @@ def safety_report(profile: dict, tools: SimulatedTools, peak: tuple[float, Frame
 
 def replay(frames: Iterator[Frame], profile: dict, *,
            initial_context: Context = INITIAL_CONTEXT, initial_driven_min: float = INITIAL_DRIVEN_MIN,
-           blink_window_s: float = BLINK_WINDOW_S) -> str:
+           blink_window_s: float = BLINK_WINDOW_S, scripted_reply_at_s: float = REPLY_AT_S) -> str:
     window = PerceptionWindow(blink_window_s)
     tools = SimulatedTools()
     context = initial_context
@@ -237,7 +237,7 @@ def replay(frames: Iterator[Frame], profile: dict, *,
             target_c = tools.cabin_precool(frame)
             cool_at = frame.ts + COOLING_DELAY_S
 
-        if level == "preventive" and not reply_sent and frame.ts + EPS >= REPLY_AT_S:
+        if level == "preventive" and not reply_sent and frame.ts + EPS >= scripted_reply_at_s:
             reply_sent = True
             hold_until = frame.ts + REPLY_GRACE_S
             log(frame, "DRIVER [scripted]: \"I'm fine, just rubbed my eyes\"")
