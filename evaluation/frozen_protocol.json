@@ -1,0 +1,28 @@
+{
+  "protocol_id": "frozen-independent-v1",
+  "selected_before_inference": true,
+  "dataset": "Eyeblink8",
+  "source": "https://www.blinkingmatters.com/research",
+  "archive_url": "https://www.blinkingmatters.com/files/upload/research/eyeblink8.zip",
+  "license_as_stated_by_publisher": "GPL-3.0 (dataset kept outside source repository)",
+  "selection": "First numbered video, first 60 seconds; native frame rate; no model/threshold tuning on these frames",
+  "face_detector": "RFB-320",
+  "landmarks": "PFLD WFLW-98",
+  "ear_threshold": 0.291,
+  "eye_states": "mean EAR below threshold = closed",
+  "rfb_score_threshold": 0.7,
+  "nms_iou_threshold": 0.3,
+  "event_matching": "one-to-one temporal interval IoU >= 0.1, matched greedily by highest IoU; report partial boundary runs separately",
+  "frame_labels": "both eyes fully closed = positive; either eye not visible = excluded; other visible frames = negative",
+  "blink_ground_truth": "union of contiguous annotated blink intervals, merging left/right by frame blink ID; exclude boundary-truncated events",
+  "onset_prediction": "No fatigue ground truth in blink footage; no fatigue accuracy or real-world lead-time claim",
+  "inference_environment": "Windows native host ncnn scalar build; QNX equivalence spot-check if available",
+  "models": {
+    "RFB-320.param": "182288b3e1919b66d6de0a82c0e63f67eee09207d7c46f1d55144a03a751f980",
+    "RFB-320.bin": "4f2554426934e9623f0e25c0825c3a14e807277bdffba8ad69aa4881a935bf47",
+    "pfld-sim.param": "a7f08130dff4d611b0e2f2f155aa59213a9b18a3a7386ba0710e55602f633a04",
+    "pfld-sim.bin": "d9d3fe52bf40684aaa7792ea6a37d60929af7fd0e133a6bcd91d388245c4fb30"
+  },
+  "timestamp_handling": "Nominal video 30 fps; evaluate with original capture-time sidecar rebased at frame 0. Select frames <60s capture time.",
+  "selected_frames": 1665
+}
