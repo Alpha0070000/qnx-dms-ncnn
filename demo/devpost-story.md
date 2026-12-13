@@ -42,3 +42,6 @@ These are pooled blink-event metrics using one-to-one temporal IoU >=0.1, not th
 Remaining errors, pose/light drift, warmup assumptions and 5-fps undersampling prevent a claim that threshold transfer is fully solved. We need more subject-disjoint data, reliable closure features, longer real profile histories and labeled fatigue validation. The demo does not establish a real-world warning lead or causal intervention benefit. Hardware performance remains unmeasured.
 
 This is an individual personal project using personal equipment/accounts and public or synthetic data; no employer code, documents or data are used. Project code is MIT with upstream attributions. Eyeblink8 is published at https://www.blinkingmatters.com/research under GPL3 as stated there; original videos and labels stay outside the repository. Original Pexels source is https://www.pexels.com/video/5336774/ (Andy Barbour, Pexels license). Narration is offline Microsoft Zira synthetic speech.
+
+
+The linked 176.2-second video was recorded on December 11, 2026. It shows that dated perception evaluation and a fully synthetic policy fixture. The December 13 RGB/tracking negative results and EAR-trend presentation update are documented above and in the repository; they are not shown in this earlier video.

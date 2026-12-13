@@ -1,0 +1,16 @@
+{
+  "status": "submitted",
+  "project_url": "https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0",
+  "submission_id": 1335526,
+  "hackathon": "QNX Global Hackathon",
+  "message": "Project submitted!",
+  "observed_at_utc": "2026-12-13T13:34:07.025Z",
+  "observed_at_beijing": "2026-12-13 21:34:07 +08:00",
+  "github_main": "d92fea6e98670448e13d326b77e9cfc5ff435c68",
+  "github_visibility": "public",
+  "license": "MIT",
+  "video_url": "https://www.youtube.com/watch?v=uHOWshWpifg",
+  "video_public": true,
+  "algorithm_modified": false,
+  "independent_test_accessed": false
+}

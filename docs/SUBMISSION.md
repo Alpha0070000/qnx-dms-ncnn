@@ -1,0 +1,61 @@
+# Final submission record
+
+**Status — submitted.** Devpost displayed **Project submitted!** and listed QNX
+Global Hackathon under **SUBMITTED TO**. The confirmation was observed on
+December 13, 2026 at 21:34:07 Beijing time (13:34:07 UTC). This is the observation
+time of the confirmation; no separate server processing timestamp was supplied.
+
+| Item | Recorded value |
+|---|---|
+| Project | [Guardian Agent](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) |
+| Hackathon | QNX Global Hackathon |
+| Category | Automotive & Mobility |
+| Submission ID | 1335526 |
+| Submitted code baseline | [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6) |
+| Merged review | [PR #1](https://github.com/Alpha0070000/qnx-dms-ncnn/pull/1), head 29c66dd |
+| Repository | Public, MIT project-code license, verified during final submission |
+| Video | [Public YouTube demonstration](https://www.youtube.com/watch?v=uHOWshWpifg), approximately 176.2 seconds |
+
+![Devpost confirmation banner and QNX Global Hackathon submitted-to section](submission-confirmation.png)
+
+The [machine-readable receipt](submission-receipt.json) records the observed
+confirmation and verified baseline. Later documentation commits update the
+repository beyond this submission baseline without changing the algorithms.
+
+## Material alignment
+
+The repository was found to be Private during the final check and was changed
+to Public under the owner's existing authorization. GitHub API verification
+then returned private=false and MIT. PR #1 was confirmed merged and the main
+SHA matched the baseline above.
+
+The saved Devpost story initially lacked the December 13 negative results.
+The final story was synchronized with the reviewed repository text, followed
+by a note dating the retained video. The [submitted story source](../demo/devpost-story.md)
+includes that note. The technology explanation in Additional info also
+distinguishes measured QNX telemetry, current host EAR-trend presentation and
+the separate synthetic policy fixture.
+
+The video was recorded on December 11. It shows measured QNX integration,
+that earlier held-out blink evaluation, and a fully synthetic policy replay.
+The December 13 RGB/tracking calibration failures and later presentation
+changes are documented in the story and repository, and are absent from that
+earlier recording. The video was checked using its visual content, published
+player metadata and narration script; no new video or full audio transcription
+was produced during the final check.
+
+The first submission attempt encountered a connection error. A server read
+still showed DRAFT, so a second attempt was made after the automatic security
+check completed. It returned the explicit success banner preserved above.
+
+## Scope retained at submission
+
+QNX integration is measured in a QEMU TCG environment. Driver histories,
+policy fixtures, driver replies and intervention tools include synthetic or
+simulated components. Reliable generalized blink counting, real-world fatigue
+prediction, intervention efficacy and physical-device performance remain
+unvalidated. The new RGB independent test material remains unused.
+
+This documentation update does not alter algorithm code, models, thresholds,
+calibration results or independent test material. The [system overview](project-overview.png)
+shows the execution and evidence boundaries.

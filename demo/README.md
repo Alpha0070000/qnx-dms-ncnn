@@ -35,9 +35,15 @@ Held-out metrics use [Eyeblink8](https://www.blinkingmatters.com/research),
 GPL3 as stated by its publisher; source videos/tags are not bundled and
 their source image frames are not used in this presentation.
 
-The source for the updated Devpost narrative is `devpost-story.md`.
-Publication URL and saved-draft status are recorded after upload.
+The source for the final submitted Devpost narrative is `devpost-story.md`.
+It includes the December 13 negative results and an explicit date note for the
+earlier video. The [project overview](../docs/project-overview.png) distinguishes
+measured QNX integration, host processing and synthetic inputs.
 
 ## Publication
 
-[Public narrated video](https://www.youtube.com/watch?v=uHOWshWpifg), 176.2 seconds, 1280x720 H.264/AAC. YouTube completed checks without reporting issues. The Devpost story and public video URL were saved successfully after resolving a stale draft version and manual browser verification. The draft shows **4/5 steps done**, with no error banner. Final hackathon submission has not been performed.
+[Public narrated video](https://www.youtube.com/watch?v=uHOWshWpifg), recorded December 11, 2026, 176.2 seconds, 1280x720 H.264/AAC. Public player metadata was rechecked during submission and reported playable, private=false and unlisted=false. The retained video does not show the December 13 RGB/tracking negative results or later EAR-trend presentation changes; the final submitted story explains that scope.
+
+**Final hackathon submission succeeded on December 13, 2026.** The confirmation **Project submitted!** was observed at 21:34:07 Beijing time (13:34:07 UTC). Submission 1335526 is entered in QNX Global Hackathon, Automotive & Mobility. This supersedes the previous DRAFT 4/5 status.
+
+[Submitted project](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and screenshot](../docs/SUBMISSION.md)

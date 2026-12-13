@@ -1,5 +1,7 @@
 # Driver Monitoring Prototype on QNX 8.0
 
+**Submitted to QNX Global Hackathon on December 13, 2026.** The Devpost page confirmed **Project submitted!** The submission code baseline is [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6). [Project page](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and evidence](docs/SUBMISSION.md) · [Public video, recorded December 11](https://www.youtube.com/watch?v=uHOWshWpifg).
+
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
 perception test processes a recorded image sequence in the QEMU Quick
 Start guest and writes per-frame JSONL. It uses UltraFace for face boxes and
@@ -13,6 +15,21 @@ image. Timing on the QEMU TCG validation setup measures this offline
 pipeline under software emulation.
 
 Previous evaluation (2026-12-11): [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
+
+## System and evidence overview
+
+![Project overview showing measured QNX telemetry, host Python processing, synthetic inputs and a separate host calibration experiment](docs/project-overview.png)
+
+[Vector diagram](docs/project-overview.svg) · [Diagram source](docs/render_overview.py)
+
+| Part | Execution and input | What it establishes |
+|---|---|---|
+| QNX perception | C++ / ncnn in QNX 8.0 x86_64, QEMU TCG; 52 recorded public-video frames | Measured face boxes, 98 landmarks, EAR and motion telemetry; offline integration |
+| Host profile | Python; 14 synthetic days / 28 trips, seeded with measured open-eye EAR | Recovery of injected personal patterns; profile files remain on the host |
+| Host policy | Measured JSONL replay or a separate 60-second scripted fixture | Explicit risk/state-machine behavior, EAR-trend quality display and simulated tools; fixed-template reports |
+| Host RGB experiments | Full-frame calibration clips, eye crops, appearance classifiers and tracking | Negative blink-count evidence; this experimental chain has not been deployed to QNX |
+
+Solid teal arrows carry measured telemetry; dashed amber arrows carry synthetic inputs. The new RGB holdout remains unused. Real-driver fatigue prediction, causal intervention benefit and real-hardware performance remain unvalidated. The December 11 video predates the December 13 RGB/tracking study and presentation changes; the submitted story and current documentation include those later results.
 
 ## RGB continuous-video study status — 2026-12-13
 
