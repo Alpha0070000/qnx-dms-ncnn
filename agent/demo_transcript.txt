@@ -3,65 +3,65 @@ Input demo_events.jsonl: QNX perception clip; scenario and driver reply are simu
 Trip at night on highway, cabin=27.0C, driven=100min.
 Personal baselines: blink=13.9518 bpm (synthetic), open-eye EAR=0.308301 (QNX clip).
 Blink-rate window: 30s of valid observations; unavailable windows contribute zero.
-[t=00.00s f=00] OBS eye=closed cabin=27.0C driven=100.00min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=1.000 E=0.000 M=0.000 precursor=48.25 risk=48.25 level=monitoring
-[t=00.20s f=01] OBS eye=open cabin=27.0C driven=100.00min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.500 E=0.000 M=0.000 precursor=48.25 risk=48.25 level=monitoring
-[t=00.40s f=02] OBS eye=open cabin=27.0C driven=100.01min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.333 E=0.000 M=0.000 precursor=48.26 risk=48.26 level=monitoring
-[t=00.60s f=03] OBS eye=open cabin=27.0C driven=100.01min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.250 E=0.000 M=0.000 precursor=48.26 risk=48.26 level=monitoring
-[t=00.80s f=04] OBS eye=open cabin=27.0C driven=100.01min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.200 E=0.000 M=0.000 precursor=48.26 risk=48.26 level=monitoring
-[t=01.00s f=05] OBS eye=open cabin=27.0C driven=100.02min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.167 E=0.000 M=0.000 precursor=48.27 risk=48.27 level=monitoring
-[t=01.20s f=06] OBS eye=open cabin=27.0C driven=100.02min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.27 risk=48.27 level=monitoring
-[t=01.40s f=07] OBS eye=open cabin=27.0C driven=100.02min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.338 precursor=48.27 risk=49.96 level=monitoring
-[t=01.60s f=08] OBS eye=open cabin=27.0C driven=100.03min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.331 precursor=48.27 risk=49.93 level=monitoring
-[t=01.80s f=09] OBS eye=open cabin=27.0C driven=100.03min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.291 precursor=48.28 risk=49.73 level=monitoring
-[t=02.00s f=10] OBS eye=open cabin=27.0C driven=100.03min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.062 precursor=48.28 risk=48.59 level=monitoring
-[t=02.20s f=11] OBS eye=open cabin=27.0C driven=100.04min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.28 risk=48.28 level=monitoring
-[t=02.40s f=12] OBS eye=open cabin=27.0C driven=100.04min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.29 risk=48.29 level=monitoring
-[t=02.60s f=13] OBS eye=open cabin=27.0C driven=100.04min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.29 risk=48.29 level=monitoring
-[t=02.80s f=14] OBS eye=open cabin=27.0C driven=100.05min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.198 precursor=48.29 risk=49.28 level=monitoring
-[t=03.00s f=15] OBS eye=open cabin=27.0C driven=100.05min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.248 precursor=48.30 risk=49.54 level=monitoring
-[t=03.20s f=16] OBS eye=open cabin=27.0C driven=100.05min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.370 precursor=48.30 risk=50.15 level=monitoring
-[t=03.40s f=17] OBS eye=open cabin=27.0C driven=100.06min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.521 precursor=48.30 risk=50.91 level=monitoring
-[t=03.60s f=18] OBS eye=open cabin=27.0C driven=100.06min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.389 precursor=48.31 risk=50.25 level=monitoring
-[t=03.80s f=19] OBS eye=open cabin=27.0C driven=100.06min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.524 precursor=48.31 risk=50.93 level=monitoring
-[t=04.00s f=20] OBS eye=open cabin=27.0C driven=100.07min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.249 precursor=48.31 risk=49.56 level=monitoring
-[t=04.20s f=21] OBS eye=open cabin=27.0C driven=100.07min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.31 risk=48.31 level=monitoring
-[t=04.40s f=22] OBS eye=open cabin=27.0C driven=100.07min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.32 risk=48.32 level=monitoring
-[t=04.60s f=23] OBS eye=open cabin=27.0C driven=100.08min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.32 risk=48.32 level=monitoring
-[t=04.80s f=24] OBS eye=open cabin=27.0C driven=100.08min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.32 risk=48.32 level=monitoring
-[t=05.00s f=25] OBS eye=open cabin=27.0C driven=100.08min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.33 risk=48.33 level=monitoring
-[t=05.20s f=26] OBS eye=open cabin=27.0C driven=100.09min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.33 risk=48.33 level=monitoring
-[t=05.40s f=27] OBS eye=open cabin=27.0C driven=100.09min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.33 risk=48.33 level=monitoring
-[t=05.60s f=28] OBS eye=open cabin=27.0C driven=100.09min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.34 risk=48.34 level=monitoring
-[t=05.80s f=29] OBS eye=open cabin=27.0C driven=100.10min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.34 risk=48.34 level=monitoring
-[t=06.00s f=30] OBS eye=closed cabin=27.0C driven=100.10min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.167 E=0.333 M=0.000 precursor=48.34 risk=53.34 level=monitoring
-[t=06.20s f=31] OBS eye=closed cabin=27.0C driven=100.10min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.333 E=0.667 M=0.000 precursor=48.34 risk=58.34 level=monitoring
+[t=00.00s f=00] OBS eye=closed ear=0.2854 qual=ok cabin=27.0C driven=100.00min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=1.000 E=0.000 M=0.000 precursor=48.25 risk=48.25 level=monitoring
+[t=00.20s f=01] OBS eye=open ear=0.3074 qual=ok cabin=27.0C driven=100.00min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.500 E=0.000 M=0.000 precursor=48.25 risk=48.25 level=monitoring
+[t=00.40s f=02] OBS eye=open ear=0.3107 qual=ok cabin=27.0C driven=100.01min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.333 E=0.000 M=0.000 precursor=48.26 risk=48.26 level=monitoring
+[t=00.60s f=03] OBS eye=open ear=0.3175 qual=ok cabin=27.0C driven=100.01min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.250 E=0.000 M=0.000 precursor=48.26 risk=48.26 level=monitoring
+[t=00.80s f=04] OBS eye=open ear=0.3099 qual=ok cabin=27.0C driven=100.01min onset=77.36min blink_bpm=warming-up C=0.877 B=0.000 closed_share=0.200 E=0.000 M=0.000 precursor=48.26 risk=48.26 level=monitoring
+[t=01.00s f=05] OBS eye=open ear=0.3150 qual=ok cabin=27.0C driven=100.02min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.167 E=0.000 M=0.000 precursor=48.27 risk=48.27 level=monitoring
+[t=01.20s f=06] OBS eye=open ear=0.3146 qual=ok cabin=27.0C driven=100.02min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.27 risk=48.27 level=monitoring
+[t=01.40s f=07] OBS eye=open ear=0.3071 qual=ok cabin=27.0C driven=100.02min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.338 precursor=48.27 risk=49.96 level=monitoring
+[t=01.60s f=08] OBS eye=open ear=0.3117 qual=ok cabin=27.0C driven=100.03min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.331 precursor=48.27 risk=49.93 level=monitoring
+[t=01.80s f=09] OBS eye=open ear=0.3111 qual=ok cabin=27.0C driven=100.03min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.291 precursor=48.28 risk=49.73 level=monitoring
+[t=02.00s f=10] OBS eye=open ear=0.3191 qual=ok cabin=27.0C driven=100.03min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.062 precursor=48.28 risk=48.59 level=monitoring
+[t=02.20s f=11] OBS eye=open ear=0.3130 qual=ok cabin=27.0C driven=100.04min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.28 risk=48.28 level=monitoring
+[t=02.40s f=12] OBS eye=open ear=0.3106 qual=ok cabin=27.0C driven=100.04min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.29 risk=48.29 level=monitoring
+[t=02.60s f=13] OBS eye=open ear=0.3093 qual=ok cabin=27.0C driven=100.04min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.29 risk=48.29 level=monitoring
+[t=02.80s f=14] OBS eye=open ear=0.3094 qual=ok cabin=27.0C driven=100.05min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.198 precursor=48.29 risk=49.28 level=monitoring
+[t=03.00s f=15] OBS eye=open ear=0.3142 qual=ok cabin=27.0C driven=100.05min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.248 precursor=48.30 risk=49.54 level=monitoring
+[t=03.20s f=16] OBS eye=open ear=0.3144 qual=ok cabin=27.0C driven=100.05min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.370 precursor=48.30 risk=50.15 level=monitoring
+[t=03.40s f=17] OBS eye=open ear=0.3043 qual=ok cabin=27.0C driven=100.06min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.521 precursor=48.30 risk=50.91 level=monitoring
+[t=03.60s f=18] OBS eye=open ear=0.3149 qual=ok cabin=27.0C driven=100.06min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.389 precursor=48.31 risk=50.25 level=monitoring
+[t=03.80s f=19] OBS eye=open ear=0.3055 qual=ok cabin=27.0C driven=100.06min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.524 precursor=48.31 risk=50.93 level=monitoring
+[t=04.00s f=20] OBS eye=open ear=0.3019 qual=ok cabin=27.0C driven=100.07min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.249 precursor=48.31 risk=49.56 level=monitoring
+[t=04.20s f=21] OBS eye=open ear=0.3070 qual=ok cabin=27.0C driven=100.07min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.31 risk=48.31 level=monitoring
+[t=04.40s f=22] OBS eye=open ear=0.3084 qual=ok cabin=27.0C driven=100.07min onset=77.36min blink_bpm=warming-up C=0.878 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.32 risk=48.32 level=monitoring
+[t=04.60s f=23] OBS eye=open ear=0.3072 qual=ok cabin=27.0C driven=100.08min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.32 risk=48.32 level=monitoring
+[t=04.80s f=24] OBS eye=open ear=0.3066 qual=ok cabin=27.0C driven=100.08min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.32 risk=48.32 level=monitoring
+[t=05.00s f=25] OBS eye=open ear=0.3062 qual=ok cabin=27.0C driven=100.08min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.33 risk=48.33 level=monitoring
+[t=05.20s f=26] OBS eye=open ear=0.3071 qual=ok cabin=27.0C driven=100.09min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.33 risk=48.33 level=monitoring
+[t=05.40s f=27] OBS eye=open ear=0.3099 qual=ok cabin=27.0C driven=100.09min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.33 risk=48.33 level=monitoring
+[t=05.60s f=28] OBS eye=open ear=0.3100 qual=ok cabin=27.0C driven=100.09min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.34 risk=48.34 level=monitoring
+[t=05.80s f=29] OBS eye=open ear=0.3018 qual=ok cabin=27.0C driven=100.10min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.000 precursor=48.34 risk=48.34 level=monitoring
+[t=06.00s f=30] OBS eye=closed ear=0.2708 qual=ok cabin=27.0C driven=100.10min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.167 E=0.333 M=0.000 precursor=48.34 risk=53.34 level=monitoring
+[t=06.20s f=31] OBS eye=closed ear=0.2869 qual=ok cabin=27.0C driven=100.10min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.333 E=0.667 M=0.000 precursor=48.34 risk=58.34 level=monitoring
 [t=06.20s f=31] First sustained closure (0.40s).
 [t=06.20s f=31] MONITORING -> STRONG: sustained eye closure.
 [t=06.20s f=31] TOOL strong_warning [simulated] -> "Sustained eye closure detected. Pull over safely when possible."
-[t=06.40s f=32] OBS eye=closed cabin=27.0C driven=100.11min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.35 risk=63.35 level=strong
-[t=06.60s f=33] OBS eye=open cabin=27.0C driven=100.11min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.35 risk=63.35 level=strong
-[t=06.80s f=34] OBS eye=open cabin=27.0C driven=100.11min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.35 risk=63.35 level=strong
-[t=07.00s f=35] OBS eye=open cabin=27.0C driven=100.12min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.36 risk=63.36 level=strong
-[t=07.20s f=36] OBS eye=open cabin=27.0C driven=100.12min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.333 E=0.333 M=0.083 precursor=48.36 risk=53.78 level=strong
+[t=06.40s f=32] OBS eye=closed ear=0.2772 qual=ok cabin=27.0C driven=100.11min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.35 risk=63.35 level=strong
+[t=06.60s f=33] OBS eye=open ear=0.2951 qual=ok cabin=27.0C driven=100.11min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.35 risk=63.35 level=strong
+[t=06.80s f=34] OBS eye=open ear=0.3073 qual=ok cabin=27.0C driven=100.11min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.35 risk=63.35 level=strong
+[t=07.00s f=35] OBS eye=open ear=0.3040 qual=ok cabin=27.0C driven=100.12min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.500 E=1.000 M=0.000 precursor=48.36 risk=63.36 level=strong
+[t=07.20s f=36] OBS eye=open ear=0.2997 qual=ok cabin=27.0C driven=100.12min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.333 E=0.333 M=0.083 precursor=48.36 risk=53.78 level=strong
 [t=07.20s f=36] STRONG -> MONITORING: 0.80s open and closure share fell from 0.500 to 0.333; effect=observed_recovery.
-[t=07.40s f=37] OBS eye=open cabin=27.0C driven=100.12min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.167 E=0.000 M=0.165 precursor=48.36 risk=49.19 level=monitoring
-[t=07.60s f=38] OBS eye=open cabin=27.0C driven=100.13min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.107 precursor=48.37 risk=48.90 level=monitoring
-[t=07.80s f=39] OBS eye=open cabin=27.0C driven=100.13min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.156 precursor=48.37 risk=49.15 level=monitoring
-[t=08.00s f=40] OBS eye=open cabin=27.0C driven=100.13min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.164 precursor=48.37 risk=49.19 level=monitoring
-[t=08.20s f=41] OBS eye=closed cabin=27.0C driven=100.14min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.167 E=0.000 M=0.127 precursor=48.38 risk=49.01 level=monitoring
-[t=08.40s f=42] OBS eye=closed cabin=27.0C driven=100.14min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.000 M=0.015 precursor=48.38 risk=48.46 level=monitoring
+[t=07.40s f=37] OBS eye=open ear=0.3077 qual=ok cabin=27.0C driven=100.12min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.167 E=0.000 M=0.165 precursor=48.36 risk=49.19 level=monitoring
+[t=07.60s f=38] OBS eye=open ear=0.3178 qual=ok cabin=27.0C driven=100.13min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.107 precursor=48.37 risk=48.90 level=monitoring
+[t=07.80s f=39] OBS eye=open ear=0.3077 qual=ok cabin=27.0C driven=100.13min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.156 precursor=48.37 risk=49.15 level=monitoring
+[t=08.00s f=40] OBS eye=open ear=0.2964 qual=ok cabin=27.0C driven=100.13min onset=77.36min blink_bpm=warming-up C=0.879 B=0.000 closed_share=0.000 E=0.000 M=0.164 precursor=48.37 risk=49.19 level=monitoring
+[t=08.20s f=41] OBS eye=closed ear=0.2731 qual=ok cabin=27.0C driven=100.14min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.167 E=0.000 M=0.127 precursor=48.38 risk=49.01 level=monitoring
+[t=08.40s f=42] OBS eye=closed ear=0.2801 qual=ok cabin=27.0C driven=100.14min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.000 M=0.015 precursor=48.38 risk=48.46 level=monitoring
 [t=08.40s f=42] MONITORING -> STRONG: sustained eye closure.
 [t=08.40s f=42] TOOL strong_warning [simulated] -> "Sustained eye closure detected. Pull over safely when possible."
-[t=08.60s f=43] OBS eye=open cabin=27.0C driven=100.14min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.333 M=0.000 precursor=48.38 risk=53.38 level=strong
-[t=08.80s f=44] OBS eye=open cabin=27.0C driven=100.15min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.667 M=0.000 precursor=48.38 risk=58.38 level=strong
-[t=09.00s f=45] OBS eye=open cabin=27.0C driven=100.15min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.667 M=0.000 precursor=48.39 risk=58.39 level=strong
-[t=09.20s f=46] OBS eye=open cabin=27.0C driven=100.15min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.667 M=0.388 precursor=48.39 risk=60.33 level=strong
-[t=09.40s f=47] OBS eye=open cabin=27.0C driven=100.16min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.167 E=0.000 M=0.376 precursor=48.39 risk=50.28 level=strong
+[t=08.60s f=43] OBS eye=open ear=0.2954 qual=ok cabin=27.0C driven=100.14min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.333 M=0.000 precursor=48.38 risk=53.38 level=strong
+[t=08.80s f=44] OBS eye=open ear=0.3047 qual=ok cabin=27.0C driven=100.15min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.667 M=0.000 precursor=48.38 risk=58.38 level=strong
+[t=09.00s f=45] OBS eye=open ear=0.3063 qual=ok cabin=27.0C driven=100.15min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.667 M=0.000 precursor=48.39 risk=58.39 level=strong
+[t=09.20s f=46] OBS eye=open ear=0.3128 qual=ok cabin=27.0C driven=100.15min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.333 E=0.667 M=0.388 precursor=48.39 risk=60.33 level=strong
+[t=09.40s f=47] OBS eye=open ear=0.3096 qual=ok cabin=27.0C driven=100.16min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.167 E=0.000 M=0.376 precursor=48.39 risk=50.28 level=strong
 [t=09.40s f=47] STRONG -> MONITORING: 1.00s open and closure share fell from 0.333 to 0.167; effect=observed_recovery.
-[t=09.60s f=48] OBS eye=open cabin=27.0C driven=100.16min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.331 precursor=48.40 risk=50.05 level=monitoring
-[t=09.80s f=49] OBS eye=open cabin=27.0C driven=100.16min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.300 precursor=48.40 risk=49.90 level=monitoring
-[t=10.00s f=50] OBS eye=open cabin=27.0C driven=100.17min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.284 precursor=48.40 risk=49.82 level=monitoring
-[t=10.20s f=51] OBS eye=open cabin=27.0C driven=100.17min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.374 precursor=48.41 risk=50.27 level=monitoring
+[t=09.60s f=48] OBS eye=open ear=0.3112 qual=ok cabin=27.0C driven=100.16min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.331 precursor=48.40 risk=50.05 level=monitoring
+[t=09.80s f=49] OBS eye=open ear=0.3072 qual=ok cabin=27.0C driven=100.16min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.300 precursor=48.40 risk=49.90 level=monitoring
+[t=10.00s f=50] OBS eye=open ear=0.3071 qual=ok cabin=27.0C driven=100.17min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.284 precursor=48.40 risk=49.82 level=monitoring
+[t=10.20s f=51] OBS eye=open ear=0.3059 qual=ok cabin=27.0C driven=100.17min onset=77.36min blink_bpm=warming-up C=0.880 B=0.000 closed_share=0.000 E=0.000 M=0.374 precursor=48.41 risk=50.27 level=monitoring
 
 Safety report [deterministic template; simulated trip and actuators]
 Frames: 52 | peak risk: 63.36/100 (f35 at 7.00s)
@@ -71,3 +71,4 @@ Strong warnings: f31 at 6.20s, f42 at 8.40s
 Observed recoveries after interventions: f36 at 7.20s, f47 at 9.40s
 Profile comparison: 100 min in night light on a 27 C highway trip vs 77.36 min predicted onset; exposure margin +22.64 min.
 Recovery records improved closure indicators after a simulated intervention in the replay.
+Presentation: eye state is an EAR trend with a quality flag; blink_count is experimental, not a validated blink-detection metric.

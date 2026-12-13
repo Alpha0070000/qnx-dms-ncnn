@@ -1,0 +1,89 @@
+cnn_selected_tracked: pooled P 22.75% R 28.10% F1 25.15% | glasses P 25.00% R 50.00% F1 33.33%
+relative_ear_tracked: pooled P 7.28% R 9.80% F1 8.36% | glasses P 3.85% R 12.50% F1 5.88%
+fixed_ear_0291_tracked: pooled P 8.04% R 24.18% F1 12.07% | glasses P 8.20% R 20.83% F1 11.76%
+{
+  "cnn_selected_tracked": {
+    "pooled": {
+      "tp": 43,
+      "fp": 146,
+      "fn": 110,
+      "precision": 0.2275132275132275,
+      "recall": 0.28104575163398693,
+      "f1": 0.25146198830409355,
+      "f2": 0.26841448189762795,
+      "truth_blinks": 153,
+      "predicted_blinks": 189,
+      "macro_f2": 0.22892931141903824,
+      "videos": 38
+    },
+    "glasses": {
+      "tp": 12,
+      "fp": 36,
+      "fn": 12,
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.3333333333333333,
+      "f2": 0.4166666666666667,
+      "truth_blinks": 24,
+      "predicted_blinks": 48,
+      "macro_f2": 0.29894179894179895,
+      "videos": 7
+    }
+  },
+  "relative_ear_tracked": {
+    "pooled": {
+      "tp": 15,
+      "fp": 191,
+      "fn": 138,
+      "precision": 0.07281553398058252,
+      "recall": 0.09803921568627451,
+      "f1": 0.08356545961002786,
+      "f2": 0.09168704156479218,
+      "truth_blinks": 153,
+      "predicted_blinks": 206,
+      "macro_f2": 0.05484523084054691,
+      "videos": 38
+    },
+    "glasses": {
+      "tp": 3,
+      "fp": 75,
+      "fn": 21,
+      "precision": 0.038461538461538464,
+      "recall": 0.125,
+      "f1": 0.058823529411764705,
+      "f2": 0.08620689655172414,
+      "truth_blinks": 24,
+      "predicted_blinks": 78,
+      "macro_f2": 0.06887755102040817,
+      "videos": 7
+    }
+  },
+  "fixed_ear_0291_tracked": {
+    "pooled": {
+      "tp": 37,
+      "fp": 423,
+      "fn": 116,
+      "precision": 0.08043478260869565,
+      "recall": 0.24183006535947713,
+      "f1": 0.12071778140293637,
+      "f2": 0.17257462686567165,
+      "truth_blinks": 153,
+      "predicted_blinks": 460,
+      "macro_f2": 0.13044471609917316,
+      "videos": 38
+    },
+    "glasses": {
+      "tp": 5,
+      "fp": 56,
+      "fn": 19,
+      "precision": 0.08196721311475409,
+      "recall": 0.20833333333333334,
+      "f1": 0.11764705882352941,
+      "f2": 0.1592356687898089,
+      "truth_blinks": 24,
+      "predicted_blinks": 61,
+      "macro_f2": 0.08895912561326094,
+      "videos": 7
+    }
+  }
+}

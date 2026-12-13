@@ -6,6 +6,18 @@
 #include <io.h>
 #endif
 
+const size_t MAX_TRACK_FACES=3;
+
+static void print_face_values(const FaceInfo& face,const Landmarks& points,bool valid)
+{
+    printf("[%.6f,%.6f,%.6f,%.6f],\"face_score\":%.6f,\"landmarks\":",face.x1,face.y1,face.x2,face.y2,face.score);
+    if(!valid){printf("null");return;}
+    printf("[");
+    for(size_t i=0;i<98;++i)
+        printf("%s[%.6f,%.6f]",i?",":"",points[i].x,points[i].y);
+    printf("]");
+}
+
 bool full_landmarks(const ncnn::Net& net, const unsigned char* pixels,
                     int width, int height, const FaceInfo& face, Landmarks& points)
 {
@@ -68,17 +80,27 @@ int main(int argc,char** argv)
             }
         }
         printf("{\"frame\":%zu,\"face_count\":%zu,\"face_box\":",frame,faces.size());
-        if(!ok||faces.empty())printf("null,\"landmarks\":null");
+        if(!ok||faces.empty())printf("null,\"landmarks\":null,\"faces\":[]");
         else
         {
-            const auto face=*std::max_element(faces.begin(),faces.end(),[](const FaceInfo&a,const FaceInfo&b){return (a.x2-a.x1)*(a.y2-a.y1)<(b.x2-b.x1)*(b.y2-b.y1);});
-            Landmarks points;
-            printf("[%.6f,%.6f,%.6f,%.6f],\"face_score\":%.6f,\"landmarks\":",face.x1,face.y1,face.x2,face.y2,face.score);
-            if(!full_landmarks(landmark,pixels.data(),width,height,face,points))printf("null");
-            else
+            std::stable_sort(faces.begin(),faces.end(),[](const FaceInfo& a,const FaceInfo& b){
+                return (a.x2-a.x1)*(a.y2-a.y1)>(b.x2-b.x1)*(b.y2-b.y1);
+            });
+            const size_t count=std::min(MAX_TRACK_FACES,faces.size());
+            for(size_t i=0;i<count;++i)
             {
-                printf("[");for(size_t i=0;i<98;++i)printf("%s[%.6f,%.6f]",i?",":"",points[i].x,points[i].y);printf("]");
+                Landmarks points;
+                const bool valid=full_landmarks(landmark,pixels.data(),width,height,faces[i],points);
+                if(i==0)
+                {
+                    print_face_values(faces[i],points,valid);
+                    printf(",\"faces\":[");
+                }
+                printf("%s{\"face_box\":",i?",":"");
+                print_face_values(faces[i],points,valid);
+                printf("}");
             }
+            printf("]");
         }
         printf("}\n");fflush(stdout);++frame;
     }

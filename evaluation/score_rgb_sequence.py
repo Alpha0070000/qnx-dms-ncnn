@@ -56,9 +56,9 @@ def reference_events(blinks,fps,length):
     return truth,boundary,invalid
 
 
-def load_video(work,split,sid):
+def load_video(work,split,sid,inference_subdir='inference'):
     source_split='train' if split=='calibration' else 'test'
-    folder=work/'inference'/split/str(sid)
+    folder=work/inference_subdir/split/str(sid)
     meta=json.loads((folder/'meta.json').read_text(encoding='utf-8'))
     rows=[json.loads(line) for line in (folder/'localization.jsonl').read_text(encoding='utf-8').splitlines()]
     annotation=json.loads((work/'source'/source_split/str(sid)/'annotation.json').read_text(encoding='utf-8'))

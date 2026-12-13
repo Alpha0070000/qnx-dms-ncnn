@@ -10,6 +10,7 @@ from statistics import fmean
 from typing import Iterator
 
 from driver_profile import Context, fit_profile, generate_history, predicted_onset
+from eye_presentation import quality
 
 
 BLINK_WINDOW_S = 30.0
@@ -185,6 +186,7 @@ def safety_report(profile: dict, tools: SimulatedTools, peak: tuple[float, Frame
         f"Profile comparison: {initial_driven_min:.0f} min in {initial_context.light} light on a {initial_context.cabin_c:.0f} C {initial_context.road} trip "
         f"vs {onset:.2f} min predicted onset; exposure margin {initial_driven_min - onset:+.2f} min.",
         "Recovery records improved closure indicators after a simulated intervention in the replay.",
+        "Presentation: eye state is an EAR trend with a quality flag; blink_count is experimental, not a validated blink-detection metric.",
     ))
 
 
@@ -217,7 +219,9 @@ def replay(frames: Iterator[Frame], profile: dict, *,
         if peak is None or risk.score > peak[0]:
             peak = (risk.score, frame)
         bpm = "warming-up" if risk.blink_bpm is None else f"{risk.blink_bpm:.2f}"
-        log(frame, f"OBS eye={frame.eye} cabin={context.cabin_c:.1f}C driven={driven:.2f}min "
+        ear = "none" if frame.ear is None else f"{frame.ear:.4f}"
+        q = quality(frame.ear, frame.eye)
+        log(frame, f"OBS eye={frame.eye} ear={ear} qual={q} cabin={context.cabin_c:.1f}C driven={driven:.2f}min "
                    f"onset={risk.onset_min:.2f}min blink_bpm={bpm} "
                    f"C={risk.context:.3f} B={risk.blink_deviation:.3f} "
                    f"closed_share={risk.closure_ratio:.3f} E={risk.closure_trend:.3f} M={risk.head_decline:.3f} "
