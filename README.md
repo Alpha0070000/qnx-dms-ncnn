@@ -1,5 +1,7 @@
 # Driver Monitoring Prototype on QNX 8.0
 
+**QNX policy extension — `qnx-policy-ipc` branch, December 14, 2026.** The original submitted version is frozen at [`submitted-20261213`](https://github.com/Alpha0070000/qnx-dms-ncnn/tree/submitted-20261213) (`54f6cfe`). This branch adds a QNX C++ risk/state-machine service, a local JSONL/FIFO adapter and native message-passing channel, transport fault handling and slog2. The profile is imported from the existing synthetic Python profile. Profile training remains on the host. The [extension documentation](qnx_policy/README.md) and [measured results](qnx_policy/RESULTS.md) distinguish target execution, parity tests and the unchanged perception limitations. The submitted Devpost entry/video below describe the frozen version.
+
 **Submitted to QNX Global Hackathon on December 13, 2026.** The Devpost page confirmed **Project submitted!** The submission code baseline is [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6). [Project page](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and evidence](docs/SUBMISSION.md) · [Updated public video, December 13, 167.7 seconds](https://www.youtube.com/watch?v=eScSngp7Yq8).
 
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current

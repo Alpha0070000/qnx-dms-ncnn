@@ -1,0 +1,32 @@
+[
+  {
+    "check": "same_path",
+    "status": "PASS",
+    "output": "output aliases input"
+  },
+  {
+    "check": "hardlink_alias",
+    "status": "PASS",
+    "output": "output aliases input"
+  },
+  {
+    "check": "publisher_same_config",
+    "status": "PASS",
+    "output": "output aliases input"
+  },
+  {
+    "check": "publisher_same_JSON",
+    "status": "PASS",
+    "output": "output aliases input"
+  },
+  {
+    "check": "malformed_EOF_x",
+    "status": "PASS",
+    "output": "invalid frame index"
+  },
+  {
+    "check": "malformed_EOF_9999999999999999999999999999999999999999",
+    "status": "PASS",
+    "output": "invalid frame index"
+  }
+]

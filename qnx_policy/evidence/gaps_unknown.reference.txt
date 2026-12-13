@@ -1,0 +1,9 @@
+Safety report [deterministic template; simulated trip and actuators]
+Frames: 900 | peak risk: 71.84/100 (f892 at 329.70s)
+Preventive alert: none | first sustained closure: f30 at 11.90s | lead: unavailable
+Tool calls: 20 (strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning, strong_warning)
+Strong warnings: f30 at 11.90s, f46 at 17.30s, f106 at 40.40s, f177 at 63.70s, f301 at 107.50s, f327 at 118.70s, f360 at 129.40s, f391 at 142.00s, f413 at 150.60s, f436 at 159.30s, f458 at 168.20s, f547 at 203.40s, f583 at 215.20s, f597 at 221.30s, f615 at 228.60s, f691 at 258.60s, f733 at 273.60s, f817 at 303.20s, f849 at 314.00s, f862 at 318.10s
+Observed recoveries after interventions: f36 at 13.90s, f95 at 35.80s, f171 at 61.60s, f201 at 69.60s, f313 at 112.80s, f350 at 126.10s, f375 at 136.90s, f393 at 143.00s, f432 at 157.70s, f441 at 161.30s, f501 at 186.40s, f579 at 213.80s, f595 at 220.10s, f605 at 224.90s, f679 at 253.40s, f731 at 272.90s, f791 at 294.30s, f845 at 312.50s, f861 at 317.60s
+Profile comparison: 100 min in night light on a 27 C highway trip vs 77.36 min predicted onset; exposure margin +22.64 min.
+Recovery records improved closure indicators after a simulated intervention in the replay.
+Presentation: eye state is an EAR trend with a quality flag; blink_count is experimental, not a validated blink-detection metric.

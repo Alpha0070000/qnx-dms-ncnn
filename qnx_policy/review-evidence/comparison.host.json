@@ -1,0 +1,56 @@
+[
+  {
+    "case": "measured52",
+    "frames": 52,
+    "max_absolute_feature_error": 7.105427357601002e-15,
+    "states_actions_exact": true
+  },
+  {
+    "case": "synthetic300",
+    "frames": 300,
+    "max_absolute_feature_error": 0.0,
+    "states_actions_exact": true
+  },
+  {
+    "case": "legacy300",
+    "frames": 300,
+    "max_absolute_feature_error": 0.0,
+    "states_actions_exact": true
+  },
+  {
+    "case": "gaps_unknown",
+    "frames": 900,
+    "max_absolute_feature_error": 7.105427357601002e-15,
+    "states_actions_exact": true
+  },
+  {
+    "case": "day_city",
+    "frames": 300,
+    "max_absolute_feature_error": 0.0,
+    "states_actions_exact": true
+  },
+  {
+    "case": "unknown300",
+    "frames": 300,
+    "max_absolute_feature_error": 0.0,
+    "states_actions_exact": true
+  },
+  {
+    "case": "night_city",
+    "frames": 300,
+    "max_absolute_feature_error": 0.0,
+    "states_actions_exact": true
+  },
+  {
+    "case": "day_hot",
+    "frames": 300,
+    "max_absolute_feature_error": 0.0,
+    "states_actions_exact": true
+  },
+  {
+    "case": "threshold_edge",
+    "frames": 300,
+    "max_absolute_feature_error": 0.0,
+    "states_actions_exact": true
+  }
+]

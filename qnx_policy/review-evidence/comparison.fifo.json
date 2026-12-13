@@ -1,0 +1,8 @@
+[
+  {
+    "case": "measured52",
+    "frames": 52,
+    "max_absolute_feature_error": 7.105427357601002e-15,
+    "states_actions_exact": true
+  }
+]
