@@ -2,8 +2,10 @@
 
 This branch extends the submitted prototype with a QNX C++ policy service.
 The submitted snapshot is frozen at tag [`submitted-20261213`](https://github.com/Alpha0070000/qnx-dms-ncnn/tree/submitted-20261213), commit `54f6cfe`.
-The experiment is developed on `qnx-policy-ipc`. The published Devpost entry
-and December 13 video describe the frozen submission and are unchanged.
+The reviewed extension from `qnx-policy-ipc` is merged into `main` as `0c86f2f`.
+See [REVIEW.md](REVIEW.md) for fixed findings, 95 host tests and the expanded
+9-case / 3,052-frame direct-QNX and native-IPC comparison. The original
+December 13 video remains archived; current publication details are in the demo documentation.
 
 ## Execution boundary
 
@@ -47,7 +49,7 @@ grace 1 second and simulated cooling delay 2 seconds. The legacy 4-second
 window is a labeled regression case only. Timestamp comparisons retain the
 Python EPS=1e-9 semantics. We do not tune parameters in this migration.
 
-The six parity cases contain 2,152 frames: retained measured52, synthetic300,
+The original six parity cases contain 2,152 frames (historical results below). The current review adds night/city/hot, daytime/hot and precursor-threshold-edge cases for nine cases / 3,052 frames, with evidence in [review-evidence](review-evidence). The original cases are: retained measured52, synthetic300,
 legacy300, synthetic gaps/unknown observations (900), day/city context (300),
 and all-unknown observations (300). The oracle executes the original Python
 `replay` and `PerceptionWindow.update`, records full-precision features, and

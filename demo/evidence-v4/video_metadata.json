@@ -1,0 +1,15 @@
+{
+  "duration_s": 174.3,
+  "sha256": "82a418835373686c1835d15dfb3c17fd05e8ade44d1aa54367d75397341274b0",
+  "voice": "Microsoft Zira Desktop synthetic English",
+  "scope": "Actual QNX batch perception/policy IPC with retained EAR visualization and explicitly synthetic policy inputs/tools",
+  "segments": [
+    19.8,
+    24.7,
+    22.0,
+    32.0,
+    23.4,
+    28.7,
+    23.7
+  ]
+}

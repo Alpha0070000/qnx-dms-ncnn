@@ -1,5 +1,7 @@
 # QNX policy migration results — December 14, 2026
 
+Historical pre-merge experiment. The subsequent [full review](REVIEW.md) fixes input/runner issues and expands parity to 9 cases / 3,052 frames. The reviewed extension is now merged into main. The original evidence below is preserved.
+
 **Outcome:** the frozen Python risk/state-machine behavior now also executes
 in a QNX C++ process. Both direct target replay and native target IPC pass
 the same 2,152-frame reference comparison. A fresh run of the unchanged

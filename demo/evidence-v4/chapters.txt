@@ -1,0 +1,7 @@
+00:00 QNX-local policy, explicit evidence
+00:19 Actual QNX perception → local policy
+00:44 EAR trend and signal-quality display
+01:06 Reviewed native IPC and policy parity
+01:38 Blink reliability remains a negative result
+02:01 QNX policy on a SYNTHETIC fixture
+02:30 Measured integration, documented limits

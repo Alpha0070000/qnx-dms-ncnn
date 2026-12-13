@@ -1,0 +1,13 @@
+Guardian Agent now runs perception and a deterministic intervention policy inside QNX eight. Native messages connect the processes. Python on the host still trains a synthetic profile, whose parameters are imported. Measured integration and simulated behavior are labeled throughout.
+
+The unchanged QNX perception executable processes fifty two original public video frames. A local pipe adapter sends its events to the QNX policy service. Both programs return normally. Perception emits events after batch inference, so this is offline integration. The guest uses QEMU T C G software emulation.
+
+Measured eye aspect ratio is shown with estimated eye state and signal availability. These retained host quality examples distinguish available, low, and unknown signals. They do not guarantee correct eye classification. Blink counts remain experimental; the perception algorithm and threshold are unchanged.
+
+We reviewed and merged the native policy after fixing input aliasing, malformed end of file, floating point operation order, overflow checks, and a deployment readiness race. Nine cases, totaling three thousand fifty two frames, match Python states and actions. Ninety five regression tests and twenty five protocol and lifecycle assertions pass. Slog two records the service behavior.
+
+The full frame R G B calibration remains a negative result. Tracking precision is only twenty two point seven five percent, below the fifty percent stop gate, with lower recall. Counting optimization remains stopped. The new independent holdout remains unused. Migrating the policy does not improve detection accuracy.
+
+This replay runs in the QNX service on a fully synthetic sixty second fixture. At thirty seconds it requests a reminder, rest stop lookup, and cooling. The scripted reply defers escalation. Worsening closure restores a strong warning; reopening permits recovery. Every tool effect is simulated. These timings validate policy behavior, not fatigue prediction or intervention benefit.
+
+The public repository includes the merged review, raw guest logs, exact comparisons, and build commands. Profile training remains on the host. This prototype does not establish live camera throughput, hardware deadlines, reliable fatigue detection, or a vehicle privacy guarantee. No L L M is used.

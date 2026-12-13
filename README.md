@@ -1,26 +1,28 @@
 # Driver Monitoring Prototype on QNX 8.0
 
-**QNX policy extension — `qnx-policy-ipc` branch, December 14, 2026.** The original submitted version is frozen at [`submitted-20261213`](https://github.com/Alpha0070000/qnx-dms-ncnn/tree/submitted-20261213) (`54f6cfe`). This branch adds a QNX C++ risk/state-machine service, a local JSONL/FIFO adapter and native message-passing channel, transport fault handling and slog2. The profile is imported from the existing synthetic Python profile. Profile training remains on the host. The [extension documentation](qnx_policy/README.md) and [measured results](qnx_policy/RESULTS.md) distinguish target execution, parity tests and the unchanged perception limitations. The submitted Devpost entry/video below describe the frozen version.
+**Reviewed QNX policy extension merged to main — December 14, 2026.** Merge commit [0c86f2f](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/0c86f2f) adds QNX-local C++ risk/state-machine execution, a JSONL/FIFO adapter, native IPC, lifecycle fault handling and slog2. Review fixes pass 95 host tests, 9 parity cases / 3,052 frames per path, and 25 target protocol/lifecycle assertions. [Full review](qnx_policy/REVIEW.md) · [Current evidence](qnx_policy/review-evidence). The original submitted version remains frozen at [`submitted-20261213`](https://github.com/Alpha0070000/qnx-dms-ncnn/tree/submitted-20261213) (`54f6cfe`). Profile training remains host-side and imports synthetic parameters. Perception remains an offline batch. Tool effects are simulated.
 
-**Submitted to QNX Global Hackathon on December 13, 2026.** The Devpost page confirmed **Project submitted!** The submission code baseline is [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6). [Project page](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and evidence](docs/SUBMISSION.md) · [Updated public video, December 13, 167.7 seconds](https://www.youtube.com/watch?v=eScSngp7Yq8).
+**Submitted to QNX Global Hackathon on December 13, 2026.** The Devpost page confirmed **Project submitted!** The initial submission code baseline is [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6). [Project page](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and evidence](docs/SUBMISSION.md) · [Current public video, December 14, 174.3 seconds](https://www.youtube.com/watch?v=jfrmxxP6Zj0).
 
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
 perception test processes a recorded image sequence in the QEMU Quick
 Start guest and writes per-frame JSONL. It uses UltraFace for face boxes and
 PFLD for eye landmarks, then derives eye closure, sampled blink counts
-(experimental), and face-box center motion. The host-side Agent learns a synthetic driver
-profile and replays the telemetry to demonstrate personalized warnings
-and simulated interventions.
+(experimental), and face-box center motion. Python on the host learns a synthetic driver profile and provides the reference replay. A reviewed C++ policy now also runs in QNX and consumes events through native messages, with simulated interventions.
 
 The project adapts ncnn's existing QNX support to the x86_64 Quick Start
 image. Timing on the QEMU TCG validation setup measures this offline
 pipeline under software emulation.
 
-Current demonstration (2026-12-13): [167.7-second English video](https://www.youtube.com/watch?v=eScSngp7Yq8), with fresh QNX guest SSH evidence, EAR trend and quality flags, negative RGB/tracking results and a labeled synthetic policy replay. [Sources and publication receipt](demo/VIDEO_V3.md).
+Current demonstration (2026-12-14): [174.3-second English video](https://www.youtube.com/watch?v=jfrmxxP6Zj0), with reviewed QNX-local policy, native IPC/fault/slog2 evidence, measured EAR visualization, unchanged negative RGB results and a labeled synthetic replay executed on QNX. [Video sources and publication receipt](demo/VIDEO_V4.md).
+
+Archived December 13 demonstration: [167.7-second video](https://www.youtube.com/watch?v=eScSngp7Yq8).
 
 Archived evaluation (2026-12-11): [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
 
 ## System and evidence overview
+
+The image below records the original submitted architecture. The current [QNX-local extension diagram](qnx_policy/README.md#execution-boundary) adds a target policy service and native message channel. Host profile training and visualization remain separate.
 
 ![Project overview showing measured QNX telemetry, host Python processing, synthetic inputs and a separate host calibration experiment](docs/project-overview.png)
 
@@ -30,7 +32,8 @@ Archived evaluation (2026-12-11): [176.2-second narrated demonstration](https://
 |---|---|---|
 | QNX perception | C++ / ncnn in QNX 8.0 x86_64, QEMU TCG; 52 recorded public-video frames | Measured face boxes, 98 landmarks, EAR and motion telemetry; offline integration |
 | Host profile | Python; 14 synthetic days / 28 trips, seeded with measured open-eye EAR | Recovery of injected personal patterns; profile files remain on the host |
-| Host policy | Measured JSONL replay or a separate 60-second scripted fixture | Explicit risk/state-machine behavior, EAR-trend quality display and simulated tools; fixed-template reports |
+| QNX policy + Python reference | Local FIFO adapter and native IPC; retained or synthetic vectors | Target decision execution with exact state/action parity; simulated tool requests |
+| Host visualization/report | Retained JSONL and synthetic replay | EAR-trend quality display and fixed-template reports |
 | Host RGB experiments | Full-frame calibration clips, eye crops, appearance classifiers and tracking | Negative blink-count evidence; this experimental chain has not been deployed to QNX |
 
 Solid teal arrows carry measured telemetry; dashed amber arrows carry synthetic inputs. The new RGB holdout remains unused. Real-driver fatigue prediction, causal intervention benefit and real-hardware performance remain unvalidated. The December 13 video and submitted story include the RGB/tracking negative results and current EAR-trend presentation. The earlier December 11 video remains archived.
@@ -338,6 +341,8 @@ disabled and reproduced the checked-in profile. This check reused the
 installed SDP, official guest disk, and the downloaded model/input assets.
 
 ## Agent layer
+
+The Python implementation below remains the profile trainer and reference. The same risk/windows/state-machine logic now also runs in the reviewed [QNX C++ policy service](qnx_policy/README.md), merged as `0c86f2f`. Training and template reports remain host-side. The new target path uses imported synthetic profile parameters and simulated tool requests. Its 9-case / 3,052-frame parity and fault results are in [REVIEW.md](qnx_policy/REVIEW.md).
 
 The host-side Python 3.10+ demo generates a synthetic driver's history,
 learns a profile, and replays the 52 QNX perception rows in timestamp order.

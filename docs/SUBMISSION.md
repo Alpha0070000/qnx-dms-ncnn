@@ -14,7 +14,9 @@ time of the confirmation; no separate server processing timestamp was supplied.
 | Submitted code baseline | [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6) |
 | Merged review | [PR #1](https://github.com/Alpha0070000/qnx-dms-ncnn/pull/1), head 29c66dd |
 | Repository | Public, MIT project-code license, verified during final submission |
-| Current video | [December 13 Public demonstration](https://www.youtube.com/watch?v=eScSngp7Yq8), 167.7 seconds |
+| Current video | [December 14 Public demonstration](https://www.youtube.com/watch?v=jfrmxxP6Zj0), 174.3 seconds |
+| Current reviewed extension | Merge [0c86f2f](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/0c86f2f) |
+| Archived December 13 video | [Public demonstration](https://www.youtube.com/watch?v=eScSngp7Yq8), 167.7 seconds |
 | Original submitted video | [Archived December 11 demonstration](https://www.youtube.com/watch?v=uHOWshWpifg), approximately 176.2 seconds |
 
 ![Devpost confirmation banner and QNX Global Hackathon submitted-to section](submission-confirmation.png)
@@ -68,3 +70,11 @@ The new [Public English video](https://www.youtube.com/watch?v=eScSngp7Yq8) is 1
 The saved story was read back and matched in full. The public project embeds the new video. Finalization still displayed SUBMITTED, 5/5 steps done and Project submitted! at 23:53:02 Beijing time (15:53:02 UTC). This updates the existing entry without withdrawing it. Eligibility declarations were preserved. The original receipt above remains a historical record of the earlier submission.
 
 [Publication receipt](../demo/evidence-v3/publication.json) · [Complete evidence and source details](../demo/VIDEO_V3.md). No algorithm, model, threshold or evaluation protocol changed. All 182 protected agent/test/toolchain/evaluation files retain their pre-task hashes. The new 32-clip independent RGB holdout remains unused.
+
+## December 14 reviewed extension and video update
+
+The QNX policy/IPC branch was reviewed, fixed and merged to main as `0c86f2f`. [Full review](../qnx_policy/REVIEW.md) records 95 passing host tests, nine parity cases / 3,052 frames per target path, 25 protocol/lifecycle assertions and a fresh unchanged 52-frame perception/FIFO run. Original perception/reference files and independent media remain untouched.
+
+The new [Public English video](https://www.youtube.com/watch?v=jfrmxxP6Zj0) is 174.3 seconds. Player metadata reports public, playable and 174 rounded seconds; Studio displays 2:55. It includes condensed verbatim guest SSH output and retained measured EAR visualization. Synthetic history, imported profile parameters, scripted response and simulated tools are explicit. Batch behavior, host training, and the absence of fatigue/hardware/privacy validation are stated.
+
+Devpost's complete story readback matches the repository source. Its tagline, video and additional technology/build information are updated. The public project embeds the new video and still lists SUBMITTED TO QNX Global Hackathon. Finalization was observed at 2026-12-14 02:55:05 Beijing time (2026-12-13 18:55:05 UTC) with SUBMITTED, 5/5 and Project submitted! Eligibility declarations were preserved. [Current publication receipt](../demo/evidence-v4/publication.json). Earlier receipts and videos remain historical records.

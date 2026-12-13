@@ -1,4 +1,6 @@
-# Updated English demonstration
+# Archived December 13 English demonstration
+
+Superseded by the [December 14 reviewed native-policy update](VIDEO_V4.md). The video and receipt below remain historical records.
 
 The December 13 update is **167.7 seconds**, 1280x720 H.264/AAC, with offline
 Microsoft Zira Desktop English synthetic narration. The [updated video](https://www.youtube.com/watch?v=eScSngp7Yq8) is Public and playable.
