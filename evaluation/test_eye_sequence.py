@@ -7,16 +7,17 @@ import sys
 import unittest
 import zipfile
 import tempfile
+import hashlib
 from pathlib import Path
 
 import cv2
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'agent'))
-from eye_sequence import AppearanceBlink,ear_from_points,eye_crop
+from eye_sequence import AppearanceBlink,ear_from_points,eye_crop,CornerStabilizer
 from fetch_mpeblink import central_entries
-from rgb_protocol import registered_ids
-from score_rgb_sequence import box_iou,match,predict
+from rgb_protocol import registered_ids,require_frozen
+from score_rgb_sequence import box_iou,match,predict,reference_events
 
 
 def landmarks():
@@ -123,6 +124,45 @@ class SequenceTests(unittest.TestCase):
     def test_exact_temporal_iou_cutoff_is_stable_to_roundoff(self):
         result=match([[.08,.12,2,3]],[[0.,.4,0,10]],[1.]*11,.1)
         self.assertEqual(result['tp'],1)
+
+    def test_freeze_rejects_protocol_and_code_tampering(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'evaluation/results/rgb_sequence').mkdir(parents=True)
+            protocol=root/'evaluation/rgb_sequence_protocol.json';protocol.write_text('{}')
+            code=root/'module.py';code.write_text('value=1')
+            sha=lambda p:hashlib.sha256(p.read_text(encoding='utf-8').encode()).hexdigest()
+            frozen={'protocol_sha256':sha(protocol),'code_sha256':{'module.py':sha(code)}}
+            (root/'evaluation/results/rgb_sequence/frozen.json').write_text(json.dumps(frozen))
+            self.assertEqual(require_frozen(root),frozen)
+            protocol.write_text('{"changed":true}')
+            with self.assertRaises(ValueError):require_frozen(root)
+            protocol.write_text('{}');code.write_text('value=2')
+            with self.assertRaises(ValueError):require_frozen(root)
+
+    def test_invalid_publisher_interval_is_counted_not_guessed(self):
+        truth,boundary,invalid=reference_events([[1,2,0],[3321,323,0],[0,1,0],[8,9,0]],25.,10)
+        self.assertEqual(invalid,1);self.assertEqual(boundary,2)
+        self.assertEqual(len(truth),1)
+        np.testing.assert_allclose(truth[0],[.04,.12,1,3])
+
+    def test_corner_filter_is_causal_and_translates_with_face(self):
+        p=landmarks();box=np.array([20.,20.,180.,180.]);f=CornerStabilizer(.08)
+        first=f.update(p,box,0.).copy()
+        shifted=p+np.array([10.,0.]);second=f.update(shifted,box+np.array([10.,0.,10.,0.]),.04)
+        np.testing.assert_allclose(second[[60,64,68,72]],p[[60,64,68,72]]+[10.,0.])
+        f.update(shifted+20,box,.08)
+        np.testing.assert_array_equal(first,p)
+
+    def test_corner_filter_resets_on_missing_or_face_jump(self):
+        p=landmarks();f=CornerStabilizer(.08);f.update(p,[20,20,180,180],0.)
+        self.assertIsNone(f.update(None,None,.04))
+        moved=p+[300.,0.];box=[320,20,480,180]
+        np.testing.assert_allclose(f.update(moved,box,.08),moved)
+        jumped=p+[600.,0.];box2=[620,20,780,180]
+        np.testing.assert_allclose(f.update(jumped,box2,.12),jumped)
+
+    def test_raw_corner_ablation_does_not_change_points(self):
+        p=landmarks();np.testing.assert_array_equal(CornerStabilizer(0).update(p,[20,20,180,180],0.),p)
 
     def test_box_overlap_units_are_xyxy(self):
         self.assertAlmostEqual(box_iou([0,0,10,10],[5,0,15,10]),1/3)

@@ -245,7 +245,7 @@
     "candidate_count": 288,
     "selection": "Maximum per-video mean event F2 at temporal IoU>=0.1 with median-face-IoU>=0.5, subject to pooled precision>=0.5 and clear-glasses pooled precision>=0.5. Ties pooled recall, pooled F1, fewer FP, enumeration order. If none feasible choose pooled F1, recall, fewer FP and report failed constraints. Entire RGB corpus used only for calibration selection, fixed pretrained appearance weights not refit."
   },
-  "comparators": "Selected; same policy without alignment; each fixed appearance family substituted under selected geometry/fusion/cutoff/duration; naive CNN unaligned width1.5 square mean p0.5 min0.04; previous frozen EAR temporal policy (10s warmup) and fixed historical EAR0.291 on same full-res localization with no warmup, same complete-blink duration gate. Report duplicate configurations. Score all complete reference blinks, plus shared post10s region to disclose legacy warmup confound.",
+  "comparators": "Selected; same policy without alignment; each fixed appearance family substituted under selected geometry/fusion/cutoff/duration; naive CNN unaligned width1.5 square mean p0.5 min0.04; previous frozen EAR temporal policy (10s warmup) and fixed historical EAR0.291 on same full-res localization with no warmup, same complete-blink duration gate. Report duplicate configurations. Score all complete reference blinks, plus shared post10s region to disclose legacy warmup confound.; final controlled raw-corner and EMA0.08/0.16 alternatives under selected policy, all declared before test. Never select/promote based on test outcomes.",
   "calibration_coverage_amendment": "The original31 short calibration clips had no confirmed transparent-glasses dominant face (413 opaque sunglasses). Source-only first-frame previews of additional TRAIN clips, with no detector/classifier scores, identified6 as a glasses candidate. Add full CRC-verified6 and further confirmed clear-glasses train examples before selection. Keep all original31 calibration clips, including hard pose and opaque sunglasses cases; no performance-based clip exclusions.",
   "calibration_coverage_additions": {
     "video_ids": [
@@ -465,5 +465,37 @@
     ],
     "count": 200,
     "restriction": "Training split only; preview images stayed local and were not used as pipeline input. After full-data acquisition all selected source members require CRC. Calibration clips selected for transparent-glasses coverage without classifier outputs."
+  },
+  "calibration_annotation_qa_amendment": "During CALIBRATION parsing, train180 contains one reversed/out-of-range publisher blink interval (355-frame video). Do not guess correction or clamp bounds. Across calibration and new test, intervals with negative start, end<start, or end>=decoded length are counted as invalid_publisher_blink_intervals and excluded uniformly for every policy. Valid intervals touching first/last frame are separately boundary-censored. All fully bounded valid target blinks remain in denominator even if inference fails. Report invalid/boundary counts explicitly. This rule is fixed before any test acquisition.",
+  "calibration_corner_refinement": {
+    "reason": "Initial288 candidates fail both precision constraints. On calibration only,105 misses include35 with no target match,1 face-but-no valid eye pair,69 with geometry-valid eye crops. This motivates a controlled crop-stability experiment, not a proven causal diagnosis. Preserve initial failed candidates/summary/freeze; no test source acquired.",
+    "crop_settings": [
+      {
+        "aligned": true,
+        "width_factor": 1.5,
+        "aspect": 0.6,
+        "corner_ema_s": 0.08
+      },
+      {
+        "aligned": true,
+        "width_factor": 1.5,
+        "aspect": 0.6,
+        "corner_ema_s": 0.16
+      },
+      {
+        "aligned": false,
+        "width_factor": 1.5,
+        "aspect": 0.6,
+        "corner_ema_s": 0.08
+      },
+      {
+        "aligned": false,
+        "width_factor": 1.5,
+        "aspect": 0.6,
+        "corner_ema_s": 0.16
+      }
+    ],
+    "selection_candidates": "Only2 additions: initial selected CNN/mean/cutoff0.5/min0.08 with aligned crop1.5x0.6, corner EMA tau0.08 or0.16 seconds. Classifier weights, probability cutoff and event durations unchanged. Compare to all initial288 with same selection/fallback rule; unaligned EMA and other classifiers are controlled comparators, not extra threshold scans.",
+    "filter": "EMA four crop corners in face-box-relative coordinates, alpha=1-exp(-dt/tau), restore using current predicted face box. Resets on missing localization, gap>0.5s or predicted box IoU<0.2. Raw landmarks/EAR remain unchanged; no publisher coordinates used. Causal only, no future frames."
   }
 }

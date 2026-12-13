@@ -1,10 +1,11 @@
 """Run full-frame localization/crop/classification without loading source labels."""
 
-from rgb_protocol import registered_ids
+from rgb_protocol import registered_ids,require_frozen
 
 import argparse
 import hashlib
 import itertools
+import shutil
 import json
 import sys
 from pathlib import Path
@@ -15,7 +16,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'agent'))
 from eye_appearance import IntelEye,appearance_probability
-from eye_sequence import NativeLocalizer,ear_from_points,eye_crop
+from eye_sequence import NativeLocalizer,ear_from_points,eye_crop,CornerStabilizer,crop_options
 
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -25,7 +26,9 @@ def crop_grid():
     return [dict(aligned=a,width_factor=w,aspect=h) for a,w,h in itertools.product([False,True],[1.5,2.],[.6,1.])]
 
 
-def crop_key(config):return f"a{int(config['aligned'])}_w{config['width_factor']:g}_h{config['aspect']:g}"
+def crop_key(config):
+    base=f"a{int(config['aligned'])}_w{config['width_factor']:g}_h{config['aspect']:g}"
+    return base+(f"_e{config['corner_ema_s']:g}" if config.get('corner_ema_s',0)>0 else '')
 
 
 def main():
@@ -35,18 +38,17 @@ def main():
     p.add_argument('--localizer',type=Path,required=True)
     p.add_argument('--models',type=Path,nargs=4,required=True,metavar=('FACE_PARAM','FACE_BIN','PFLD_PARAM','PFLD_BIN'))
     p.add_argument('--split',choices=['calibration','test'],required=True)
+    p.add_argument('--refine-corners-only',action='store_true',help='Calibration-only append of preregistered corner-stability ablation')
     p.add_argument('--calibration-ids',type=int,nargs='+',help='Only registered calibration IDs, for coverage additions')
     args=p.parse_args();work=args.work_dir
     protocol=json.loads((ROOT/'evaluation/rgb_sequence_protocol.json').read_text(encoding='utf-8'))
     frozen_path=ROOT/'evaluation/results/rgb_sequence/frozen.json'
     if args.split=='test':
-        frozen=json.loads(frozen_path.read_text(encoding='utf-8'))
-        for name,h in frozen['code_sha256'].items():
-            actual=hashlib.sha256((ROOT/name).read_text(encoding='utf-8').encode()).hexdigest()
-            if actual!=h:raise ValueError('Frozen source changed: '+name)
+        frozen=require_frozen(ROOT)
         if digest(args.localizer)!=frozen['native_executable_sha256']:raise ValueError('Localizer binary changed')
         geometries=list({crop_key(v['crop']):v['crop'] for v in frozen['comparators'].values()}.values())
-    else:geometries=crop_grid()
+    else:geometries=protocol['calibration_corner_refinement']['crop_settings'] if args.refine_corners_only else crop_grid()
+    if args.refine_corners_only and args.split!='calibration':raise ValueError('Refinement is calibration only')
     spec=protocol['initial_calibration_candidates'] if args.split=='calibration' else protocol['holdout']
     learned={name:json.loads((args.appearance_dir/'models'/filename).read_text(encoding='utf-8'))
              for name,filename in [('pixels','selected.json'),('hog','hog_reference.json')]}
@@ -81,7 +83,8 @@ def main():
         if not np.isfinite(fps) or fps<=0:raise ValueError('Invalid source FPS')
         batches={crop_key(g):[] for g in geometries};positions={k:[] for k in batches};reasons={k:[] for k in batches}
         rows=[];index=0;localizer=None
-        with (folder/'native.log').open('wb') as log:
+        stabilizers={crop_key(g):CornerStabilizer(g.get('corner_ema_s',0)) for g in geometries}
+        with (folder/('native.log' if locations is None else 'native-crop-reprocess.log')).open('wb') as log:
             if locations is None:localizer=NativeLocalizer(args.localizer,args.models,width,height,log)
             try:
                 while True:
@@ -93,8 +96,9 @@ def main():
                     rows.append(row)
                     for geometry in geometries:
                         key=crop_key(geometry);status=[]
+                        crop_points=stabilizers[key].update(row['landmarks'],row['face_box'],row['timestamp_s'])
                         for eye in [0,1]:
-                            patch,reason=eye_crop(image,row['landmarks'],row['face_box'],eye,**geometry)
+                            patch,reason=eye_crop(image,crop_points,row['face_box'],eye,**crop_options(geometry))
                             status.append(reason)
                             if patch is not None:batches[key].append(patch);positions[key].append((index,eye))
                         reasons[key].append(status)
@@ -108,6 +112,9 @@ def main():
             existing.write_text(''.join(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n' for row in rows),encoding='utf-8',newline='\n')
             info.write_text(json.dumps(signature,indent=2)+'\n',encoding='utf-8',newline='\n')
         probabilities={}
+        if args.refine_corners_only:
+            if not (folder/'initial_bank.npz').exists():shutil.copyfile(bank,folder/'initial_bank.npz')
+            with np.load(bank,allow_pickle=False) as old:probabilities={k:old[k] for k in old.files}
         for geometry in geometries:
             key=crop_key(geometry);images=np.asarray(batches[key],dtype=np.uint8)
             for family in ['pixels','hog','cnn']:
@@ -119,6 +126,8 @@ def main():
         np.savez_compressed(bank,**probabilities)
         meta={'width':width,'height':height,'fps':fps,'frames':index,'source_video_sha256':signature['video_sha256'],
               'inference_assets_sha256':provenance,'crop_reasons':reasons,'scope':'Full source RGB frames; no source labels supplied to inference'}
+        if args.refine_corners_only:
+            prior=json.loads((folder/'meta.json').read_text(encoding='utf-8'));meta['crop_reasons']={**prior['crop_reasons'],**reasons}
         (folder/'meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf-8',newline='\n')
         print(f'{args.split}/{sid}: {index} full-resolution frames at {fps:g} fps, {len(geometries)} crop geometries',flush=True)
 

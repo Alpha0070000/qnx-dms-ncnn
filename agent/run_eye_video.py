@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 
 from eye_appearance import IntelEye,appearance_probability
-from eye_sequence import AppearanceBlink,NativeLocalizer,ear_from_points,eye_crop,event_row
+from eye_sequence import AppearanceBlink,NativeLocalizer,ear_from_points,eye_crop,event_row,CornerStabilizer,crop_options
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -41,7 +41,7 @@ def main():
     width=int(cap.get(cv2.CAP_PROP_FRAME_WIDTH));height=int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT));fps=float(cap.get(cv2.CAP_PROP_FPS))
     if not np.isfinite(fps) or fps<=0:raise ValueError('Invalid source frame rate')
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    index=0;previous_center=None
+    index=0;previous_center=None;stabilizer=CornerStabilizer(config['crop'].get('corner_ema_s',0))
     with args.output.open('w',encoding='utf-8',newline='\n') as out,args.output.with_suffix('.native.log').open('wb') as log:
         localizer=NativeLocalizer(args.localizer,args.models,width,height,log)
         try:
@@ -52,8 +52,9 @@ def main():
                 if location['frame']!=index:raise ValueError('Native frame index differs')
                 location.update(timestamp_s=index/fps,ear=ear_from_points(location['landmarks']))
                 pair=np.full(2,np.nan,dtype=np.float32);patches=[];eyes=[]
+                crop_points=stabilizer.update(location['landmarks'],location['face_box'],location['timestamp_s'])
                 for eye in [0,1]:
-                    patch,reason=eye_crop(image,location['landmarks'],location['face_box'],eye,**config['crop'])
+                    patch,reason=eye_crop(image,crop_points,location['face_box'],eye,**crop_options(config['crop']))
                     if patch is not None:patches.append(patch);eyes.append(eye)
                 if patches:
                     probabilities=classifier.probabilities(patches) if family=='cnn' else appearance_probability(patches,classifier)

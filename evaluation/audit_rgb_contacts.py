@@ -1,6 +1,6 @@
 """LOCAL source-only contact sheets for eyewear eligibility; no predictions."""
 
-from rgb_protocol import registered_ids
+from rgb_protocol import registered_ids,require_frozen
 
 import argparse
 import json
@@ -19,6 +19,7 @@ def main():
     p.add_argument('--available',action='store_true',help='Calibration-only preview while acquisition completes')
     args=p.parse_args();protocol=json.loads((ROOT/'evaluation/rgb_sequence_protocol.json').read_text(encoding='utf-8'))
     if args.split=='test' and (args.available or not (ROOT/'evaluation/results/rgb_sequence/frozen.json').exists()):raise ValueError('Freeze before inspecting any test image')
+    if args.split=='test':require_frozen(ROOT)
     spec=protocol['initial_calibration_candidates'] if args.split=='calibration' else protocol['holdout']
     tiles=[];record={}
     for sid in registered_ids(protocol,args.work_dir,args.split):

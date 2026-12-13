@@ -114,3 +114,43 @@ def event_row(location,pair,policy,previous_center):
              face_count=location['face_count'],head_move=movement,closed_probability=probability,
              eye_probabilities=[float(v) if np.isfinite(v) else None for v in pair],**result)
     return row,center
+
+
+class CornerStabilizer:
+    """Causal EMA of crop corners in predicted-face-relative coordinates.
+
+    Only the four crop corners move. Raw EAR/other landmarks remain untouched.
+    Reset on missing localization, >0.5s gaps, or box IoU<0.2; no identity model.
+    """
+    def __init__(self,tau_s):
+        self.tau=float(tau_s);self.previous=None;self.box=None;self.normalized=None
+
+    def update(self,points,box,timestamp):
+        if points is None or box is None:
+            self.previous=self.box=self.normalized=None
+            return points
+        points=np.asarray(points,dtype=np.float64).copy()
+        if self.tau<=0:return points
+        if points.shape!=(98,2) or not np.isfinite(points).all():
+            self.previous=self.box=self.normalized=None;return None
+        b=np.asarray(box,dtype=float);size=b[2:]-b[:2]
+        if (size<=0).any():self.previous=self.box=self.normalized=None;return None
+        corners=[60,64,68,72];value=(points[corners]-b[:2])/size
+        reset=self.previous is None or timestamp-self.previous>.5
+        if self.box is not None:
+            overlap=np.maximum(0,np.minimum(self.box[2:],b[2:])-np.maximum(self.box[:2],b[:2])).prod()
+            union=np.prod(self.box[2:]-self.box[:2])+np.prod(size)-overlap
+            reset=reset or union<=0 or overlap/union<.2
+        if reset:self.normalized=value
+        else:
+            dt=timestamp-self.previous
+            if dt<=0:raise ValueError('Nonmonotonic localization time')
+            alpha=1-math.exp(-dt/self.tau)
+            self.normalized=alpha*value+(1-alpha)*self.normalized
+        points[corners]=b[:2]+self.normalized*size
+        self.previous=timestamp;self.box=b.copy()
+        return points
+
+
+def crop_options(config):
+    return {key:config[key] for key in ['width_factor','aspect','aligned']}

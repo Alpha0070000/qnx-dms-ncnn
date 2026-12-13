@@ -16,6 +16,7 @@ import cv2
 import numpy as np
 
 from fetch_mpeblink import ROOT,central_entries,fetch_range
+from rgb_protocol import require_frozen
 
 
 def main():
@@ -28,6 +29,7 @@ def main():
     frozen=(ROOT/'evaluation/results/rgb_sequence/frozen.json').exists()
     if args.split=='calibration' and frozen:raise ValueError('Calibration coverage audit must precede final freeze')
     if args.split=='test' and not frozen:raise ValueError('Freeze before ANY test-source preview')
+    if args.split=='test':require_frozen(ROOT)
     entries=central_entries((work/'mpeblink-central.bin').read_bytes());url=protocol['archive']['url']
     source_split='train' if args.split=='calibration' else 'test'
     excluded=set(protocol['initial_calibration_candidates']['video_ids'] if args.split=='calibration' else protocol['holdout']['video_ids'])

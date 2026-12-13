@@ -1,0 +1,243 @@
+{
+  "comparators": {
+    "selected": {
+      "crop": {
+        "aligned": true,
+        "width_factor": 1.5,
+        "aspect": 0.6
+      },
+      "family": "cnn",
+      "fusion": "mean",
+      "close_threshold": 0.5,
+      "min_close_s": 0.08
+    },
+    "without_alignment": {
+      "crop": {
+        "aligned": false,
+        "width_factor": 1.5,
+        "aspect": 0.6
+      },
+      "family": "cnn",
+      "fusion": "mean",
+      "close_threshold": 0.5,
+      "min_close_s": 0.08
+    },
+    "cnn_same_policy": {
+      "crop": {
+        "aligned": true,
+        "width_factor": 1.5,
+        "aspect": 0.6
+      },
+      "family": "cnn",
+      "fusion": "mean",
+      "close_threshold": 0.5,
+      "min_close_s": 0.08
+    },
+    "hog_same_policy": {
+      "crop": {
+        "aligned": true,
+        "width_factor": 1.5,
+        "aspect": 0.6
+      },
+      "family": "hog",
+      "fusion": "mean",
+      "close_threshold": 0.5,
+      "min_close_s": 0.08
+    },
+    "pixels_same_policy": {
+      "crop": {
+        "aligned": true,
+        "width_factor": 1.5,
+        "aspect": 0.6
+      },
+      "family": "pixels",
+      "fusion": "mean",
+      "close_threshold": 0.5,
+      "min_close_s": 0.08
+    },
+    "naive_cnn": {
+      "crop": {
+        "aligned": false,
+        "width_factor": 1.5,
+        "aspect": 1.0
+      },
+      "family": "cnn",
+      "fusion": "mean",
+      "close_threshold": 0.5,
+      "min_close_s": 0.04
+    }
+  },
+  "selection": {
+    "config": {
+      "crop": {
+        "aligned": true,
+        "width_factor": 1.5,
+        "aspect": 0.6
+      },
+      "family": "cnn",
+      "fusion": "mean",
+      "close_threshold": 0.5,
+      "min_close_s": 0.08
+    },
+    "aggregate": {
+      "tp": 48,
+      "fp": 177,
+      "fn": 105,
+      "precision": 0.21333333333333335,
+      "recall": 0.3137254901960784,
+      "f1": 0.25396825396825395,
+      "f2": 0.2867383512544803,
+      "truth_blinks": 153,
+      "predicted_blinks": 225,
+      "macro_f2": 0.2468490499898354,
+      "videos": 38
+    },
+    "glasses": {
+      "tp": 12,
+      "fp": 50,
+      "fn": 12,
+      "precision": 0.1935483870967742,
+      "recall": 0.5,
+      "f1": 0.27906976744186046,
+      "f2": 0.379746835443038,
+      "truth_blinks": 24,
+      "predicted_blinks": 62,
+      "macro_f2": 0.29894179894179895,
+      "videos": 7
+    },
+    "selection": [
+      0.2468490499898354,
+      0.3137254901960784,
+      0.25396825396825395,
+      -177
+    ]
+  },
+  "precision_constraints_met": false,
+  "code_sha256": {
+    "agent/eye_sequence.py": "daeb89b46697e011b1780a83596f799b1c03aad50356a881b807f16868493c2f",
+    "agent/eye_appearance.py": "e307ca77d45ab91922ab503752801f6f6780291014af1bb8da318316bcdf6222",
+    "agent/temporal_blink.py": "13d308f58f45356b2c64e7df03796c00c42a8a024e70b5e81b47499873be7334",
+    "agent/ear_calibration.py": "b07c7d13f2d2e01dc222b29fd5292e83ad7976d1731a5a46e107d84185c9ae23",
+    "evaluation/run_rgb_sequence.py": "46aa3653f42de03768d6b27ed93a90f0c8d4137db3b37a5181329c1a1bad416c",
+    "evaluation/score_rgb_sequence.py": "f48c970d04111837b2f6a2603e513a895c123c4eb21a6b679f6d5250799bbe84",
+    "test/eye_localizer_host.cpp": "39dc8bca528eb9111a983d7e89f54f1ab4a49c45a9689a0eb1814d8e6d0f7d53",
+    "test/pfld_wflw98.h": "73563f7b4d880a949b3111a6a0b9b48460105cded0ac189807a571b0c2730b51",
+    "test/ultraface_rfb320.h": "25bce6c916a711577e85df3b307bea9e8e1a26ffd711dce8191893f870f0aff9",
+    "evaluation/rgb_protocol.py": "505f3d3b2ffc5ff69e9db6a19e484401247d3ac46f55c98c8e1bc95497611881",
+    "agent/run_eye_video.py": "7e72734267943b4f976f2bca3fe07625eb3d25dff316375a6082efa3035b7fe7",
+    "evaluation/fetch_mpeblink.py": "0cbf0d947142a31f03d284af15710bd70ef2c75c4b0ed039da5d072399eec8a9",
+    "evaluation/audit_rgb_contacts.py": "b520424b8cf1ef3d805c0790ffd8fa89e47001bd3f2b14886295bab2e8fea458",
+    "evaluation/preview_mpeblink_calibration.py": "8426b7c7102c281368f4280d1fcef64ea727c39514cb191e16b6d17b950f8d57"
+  },
+  "protocol_sha256": "37749cc0dd0a66f16efbad67f7a6821ed728a7ebaf0044f28652f2aeae20cf3d",
+  "native_executable_sha256": "a6f3f83039266f7e1a1a64ca05c1947444e9a0358b43e039f0b5bbf8d1a5577f",
+  "inference_assets_sha256": {
+    "native_executable": "a6f3f83039266f7e1a1a64ca05c1947444e9a0358b43e039f0b5bbf8d1a5577f",
+    "face_param": "182288b3e1919b66d6de0a82c0e63f67eee09207d7c46f1d55144a03a751f980",
+    "face_bin": "4f2554426934e9623f0e25c0825c3a14e807277bdffba8ad69aa4881a935bf47",
+    "landmark_param": "a7f08130dff4d611b0e2f2f155aa59213a9b18a3a7386ba0710e55602f633a04",
+    "landmark_bin": "d9d3fe52bf40684aaa7792ea6a37d60929af7fd0e133a6bcd91d388245c4fb30",
+    "pixels": "0da60775920a833b4d7cd2914ecad5688143cd1abf8459794c18ff8eaef219e2",
+    "hog": "0501f4f6d9a3a349ccfbf0d257a949ee2f0de2b4e81668a5ac3d9d2761f10789",
+    "cnn": "4daa100034482525a26c9afb9297c16580a531189e66e3d2b2ac7d32becfd593"
+  },
+  "prior_ear_parameters": {
+    "history_s": 1.0,
+    "blink_quantile": 0.5,
+    "blink_median_s": 0.0,
+    "blink_ratio": 0.96,
+    "min_blink_s": 0.08,
+    "max_blink_s": 1.0,
+    "policy_family": "temporal_blink",
+    "closure_parameters": {
+      "prefix_s": 10.0,
+      "quantile": 0.9,
+      "baseline_min_samples": 30,
+      "median_window_s": 0.08,
+      "ratio": 0.89
+    },
+    "selection": {
+      "parameters": {
+        "history_s": 1.0,
+        "blink_quantile": 0.5,
+        "blink_median_s": 0.0,
+        "blink_ratio": 0.96,
+        "min_blink_s": 0.08,
+        "max_blink_s": 1.0,
+        "policy_family": "temporal_blink",
+        "closure_parameters": {
+          "prefix_s": 10.0,
+          "quantile": 0.9,
+          "baseline_min_samples": 30,
+          "median_window_s": 0.08,
+          "ratio": 0.89
+        }
+      },
+      "macro_event_f1": 0.7204255319148936,
+      "macro_frame_f1": 0.25841900035448423,
+      "event_tp": 35,
+      "event_fp": 17,
+      "event_fn": 10,
+      "macro_event_f2": 0.7538317757009345,
+      "macro_recall": 0.78,
+      "pooled_precision": 0.6730769230769231,
+      "min_video_precision": 0.5925925925925926
+    },
+    "precision_constraint_met": true,
+    "protocol_sha256": "7c26b2d6f22a0f31ebe267d66ae3b1e38ecc54039bdfbf494d550a7bfa3de2f2",
+    "code_sha256": {
+      "evaluation/optimize_recall.py": "b1bfabe11eb3c86c75e52b0111c071658fed8c6cd6035510a6abd186fb9208f6",
+      "agent/adaptive_ear.py": "81d44fbf1404abb0cb2c96bf51ff035e037e82971ac429cdb17c6d46638018e2",
+      "agent/temporal_blink.py": "13d308f58f45356b2c64e7df03796c00c42a8a024e70b5e81b47499873be7334",
+      "agent/ear_calibration.py": "b07c7d13f2d2e01dc222b29fd5292e83ad7976d1731a5a46e107d84185c9ae23",
+      "evaluation/calibrate_ear.py": "8b36263229f3c9a0a2cccd68fc43d78c04a98ac431f89fb56bcd346187f54fe3",
+      "evaluation/evaluate_independent.py": "1b8c7d9f093df508e9e027419a55078d8cf99a06a44120ca0497b5c3a190655b",
+      "evaluation/results/calibrated/ear_parameters.json": "7d9fcfd6ebd9c3716d09f8be5ee062918ba516b326209262393ff434014b8785"
+    }
+  },
+  "calibration_bank_sha256": {
+    "9": "3fab5d9ff5e56d1b0e9f0760c3762ceef67588bf0f6e0371682adc6b1be77e40",
+    "20": "671d49c41c9281d8eb464356a7a877ffd17e329fdb83630fb886493b1930641f",
+    "47": "366cd627a4512bf4a9a1214627729a647eecfcc963ec0055727c34f86718f86f",
+    "64": "6301d2179019f956bf25a8a3d5d03b6efc6850d84472d818d74eb16c0ab3cc1a",
+    "66": "2d7517532760c2eabd4fc8fe4b8b4e0e974c2b164cff5c3e5f2414d550525e50",
+    "81": "2675b306878e63972d4f3768a281bbc7251593d43d66b2bbf3ce232fb3040e31",
+    "104": "47f0209ca0591dc20850b6dc88a6f98dfae967aeffc8a6abbbeac01add4149c5",
+    "106": "28b06d56f9c6306ce86974975d8dcace09d14c39328e30da9f5bfe9e26fafb72",
+    "124": "1f4221affb9286ef938d8aa98304b42e059ccaaa3e1c3b19719f69cbb2899b2e",
+    "125": "4d34849ca7d8acf748b510496c8c7fd54d9bf45dd1383c82e441e6ffec0d19f4",
+    "126": "70d13bb7cf725f45dc5bba2aec92c1d7056f8eed9ad2fbc18e55adfe91e28648",
+    "127": "b334f57cac176d4898c1943c33d8af85c990e6b3dd9934ea67de382553b102df",
+    "128": "44348e008571d5f14d48f114a01ab0356679a8e52ce904242b529f68cb99cc20",
+    "129": "c333829f1f1eb3302d1ca82378e8b3cc0e971df98acc33e8a70f0947ddd820da",
+    "141": "bbf5e3dfaa8c051b676131302eeca6cea8cfcb55dd9811667b68cbdcbd1963e4",
+    "144": "0ef79393f4c0e8f3a422cdb364e071020c9315b1a3b729388b11c3e3048ad593",
+    "147": "96b34a2a433d012d3f746159d874cb325ffd07e1f7e41330595d729ad0a28047",
+    "156": "98c8a612a0fa206246df586d599d30a1c7d96a80ea55e3747856f8301e792e3a",
+    "209": "cdd024f6faf932d2868c0582e61337ebdab775f4360f258a52c80ada4b69d544",
+    "283": "40b9cee36afed4c1517c8d79f323f96a38651625ba546a434336c890b3a53799",
+    "284": "db9d76c1d794e7ea9196682b925d236b018b456dc98dad9356f76c505e03beb1",
+    "285": "1fad29f254f1135b929a104405c9979d95b4af3c0a85e27b5d741ac7a99bd296",
+    "286": "e67e72608f8951e8c174b02a6085dfb83aaa04cec5eb2817965ddc399144e22e",
+    "290": "9e114daab03754be6c6ac538b1aee936af5c0be1176993eefe07d21d9ebc6623",
+    "291": "d3427df6f0208965ff9d7f09cc12bfface36de94b4659dedc1430062bc215c6f",
+    "292": "4c59b2c3f4c48f9b300d95dddf4a036960d122ae640a49735be0a4f12f97d964",
+    "293": "eafe1963b8add41bd1276f504efb5d4870e8201573740fa8eefb1fc5e13be530",
+    "376": "b177ced92196cd002463d1f9b166e64ba1fef752a56da850ebe25446dbc5572c",
+    "377": "7073221ea53f76df332ba48d02c41d85e520da8a67c5f6d6f64e8b6b17a3436a",
+    "386": "4ab8834f75b41297fff17123d0b7ae7dc2d2b100f17a745d020c39cb399b6bfa",
+    "413": "eca7d0133758704a25274fdf9d38a8fc5f45df3e6d3e0eb8bc6c6a267afcf0da",
+    "6": "a009fe60e2ade969e4132e3f763522b8b1f56ceefa52d874ac87143e3ea5d22f",
+    "166": "b36bb47e1c6e59122587dd5e44a737d8f8bb36a9947c109cdc8b3e076cdd1794",
+    "170": "dac3f16d0a41b2d1de06e0fb597846d3e5738425bc4a0a6ae1b48a245bc6c7ad",
+    "175": "82efdd5561b3db97234ef0118a99e5ce1e01fc1f94bca5f72eeac3773a21d5d8",
+    "180": "b51a33a810d5e00d0ab8c96d12733c1de1eb97c5d8e26b53f9ff4c6e3f1ed71f",
+    "196": "84fb8627b1674a7fd354f40d2db8776d548d74c545f226d0f671265ff1791fc6",
+    "199": "f6c25aacfcffc46f89f013a2857499b17abd2bbbd2654ffa00588a7ec6b2a32c"
+  },
+  "calibration_eyewear_audit_sha256": "73f51794c10483173d39d3dd51a7eb2cdf53c108ff73e7ee2c8b5f732c408aea",
+  "holdout_source_members_absent": true,
+  "holdout_eligibility_previews_absent": true,
+  "archive_central_sha256": "829541798eca27021e1726e6327efeafa86b7574a14f18a21fc8930f2a77394f",
+  "calibration_acquisition_sha256": "2c62f3ea512d84818aa47c46d87c3b47eda112ac563bb7e032089e348da53f97"
+}

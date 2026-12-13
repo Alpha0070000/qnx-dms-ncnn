@@ -1,5 +1,13 @@
 # Driver Monitoring Prototype on QNX 8.0
 
+## RGB continuous-video study status — 2026-12-13
+
+**Calibration in progress, paused for review. Final parameters are not frozen and the new independent test material remains unacquired and unviewed.**
+
+The [full study and review handoff](evaluation/RGB_SEQUENCE.md) connects host-side RFB-320, PFLD-98, full-resolution eye crops, appearance classification and causal blink events. Calibration covers 38 RGB clips, including 7 clear-glasses clips, with 13,452 frames and 153 valid complete target blinks. All 288 initial candidates fail the declared precision requirements. The fallback yields TP48/FP177/FN105, precision 21.33%, recall 31.37%, F1 25.40%. Two controlled corner-smoothing variants reduce F1 to 23.65% and 22.74%. These are calibration results only.
+
+The [published artifacts](evaluation/results/rgb_sequence) preserve the initial failed run. Their `frozen.json` is a **superseded initial snapshot**, whose source hashes no longer match this review checkpoint. It is not a final freeze or authorization to start independent testing. Remaining work includes final selection, streaming/batch equivalence verification and any future independent validation. No reliability improvement is established. This host-only experiment has not been deployed to QNX, and the existing demo and Devpost have not been updated for this study.
+
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
 perception test processes a recorded image sequence in the QEMU Quick
 Start guest and writes per-frame JSONL. It uses UltraFace for face boxes and

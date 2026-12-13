@@ -1,0 +1,420 @@
+{
+  "9": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      98,
+      195
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "20": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      101,
+      201
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "47": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      129,
+      257
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "64": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      105,
+      210
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "66": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      89,
+      178
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "81": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      108,
+      216
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "104": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      98,
+      196
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "106": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      99,
+      196
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "124": {
+    "target": "person2",
+    "source_frames": [
+      0,
+      321,
+      604
+    ],
+    "glasses": "unclear",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Dominant face mostly turned away/occluded; cannot establish eyewear"
+  },
+  "125": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      141,
+      281
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "126": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      135,
+      269
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "127": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      396,
+      791
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "128": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      95,
+      189
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "129": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      224,
+      447
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "141": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      152,
+      303
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "144": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      90,
+      180
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "147": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      106,
+      211
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "156": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      111,
+      222
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "209": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      119,
+      237
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "283": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      316,
+      632
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "284": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      127,
+      254
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "285": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      166,
+      332
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "286": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      271,
+      542
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "290": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      166,
+      332
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "291": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      187,
+      374
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "292": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      195,
+      390
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "293": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      194,
+      388
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "376": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      289,
+      578
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "377": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      311,
+      621
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "386": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      126,
+      251
+    ],
+    "glasses": "no",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "No glasses visible in inspected source snapshots"
+  },
+  "413": {
+    "target": "person2",
+    "source_frames": [
+      0,
+      93,
+      185
+    ],
+    "glasses": "opaque",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Sunglasses with opaque lenses; do not combine with transparent glasses"
+  },
+  "6": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      129,
+      258
+    ],
+    "glasses": "yes",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Transparent lenses and frames visible; retain blur/reflection/pose variation"
+  },
+  "166": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      163,
+      326
+    ],
+    "glasses": "yes",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Transparent lenses and frames visible; retain blur/reflection/pose variation"
+  },
+  "170": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      121,
+      241
+    ],
+    "glasses": "yes",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Transparent lenses and frames visible; retain blur/reflection/pose variation"
+  },
+  "175": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      637,
+      1273
+    ],
+    "glasses": "yes",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Transparent lenses and frames visible; retain blur/reflection/pose variation"
+  },
+  "180": {
+    "target": "person0",
+    "source_frames": [
+      0,
+      177,
+      354
+    ],
+    "glasses": "yes",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Transparent lenses and frames visible; retain blur/reflection/pose variation"
+  },
+  "196": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      203,
+      405
+    ],
+    "glasses": "yes",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Transparent lenses and frames visible; retain blur/reflection/pose variation"
+  },
+  "199": {
+    "target": "person1",
+    "source_frames": [
+      0,
+      128,
+      256
+    ],
+    "glasses": "yes",
+    "method": "Agent native-vision inspection of three source-only face snapshots; not independent human/publisher eyewear ground truth",
+    "notes": "Transparent lenses and frames visible; retain blur/reflection/pose variation"
+  }
+}

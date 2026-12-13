@@ -5,7 +5,7 @@ Raw source members stay outside the source repository. Whole ZIP MD5 is not
 claimed when only ranges are acquired.
 """
 
-from rgb_protocol import registered_ids
+from rgb_protocol import registered_ids,require_frozen
 
 import argparse
 import concurrent.futures
@@ -63,6 +63,7 @@ def main():
     protocol=json.loads((ROOT/'evaluation/rgb_sequence_protocol.json').read_text(encoding='utf-8'))
     if args.split=='test' and not (ROOT/'evaluation/results/rgb_sequence/frozen.json').exists():
         raise ValueError('Freeze and push the sequence pipeline before test acquisition')
+    if args.split=='test':require_frozen(ROOT)
     spec=protocol['initial_calibration_candidates'] if args.split=='calibration' else protocol['holdout']
     source=protocol['archive'];url=source['url'];central=work/'mpeblink-central.bin'
     if not central.exists():fetch_range(url,source['central_offset'],source['central_size'],central)

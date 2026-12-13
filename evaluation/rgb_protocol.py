@@ -1,6 +1,7 @@
 """Resolve preregistered source IDs; eligibility never uses predicted scores."""
 
 import json
+import hashlib
 
 
 def registered_ids(protocol,work,split):
@@ -14,3 +15,14 @@ def registered_ids(protocol,work,split):
     quota=rule['target_clear_glasses_clips']
     if len(eligible)<quota and len(audit)!=len(order):raise ValueError('Complete eligibility prefix until quota or full pool exhaustion')
     return base+eligible[:quota]
+
+
+def require_frozen(root):
+    frozen=json.loads((root/'evaluation/results/rgb_sequence/frozen.json').read_text(encoding='utf-8'))
+    protocol=root/'evaluation/rgb_sequence_protocol.json'
+    if hashlib.sha256(protocol.read_text(encoding='utf-8').encode()).hexdigest()!=frozen['protocol_sha256']:
+        raise ValueError('Protocol changed after freeze')
+    for name,expected in frozen['code_sha256'].items():
+        if hashlib.sha256((root/name).read_text(encoding='utf-8').encode()).hexdigest()!=expected:
+            raise ValueError('Frozen source changed: '+name)
+    return frozen
