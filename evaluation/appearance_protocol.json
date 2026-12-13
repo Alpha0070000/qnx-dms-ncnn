@@ -1,0 +1,118 @@
+{
+  "id": "appearance-study-20261213-v1",
+  "task": "Eye-patch open/closed classification; not blink-event scoring or a full QNX perception evaluation.",
+  "calibration": {
+    "MRL": {
+      "train_subjects": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "validation_subjects": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "RTBENE": {
+      "train_subjects": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "validation_subjects": [
+        6,
+        7
+      ]
+    }
+  },
+  "holdout": {
+    "MRL": {
+      "subjects": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    "RTBENE": {
+      "subjects": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  "sampling": "At most 100 images per eye-state class per subject, sorted by SHA256 of source filename, fixed seed implicit in hash. RT-BENE left eye only; discard publisher label 0.5 (uncertain). Report all available samples if below cap. Subject IDs are the split unit.",
+  "blinding": "MRL distributed as one archive: download may include test members but never decode test images before model/code freeze. RT-BENE test-subject archives and labels are not downloaded before freeze. Test metrics evaluated once with frozen artifacts.",
+  "features": [
+    "gray32 pixels",
+    "HOG: orientations=9, pixels_per_cell=(8,8), cells_per_block=(2,2), L2-Hys, image=32x32"
+  ],
+  "preprocessing_candidates": [
+    "plain grayscale",
+    "global histogram equalization"
+  ],
+  "classifier": "L2 logistic regression, class_weight balanced, C in [0.1,1,10], max_iter=1000, random_state=487. Fit only calibration training subjects. Decision p(closed)>=0.5 fixed.",
+  "selection": "Maximum mean validation balanced accuracy over the two datasets, then minimum balanced accuracy among sufficiently supported official glasses/light groups, then mean validation closed-eye F2, then candidate enumeration order. All choices use calibration train/validation subjects only. No final refit on validation.",
+  "reference_model": {
+    "name": "Intel Open Model Zoo open-closed-eye-0001",
+    "url": "https://storage.openvinotoolkit.org/repositories/open_model_zoo/public/2022.1/open-closed-eye-0001/open_closed_eye.onnx",
+    "sha384": "2615bce53b55620c629db21b043057600ccc53466f053c0a8277c43577c2db21e48f330cf9b15213016d17cddb8cba27",
+    "size": 46164,
+    "license": "Apache-2.0",
+    "input": "BGR, NCHW 1x3x32x32, (pixel-127)/255",
+    "output": "softmax class 0=open, 1=closed",
+    "training": "MRL Eye Dataset; NOT eligible as independently evaluated model on MRL holdout. External reference only; RT-BENE holdout can be independently evaluated."
+  },
+  "mrl_source": "https://mrl.cs.vsb.cz/eyedataset.html",
+  "mrl_archive": "https://mrl.cs.vsb.cz/data/eyedataset/mrlEyes_2018_01.zip",
+  "mrl_usage": "Official page publicly provides data for testing/training classifiers; standalone license not found yet. Keep original data and trained weights local; publish code, hashes and aggregate results only pending full redistribution terms.",
+  "rtbene_source": "https://zenodo.org/records/3685316",
+  "rtbene_license": "CC BY-NC-SA 4.0; noncommercial research, attribution, no raw data redistribution in source repo.",
+  "groups": "MRL official glasses/reflections/good-bad-light fields. RT-BENE natural pose variation lacks per-image angle labels; report as natural-pose domain, never invent yaw/pitch group metrics.",
+  "models_publication": "Trained appearance weights remain local; source repository stores feature/training code and model hashes for reproducibility. Do not silently relabel dataset/model licenses as MIT.",
+  "limits": [
+    "Static patch classification is not end-to-end blink accuracy",
+    "Supplied eye crops avoid face/eye localization errors; those remain unvalidated",
+    "IR to RGB domain shift is explicitly reported",
+    "RT-BENE no-glasses data does not independently validate eyewear performance",
+    "MRL CNN reference has pretraining overlap; exclude it from primary MRL holdout claims"
+  ]
+}
