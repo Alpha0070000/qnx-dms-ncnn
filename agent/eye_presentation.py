@@ -13,15 +13,20 @@ import math
 from pathlib import Path
 
 
+_UNSET = object()
+
+
 def _number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def quality(ear_trend, eye_state, *, calibration_state=None, paired_valid=None, face_present=True):
+def quality(ear_trend, eye_state, *, calibration_state=_UNSET, paired_valid=None, face_present=True):
     """Return ``ok`` | ``low`` | ``unknown`` for one frame.
 
     unknown: no face/landmarks/EAR, or the EAR session is still warming up (the
-             first ~10 s) or has no baseline yet.
+             first ~10 s) or has no baseline yet. A row with an explicit null
+             ``calibration_state`` is also ``unknown``; only an absent key
+             (``_UNSET``) skips the calibration check.
     low:     a face and EAR are present but not both eye crops are valid, so the
              per-eye appearance signal is coverage-degraded.
     ok:      a face and EAR are present, and both eye crops are valid or the
@@ -29,7 +34,7 @@ def quality(ear_trend, eye_state, *, calibration_state=None, paired_valid=None, 
     """
     if not face_present or not _number(ear_trend) or eye_state is None:
         return 'unknown'
-    if calibration_state is not None and calibration_state != 'ready':
+    if calibration_state is not _UNSET and calibration_state != 'ready':
         return 'unknown'
     if paired_valid is False:
         return 'low'
@@ -37,21 +42,23 @@ def quality(ear_trend, eye_state, *, calibration_state=None, paired_valid=None, 
 
 
 def _paired_valid(pair):
-    if pair is None:
-        return None
-    return len(pair) > 0 and all(v is not None and _number(v) for v in pair)
+    """``True`` only for exactly two finite probabilities; else ``False``."""
+    return (isinstance(pair, (list, tuple)) and len(pair) == 2
+            and all(v is not None and _number(v) for v in pair))
 
 
 def present(row):
     """Return a copy of a perception row with EAR-trend + quality fields."""
     trend = row.get('ear_filtered', row.get('ear'))
     face_present = row['face_box'] is not None if 'face_box' in row else True
+    calibration_state = row['calibration_state'] if 'calibration_state' in row else _UNSET
+    paired_valid = _paired_valid(row['eye_probabilities']) if 'eye_probabilities' in row else None
     out = dict(row)
     out['ear_trend'] = trend
     out['ear_state'] = row.get('eye_state')
     out['quality'] = quality(trend, row.get('eye_state'),
-                             calibration_state=row.get('calibration_state'),
-                             paired_valid=_paired_valid(row.get('eye_probabilities')),
+                             calibration_state=calibration_state,
+                             paired_valid=paired_valid,
                              face_present=face_present)
     if 'blink_count' in out:
         out['blink_count_experimental'] = True

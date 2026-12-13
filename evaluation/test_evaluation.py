@@ -64,6 +64,13 @@ class EvaluationRegressionTests(unittest.TestCase):
         self.assertEqual(result["first_preventive_s"], 4.0)
         self.assertEqual(result["first_sustained_closure_s"], 6.2)
 
+    def test_read_frames_carries_presentation(self):
+        first = next(read_frames(ROOT / "agent/demo_events.jsonl"))
+        self.assertIsNotNone(first.presentation)
+        self.assertEqual(first.presentation["ear_trend"], first.ear)
+        self.assertIn(first.presentation["quality"], ("ok", "low", "unknown"))
+        self.assertTrue(first.presentation["blink_count_experimental"])
+
     def test_cli_default_and_legacy_entry_points(self):
         import tempfile
         with tempfile.TemporaryDirectory() as folder:

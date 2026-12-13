@@ -3,8 +3,8 @@
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
 perception test processes a recorded image sequence in the QEMU Quick
 Start guest and writes per-frame JSONL. It uses UltraFace for face boxes and
-PFLD for eye landmarks, then derives eye closure, sampled blinks, and
-face-box center motion. The host-side Agent learns a synthetic driver
+PFLD for eye landmarks, then derives eye closure, sampled blink counts
+(experimental), and face-box center motion. The host-side Agent learns a synthetic driver
 profile and replays the telemetry to demonstrate personalized warnings
 and simulated interventions.
 

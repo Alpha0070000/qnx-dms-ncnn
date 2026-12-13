@@ -10,7 +10,7 @@ from statistics import fmean
 from typing import Iterator
 
 from driver_profile import Context, fit_profile, generate_history, predicted_onset
-from eye_presentation import quality
+from eye_presentation import present, quality
 
 
 BLINK_WINDOW_S = 30.0
@@ -38,6 +38,7 @@ class Frame:
     ear: float | None
     blink_count: int
     head_move: float | None
+    presentation: dict | None = None
 
 
 def read_frames(path: Path) -> Iterator[Frame]:
@@ -46,7 +47,7 @@ def read_frames(path: Path) -> Iterator[Frame]:
         for line in stream:
             row = json.loads(line)
             frame = Frame(row["frame"], row["timestamp_s"], row["eye_state"], row["ear"],
-                          row["blink_count"], row["head_move"])
+                          row["blink_count"], row["head_move"], present(row))
             if frame.eye not in ("open", "closed", "unknown"):
                 raise ValueError(f"Unexpected eye state on frame {frame.index}: {frame.eye}")
             if previous and (frame.ts <= previous.ts or frame.index <= previous.index
@@ -219,8 +220,10 @@ def replay(frames: Iterator[Frame], profile: dict, *,
         if peak is None or risk.score > peak[0]:
             peak = (risk.score, frame)
         bpm = "warming-up" if risk.blink_bpm is None else f"{risk.blink_bpm:.2f}"
-        ear = "none" if frame.ear is None else f"{frame.ear:.4f}"
-        q = quality(frame.ear, frame.eye)
+        info = frame.presentation or {}
+        trend = info.get("ear_trend", frame.ear)
+        ear = "none" if trend is None else f"{trend:.4f}"
+        q = info.get("quality") or quality(frame.ear, frame.eye)
         log(frame, f"OBS eye={frame.eye} ear={ear} qual={q} cabin={context.cabin_c:.1f}C driven={driven:.2f}min "
                    f"onset={risk.onset_min:.2f}min blink_bpm={bpm} "
                    f"C={risk.context:.3f} B={risk.blink_deviation:.3f} "

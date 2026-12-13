@@ -27,6 +27,14 @@ class QualityTests(unittest.TestCase):
         row = {'ear': 0.31, 'eye_state': 'unknown', 'face_box': [0, 0, 10, 10], 'eye_probabilities': [0.2, None]}
         self.assertEqual(present(row)['quality'], 'low')
 
+    def test_single_crop_is_low_not_ok(self):
+        row = {'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 10, 10], 'eye_probabilities': [0.2]}
+        self.assertEqual(present(row)['quality'], 'low')
+
+    def test_explicit_null_calibration_is_unknown(self):
+        row = {'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 10, 10], 'calibration_state': None}
+        self.assertEqual(present(row)['quality'], 'unknown')
+
     def test_both_crops_valid_is_ok(self):
         row = {'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 10, 10], 'eye_probabilities': [0.2, 0.8]}
         self.assertEqual(present(row)['quality'], 'ok')
@@ -47,6 +55,16 @@ class QualityTests(unittest.TestCase):
         out = present({'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 1, 1], 'blink_count': 2})
         self.assertTrue(out['blink_count_experimental'])
         self.assertNotIn('blink_count_experimental', present({'ear': 0.31, 'eye_state': 'open'}))
+
+    def test_scoring_keys_are_preserved(self):
+        row = {'frame': 7, 'timestamp_s': 1.4, 'face_box': [1, 2, 3, 4], 'ear': 0.31,
+               'ear_filtered': 0.305, 'eye_state': 'open', 'blink_count': 2, 'head_move': 0.1,
+               'eye_probabilities': [0.2, 0.8], 'calibration_state': 'ready'}
+        out = present(row)
+        for key, value in row.items():
+            self.assertIn(key, out)
+            self.assertEqual(out[key], value)
+        self.assertNotEqual(out['quality'], None)
 
 
 class WarmupIntegrationTests(unittest.TestCase):

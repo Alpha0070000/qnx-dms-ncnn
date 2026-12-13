@@ -1,6 +1,6 @@
 """Run full-frame localization/crop/classification without loading source labels."""
 
-from rgb_protocol import registered_ids,require_frozen
+from rgb_protocol import registered_ids,reject_tracking_on_test,require_frozen
 
 import argparse
 import hashlib
@@ -42,7 +42,9 @@ def main():
     p.add_argument('--refine-corners-only',action='store_true',help='Calibration-only append of preregistered corner-stability ablation')
     p.add_argument('--calibration-ids',type=int,nargs='+',help='Only registered calibration IDs, for coverage additions')
     p.add_argument('--track',action='store_true',help='IoU-continuity single-person tracking instead of largest-face selection (requires fresh localization)')
-    args=p.parse_args();work=args.work_dir
+    args=p.parse_args()
+    reject_tracking_on_test(args.track,args.split)
+    work=args.work_dir
     protocol=json.loads((ROOT/'evaluation/rgb_sequence_protocol.json').read_text(encoding='utf-8'))
     frozen_path=ROOT/'evaluation/results/rgb_sequence/frozen.json'
     if args.split=='test':
@@ -96,7 +98,9 @@ def main():
                     row=localizer.frame(image) if locations is None else locations[index]
                     if row['frame']!=index:raise ValueError('Native frame numbering differs')
                     if tracker is not None:
-                        box,landmarks=tracker.select(row.get('faces'),index/fps)
+                        faces=row.get('faces')
+                        if not isinstance(faces,list):raise ValueError('--track requires a localizer that emits a faces[] list')
+                        box,landmarks=tracker.select(faces,index/fps)
                         row={**row,'face_box':box,'landmarks':landmarks}
                     row={**row,'timestamp_s':index/fps,'ear':ear_from_points(row['landmarks'])}
                     rows.append(row)
