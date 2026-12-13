@@ -10,6 +10,7 @@ from statistics import fmean
 from typing import Iterator
 
 from driver_profile import Context, fit_profile, generate_history, predicted_onset
+from eye_presentation import present, quality, trend_label
 
 
 BLINK_WINDOW_S = 30.0
@@ -37,6 +38,7 @@ class Frame:
     ear: float | None
     blink_count: int
     head_move: float | None
+    presentation: dict | None = None
 
 
 def read_frames(path: Path) -> Iterator[Frame]:
@@ -45,7 +47,7 @@ def read_frames(path: Path) -> Iterator[Frame]:
         for line in stream:
             row = json.loads(line)
             frame = Frame(row["frame"], row["timestamp_s"], row["eye_state"], row["ear"],
-                          row["blink_count"], row["head_move"])
+                          row["blink_count"], row["head_move"], present(row))
             if frame.eye not in ("open", "closed", "unknown"):
                 raise ValueError(f"Unexpected eye state on frame {frame.index}: {frame.eye}")
             if previous and (frame.ts <= previous.ts or frame.index <= previous.index
@@ -185,6 +187,7 @@ def safety_report(profile: dict, tools: SimulatedTools, peak: tuple[float, Frame
         f"Profile comparison: {initial_driven_min:.0f} min in {initial_context.light} light on a {initial_context.cabin_c:.0f} C {initial_context.road} trip "
         f"vs {onset:.2f} min predicted onset; exposure margin {initial_driven_min - onset:+.2f} min.",
         "Recovery records improved closure indicators after a simulated intervention in the replay.",
+        "Presentation: eye state is an EAR trend with a quality flag; blink_count is experimental, not a validated blink-detection metric.",
     ))
 
 
@@ -217,7 +220,11 @@ def replay(frames: Iterator[Frame], profile: dict, *,
         if peak is None or risk.score > peak[0]:
             peak = (risk.score, frame)
         bpm = "warming-up" if risk.blink_bpm is None else f"{risk.blink_bpm:.2f}"
-        log(frame, f"OBS eye={frame.eye} cabin={context.cabin_c:.1f}C driven={driven:.2f}min "
+        info = frame.presentation or {}
+        trend = info.get("ear_trend", frame.ear)
+        ear = trend_label(trend)
+        q = info.get("quality") or quality(frame.ear, frame.eye)
+        log(frame, f"OBS eye={frame.eye} ear={ear} qual={q} cabin={context.cabin_c:.1f}C driven={driven:.2f}min "
                    f"onset={risk.onset_min:.2f}min blink_bpm={bpm} "
                    f"C={risk.context:.3f} B={risk.blink_deviation:.3f} "
                    f"closed_share={risk.closure_ratio:.3f} E={risk.closure_trend:.3f} M={risk.head_decline:.3f} "

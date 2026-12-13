@@ -13,6 +13,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from eye_presentation import present
+
 
 class NativeLocalizer:
     def __init__(self,executable,models,width,height,log):
@@ -113,7 +115,7 @@ def event_row(location,pair,policy,previous_center):
     row=dict(frame=location['frame'],timestamp_s=location['timestamp_s'],ear=location['ear'],face_box=box,
              face_count=location['face_count'],head_move=movement,closed_probability=probability,
              eye_probabilities=[float(v) if np.isfinite(v) else None for v in pair],**result)
-    return row,center
+    return present(row),center
 
 
 class CornerStabilizer:

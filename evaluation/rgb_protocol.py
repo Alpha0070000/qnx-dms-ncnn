@@ -4,6 +4,12 @@ import json
 import hashlib
 
 
+def reject_tracking_on_test(track,split):
+    """The IoU tracker is calibration-only; never run it on the independent test split."""
+    if track and split=='test':
+        raise ValueError('--track is calibration-only; the independent test split is never decoded with tracking')
+
+
 def registered_ids(protocol,work,split):
     if split=='calibration':return protocol['initial_calibration_candidates']['video_ids']
     base=protocol['holdout']['video_ids']

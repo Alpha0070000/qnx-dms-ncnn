@@ -1,18 +1,10 @@
 # Driver Monitoring Prototype on QNX 8.0
 
-## RGB continuous-video study status — 2026-12-13
-
-**Calibration in progress, paused for review. Final parameters are not frozen and the new independent test material remains unacquired and unviewed.**
-
-The [full study and review handoff](evaluation/RGB_SEQUENCE.md) connects host-side RFB-320, PFLD-98, full-resolution eye crops, appearance classification and causal blink events. Calibration covers 38 RGB clips, including 7 clear-glasses clips, with 13,452 frames and 153 valid complete target blinks. All 288 initial candidates fail the declared precision requirements. The fallback yields TP48/FP177/FN105, precision 21.33%, recall 31.37%, F1 25.40%. Two controlled corner-smoothing variants reduce F1 to 23.65% and 22.74%. These are calibration results only.
-
-The [published artifacts](evaluation/results/rgb_sequence) preserve the initial failed run. Their `frozen.json` is a **superseded initial snapshot**, whose source hashes no longer match this review checkpoint. It is not a final freeze or authorization to start independent testing. Remaining work includes final selection, streaming/batch equivalence verification and any future independent validation. No reliability improvement is established. This host-only experiment has not been deployed to QNX, and the existing demo and Devpost have not been updated for this study.
-
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
 perception test processes a recorded image sequence in the QEMU Quick
 Start guest and writes per-frame JSONL. It uses UltraFace for face boxes and
-PFLD for eye landmarks, then derives eye closure, sampled blinks, and
-face-box center motion. The host-side Agent learns a synthetic driver
+PFLD for eye landmarks, then derives eye closure, sampled blink counts
+(experimental), and face-box center motion. The host-side Agent learns a synthetic driver
 profile and replays the telemetry to demonstrate personalized warnings
 and simulated interventions.
 
@@ -21,6 +13,16 @@ image. Timing on the QEMU TCG validation setup measures this offline
 pipeline under software emulation.
 
 Previous evaluation (2026-12-11): [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
+
+## RGB continuous-video study status — 2026-12-13
+
+**Blink-count optimization is stopped. A calibration-only IoU-tracking experiment failed its declared stop gate, so this work does not claim reliable blink detection. The independent test material remains unacquired and unviewed.**
+
+The [full study and review handoff](evaluation/RGB_SEQUENCE.md) connects host-side RFB-320, PFLD-98, full-resolution eye crops, appearance classification and causal blink events. Calibration covers 38 RGB clips, including 7 clear-glasses clips, with 13,452 frames and 153 valid complete target blinks. All 288 initial candidates fail the declared precision requirements. The fallback yields TP48/FP177/FN105, precision 21.33%, recall 31.37%, F1 25.40%. Two controlled corner-smoothing variants reduce F1 to 23.65% and 22.74%. These are calibration results only.
+
+The [published artifacts](evaluation/results/rgb_sequence) preserve the initial failed run. Their `frozen.json` is a **superseded initial snapshot**, whose source hashes no longer match this review checkpoint. It is not a final freeze or authorization to start independent testing. Final parameter selection is not pursued. No reliability improvement is established. This host-only experiment has not been deployed to QNX. The existing demo has not been updated; the submission notes are updated.
+
+**IoU tracking experiment (calibration only, negative).** A last attempt before stopping replaced largest-face selection with IoU-continuity tracking over up to three detected faces. The new localizer reproduces the original largest-face boxes and landmarks on all 13,452 frames, so differences are attributable to tracking, not to a changed detector. Tracking cut CNN false positives from 177 to 146 but lost five true positives; pooled precision stayed essentially flat (21.33%→22.75%) and F1 slipped (25.40%→25.15%), while relative-EAR precision remained near 7%. Target-face coverage fell from 76.05% to 65.62% of 13,255 target-visible frames, because continuity follows a face that diverges from the publisher-derived dominant track. Unlike the single-subject 2026-12-11 Eyeblink8 comparison (relative precision 68.75%), this multi-person RGB corpus is where blink counting fails. Both tracked CNN and relative-EAR precision stay far below the 50% gate, so blink counting is not promoted. The prototype keeps the largest-face policy; the tracker is calibration-only evidence. The prototype now presents eye state as an EAR trend with an explicit quality/unknown flag rather than a blink count (see [`evaluation/PRESENTATION.md`](evaluation/PRESENTATION.md)). Full report: `evaluation/TRACKING.md`.
 
 ## Eye appearance follow-up — 2026-12-13
 
@@ -360,7 +362,8 @@ The four inputs are scaled to [0, 1].
   Night hours and dark lighting share one factor. Road and cabin temperature
   select the other learned advances.
 - **B** = clip(abs(recent blink rate − personal baseline) / personal
-  baseline), using the trailing 30 seconds of valid observed eye time. The legacy\n  configuration used four seconds.
+  baseline), using the trailing 30 seconds of valid observed eye time. The legacy
+  configuration used four seconds.
 - **E** = clip(positive change in closed-eye share / 0.5), comparing the
   last 1.2 seconds with the preceding 1.2 seconds.
 - **M** = clip(1 − recent mean head_move / preceding mean head_move), using
@@ -405,8 +408,8 @@ the perception algorithms and ncnn upstream sources as they were.
 
 ## Demo
 
-- Video (<= 3 min, public YouTube): [待填链接]
-- Devpost submission: [待填链接]
+- Video (<= 3 min, public YouTube): https://www.youtube.com/watch?v=uHOWshWpifg
+- Devpost submission: (link added after submission)
 
 ## Licence
 
