@@ -1,0 +1,184 @@
+$ cd qnx-policy-20261214 && ./policy_input_test
+PASS valid_JSON_and_null_motion
+PASS 9_malformed_JSON_inputs
+PASS duplicate_frame_rejected
+normal_exit=0
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_fault_test ./policy_service
+scheduler policy=1 assigned_priority=11 FIFO=1
+ready service=dms-test-2338843 pid=2347036 tools=simulated profile=imported idle_ms=200
+PASS service_start_and_name_open
+session_start warmup_required
+PASS start_session
+PASS reject_version
+reject protocol
+PASS reject_declared_size
+reject protocol
+reject protocol
+PASS reject_short_packet
+PASS second_client_connect
+reject active_session
+PASS reject_competing_start
+reject session_reset_required
+PASS reject_wrong_session
+reject session_reset_required
+PASS reject_other_process_event
+PASS first_event
+reject sequence
+PASS reject_duplicate_sequence
+reject invalid_frame
+PASS reject_nonmonotonic_frame
+reject invalid_frame
+PASS reject_nonfinite_frame
+reject stale_delivery
+PASS reject_stale_delivery
+PASS valid_after_rejected_frames
+data_unavailable idle_timeout session_reset
+reject session_reset_required
+PASS idle_expires_session
+session_start warmup_required
+data_unavailable producer_disconnect session_reset
+PASS reconnect_after_disconnect
+session_start warmup_required
+PASS restart_warmup_after_disconnect
+PASS suspended_service_SEND_timeout
+timeout_elapsed_ms=102.164 environment=QNX_QEMU_TCG_no_deadline_claim
+PASS server_death_detected
+server_death_errno=9
+scheduler policy=1 assigned_priority=11 FIFO=1
+ready service=dms-test-2338843 pid=2359324 tools=simulated profile=imported idle_ms=200
+PASS service_restart_same_name
+session_start warmup_required
+PASS service_restart_clears_warmup
+session_finish
+service_stop
+PASS reply_timeout_channel
+PASS reply_timeout_connect
+PASS received_request_REPLY_timeout
+fault_checks_complete normal_exit=0 synthetic_protocol_tests_only
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_publish measured52.tsv measured52.ipc.jsonl dms-policy-integration
+native IPC frames=52 normal_exit=0 policy_runs_in=QNX_service tools=simulated
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_publish synthetic300.tsv synthetic300.ipc.jsonl dms-policy-integration
+native IPC frames=300 normal_exit=0 policy_runs_in=QNX_service tools=simulated
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_publish legacy300.tsv legacy300.ipc.jsonl dms-policy-integration
+native IPC frames=300 normal_exit=0 policy_runs_in=QNX_service tools=simulated
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_publish gaps_unknown.tsv gaps_unknown.ipc.jsonl dms-policy-integration
+native IPC frames=900 normal_exit=0 policy_runs_in=QNX_service tools=simulated
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_publish day_city.tsv day_city.ipc.jsonl dms-policy-integration
+native IPC frames=300 normal_exit=0 policy_runs_in=QNX_service tools=simulated
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_publish unknown300.tsv unknown300.ipc.jsonl dms-policy-integration
+native IPC frames=300 normal_exit=0 policy_runs_in=QNX_service tools=simulated
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_publish --json measured52.tsv ../demo-recording-20261213/events.jsonl measured52.json_adapter.jsonl dms-policy-integration
+native IPC frames=52 normal_exit=0 policy_runs_in=QNX_service tools=simulated
+exit_status=0
+$ pidin -p 2375707 threads
+     pid tid name                         thread name          STATE          Blocked                     
+ 2375707   1 licy-20261214/policy_service 1                    RECEIVE        1                           
+exit_status=0
+$ slog2info -b dms_policy
+Dec 13 18:12:43.907             dms_policy.2375707            lifecycle*     0  scheduler policy=1 assigned_priority=11 FIFO=1
+Dec 13 18:12:43.908             dms_policy.2375707            lifecycle      0  ready service=dms-policy-integration pid=2375707 tools=simulated profile=imported idle_ms=30000
+Dec 13 18:12:43.999             dms_policy.2375707            lifecycle      0  session_start warmup_required
+Dec 13 18:12:44.019             dms_policy.2375707            lifecycle      0  frame=31 action=first_severe simulated_fixture_actions
+Dec 13 18:12:44.019             dms_policy.2375707            lifecycle      0  frame=31 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:44.024             dms_policy.2375707            lifecycle      0  frame=36 action=recovery simulated_fixture_actions
+Dec 13 18:12:44.031             dms_policy.2375707            lifecycle      0  frame=42 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:44.035             dms_policy.2375707            lifecycle      0  frame=47 action=recovery simulated_fixture_actions
+Dec 13 18:12:44.040             dms_policy.2375707            lifecycle      0  session_finish
+Dec 13 18:12:44.295             dms_policy.2375707            lifecycle      0  session_start warmup_required
+Dec 13 18:12:44.424             dms_policy.2375707            lifecycle      0  frame=150 action=preventive simulated_fixture_actions
+Dec 13 18:12:44.424             dms_policy.2375707            lifecycle      0  frame=150 action=voice_reminder simulated_fixture_actions
+Dec 13 18:12:44.425             dms_policy.2375707            lifecycle      0  frame=150 action=rest_stop_lookup simulated_fixture_actions
+Dec 13 18:12:44.425             dms_policy.2375707            lifecycle      0  frame=150 action=cabin_precool simulated_fixture_actions
+Dec 13 18:12:44.428             dms_policy.2375707            lifecycle      0  frame=154 action=driver_reply simulated_fixture_actions
+Dec 13 18:12:44.431             dms_policy.2375707            lifecycle      0  frame=156 action=first_severe simulated_fixture_actions
+Dec 13 18:12:44.431             dms_policy.2375707            lifecycle      0  frame=156 action=deferred simulated_fixture_actions
+Dec 13 18:12:44.432             dms_policy.2375707            lifecycle      0  frame=157 action=resume simulated_fixture_actions
+Dec 13 18:12:44.432             dms_policy.2375707            lifecycle      0  frame=157 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:44.434             dms_policy.2375707            lifecycle      0  frame=160 action=cooling simulated_fixture_actions
+Dec 13 18:12:44.439             dms_policy.2375707            lifecycle      0  frame=168 action=recovery simulated_fixture_actions
+Dec 13 18:12:44.489             dms_policy.2375707            lifecycle      0  frame=226 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:44.494             dms_policy.2375707            lifecycle      0  frame=233 action=recovery simulated_fixture_actions
+Dec 13 18:12:44.536             dms_policy.2375707            lifecycle      0  session_finish
+Dec 13 18:12:44.875             dms_policy.2375707            lifecycle      0  session_start warmup_required
+Dec 13 18:12:44.888             dms_policy.2375707            lifecycle      0  frame=20 action=preventive simulated_fixture_actions
+Dec 13 18:12:44.888             dms_policy.2375707            lifecycle      0  frame=20 action=voice_reminder simulated_fixture_actions
+Dec 13 18:12:44.888             dms_policy.2375707            lifecycle      0  frame=20 action=rest_stop_lookup simulated_fixture_actions
+Dec 13 18:12:44.889             dms_policy.2375707            lifecycle      0  frame=20 action=cabin_precool simulated_fixture_actions
+Dec 13 18:12:44.896             dms_policy.2375707            lifecycle      0  frame=30 action=cooling simulated_fixture_actions
+Dec 13 18:12:44.897             dms_policy.2375707            lifecycle      0  frame=30 action=driver_reply simulated_fixture_actions
+Dec 13 18:12:44.897             dms_policy.2375707            lifecycle      0  frame=30 action=recovery simulated_fixture_actions
+Dec 13 18:12:44.981             dms_policy.2375707            lifecycle      0  frame=156 action=first_severe simulated_fixture_actions
+Dec 13 18:12:44.981             dms_policy.2375707            lifecycle      0  frame=156 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:44.989             dms_policy.2375707            lifecycle      0  frame=168 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.031             dms_policy.2375707            lifecycle      0  frame=226 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.039             dms_policy.2375707            lifecycle      0  frame=233 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.115             dms_policy.2375707            lifecycle      0  session_finish
+Dec 13 18:12:45.627             dms_policy.2375707            lifecycle      0  session_start warmup_required
+Dec 13 18:12:45.662             dms_policy.2375707            lifecycle      0  frame=30 action=first_severe simulated_fixture_actions
+Dec 13 18:12:45.663             dms_policy.2375707            lifecycle      0  frame=30 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.674             dms_policy.2375707            lifecycle      0  frame=36 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.684             dms_policy.2375707            lifecycle      0  frame=46 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.718             dms_policy.2375707            lifecycle      0  frame=95 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.724             dms_policy.2375707            lifecycle      0  frame=106 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.758             dms_policy.2375707            lifecycle      0  frame=171 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.762             dms_policy.2375707            lifecycle      0  frame=177 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.775             dms_policy.2375707            lifecycle      0  frame=201 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.827             dms_policy.2375707            lifecycle      0  frame=301 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.834             dms_policy.2375707            lifecycle      0  frame=313 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.846             dms_policy.2375707            lifecycle      0  frame=327 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.868             dms_policy.2375707            lifecycle      0  frame=350 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.877             dms_policy.2375707            lifecycle      0  frame=360 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.899             dms_policy.2375707            lifecycle      0  frame=375 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.921             dms_policy.2375707            lifecycle      0  frame=391 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.929             dms_policy.2375707            lifecycle      0  frame=393 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.963             dms_policy.2375707            lifecycle      0  frame=413 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.988             dms_policy.2375707            lifecycle      0  frame=432 action=recovery simulated_fixture_actions
+Dec 13 18:12:45.992             dms_policy.2375707            lifecycle      0  frame=436 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:45.996             dms_policy.2375707            lifecycle      0  frame=441 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.012             dms_policy.2375707            lifecycle      0  frame=458 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.062             dms_policy.2375707            lifecycle      0  frame=501 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.099             dms_policy.2375707            lifecycle      0  frame=547 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.117             dms_policy.2375707            lifecycle      0  frame=579 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.120             dms_policy.2375707            lifecycle      0  frame=583 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.131             dms_policy.2375707            lifecycle      0  frame=595 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.133             dms_policy.2375707            lifecycle      0  frame=597 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.139             dms_policy.2375707            lifecycle      0  frame=605 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.149             dms_policy.2375707            lifecycle      0  frame=615 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.199             dms_policy.2375707            lifecycle      0  frame=679 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.207             dms_policy.2375707            lifecycle      0  frame=691 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.232             dms_policy.2375707            lifecycle      0  frame=731 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.235             dms_policy.2375707            lifecycle      0  frame=733 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.266             dms_policy.2375707            lifecycle      0  frame=791 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.282             dms_policy.2375707            lifecycle      0  frame=817 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.298             dms_policy.2375707            lifecycle      0  frame=845 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.300             dms_policy.2375707            lifecycle      0  frame=849 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.307             dms_policy.2375707            lifecycle      0  frame=861 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.307             dms_policy.2375707            lifecycle      0  frame=862 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.329             dms_policy.2375707            lifecycle      0  session_finish
+Dec 13 18:12:46.634             dms_policy.2375707            lifecycle      0  session_start warmup_required
+Dec 13 18:12:46.708             dms_policy.2375707            lifecycle      0  frame=156 action=first_severe simulated_fixture_actions
+Dec 13 18:12:46.708             dms_policy.2375707            lifecycle      0  frame=156 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.713             dms_policy.2375707            lifecycle      0  frame=168 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.743             dms_policy.2375707            lifecycle      0  frame=226 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:46.748             dms_policy.2375707            lifecycle      0  frame=233 action=recovery simulated_fixture_actions
+Dec 13 18:12:46.788             dms_policy.2375707            lifecycle      0  session_finish
+Dec 13 18:12:46.985             dms_policy.2375707            lifecycle      0  session_start warmup_required
+Dec 13 18:12:47.166             dms_policy.2375707            lifecycle      0  session_finish
+Dec 13 18:12:47.824             dms_policy.2375707            lifecycle      0  session_start warmup_required
+Dec 13 18:12:47.846             dms_policy.2375707            lifecycle      0  frame=31 action=first_severe simulated_fixture_actions
+Dec 13 18:12:47.846             dms_policy.2375707            lifecycle      0  frame=31 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:47.849             dms_policy.2375707            lifecycle      0  frame=36 action=recovery simulated_fixture_actions
+Dec 13 18:12:47.853             dms_policy.2375707            lifecycle      0  frame=42 action=strong_warning simulated_fixture_actions
+Dec 13 18:12:47.857             dms_policy.2375707            lifecycle      0  frame=47 action=recovery simulated_fixture_actions
+Dec 13 18:12:47.860             dms_policy.2375707            lifecycle      0  session_finish
+exit_status=0
+$ kill -TERM 2375707
+exit_status=0

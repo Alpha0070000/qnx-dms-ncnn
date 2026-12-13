@@ -1,0 +1,23 @@
+$ uname -a
+QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+exit_status=0
+$ mkdir -p qnx-policy-20261214
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_replay measured52.tsv measured52.qnx.jsonl
+policy frames=52 normal_exit=0 tools=simulated profile=imported
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_replay synthetic300.tsv synthetic300.qnx.jsonl
+policy frames=300 normal_exit=0 tools=simulated profile=imported
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_replay legacy300.tsv legacy300.qnx.jsonl
+policy frames=300 normal_exit=0 tools=simulated profile=imported
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_replay gaps_unknown.tsv gaps_unknown.qnx.jsonl
+policy frames=900 normal_exit=0 tools=simulated profile=imported
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_replay day_city.tsv day_city.qnx.jsonl
+policy frames=300 normal_exit=0 tools=simulated profile=imported
+exit_status=0
+$ cd qnx-policy-20261214 && ./policy_replay unknown300.tsv unknown300.qnx.jsonl
+policy frames=300 normal_exit=0 tools=simulated profile=imported
+exit_status=0
