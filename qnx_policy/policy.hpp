@@ -46,6 +46,8 @@ public:
             throw std::runtime_error("invalid frame");
         if(have_prev&&(f.index<=prev.index||f.ts<=prev.ts||f.blinks<prev.blinks))
             throw std::runtime_error("out of sequence");
+        if(rows.size()>=10000&&f.ts-rows.front().f.ts<cfg.blink_window)
+            throw std::runtime_error("observation capacity exceeded");
         Result r; r.frame=f.index;r.ts=f.ts;r.before=level;
         auto action=[&](const char* s){r.actions.push_back(s);};
         if(cool_at>=0&&f.ts+eps>=cool_at){cabin=25.;cool_at=-1;action("cooling");}

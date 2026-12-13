@@ -7,6 +7,7 @@ int main(int argc,char** argv){
         if(!in||!out)throw std::runtime_error("file open failed");
         dms::Policy policy(dms::read_config(in));dms::Frame f;size_t count=0;
         while(dms::read_frame(in,f)){out<<dms::json(policy.update(f))<<'\n';++count;}
+        if(!count)throw std::runtime_error("no frames");
         out.flush();if(!out)throw std::runtime_error("write failed");
         std::cout<<"policy frames="<<count<<" normal_exit=0 tools=simulated profile=imported\n";
         return 0;

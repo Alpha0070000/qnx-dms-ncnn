@@ -87,14 +87,16 @@ def prepare(out):
     (out/'cases.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return manifest
 
-def compare(out,suffix):
+def compare(out,suffix,case_name=None):
     summary=[]
     for case in json.loads((out/'cases.json').read_text()):
+        if case_name and case['name']!=case_name:continue
         name=case['name'];expected=[json.loads(s) for s in (out/(name+'.expected.jsonl')).read_text().splitlines()]
         actual=[json.loads(s) for s in (out/(name+suffix+'.jsonl')).read_text().splitlines()]
         assert len(expected)==len(actual)==case['frames'],name
         max_error=0.
         for a,b in zip(actual,expected):
+            assert len(a['features'])==len(b['features'])==11,(name,'feature count')
             assert abs(a['timestamp_s']-b['timestamp_s'])<=1e-12,(name,'timestamp')
             for k in ('frame','before','after','actions'):
                 assert a[k]==b[k],(name,a['frame'],k,a[k],b[k])
@@ -104,15 +106,16 @@ def compare(out,suffix):
                     error=abs(x-y);max_error=max(max_error,error)
                     assert error<=1e-9,(name,a['frame'],FEATURES[k] if k<9 else k,x,y)
         summary.append(dict(case=name,frames=len(actual),max_absolute_feature_error=max_error,states_actions_exact=True))
+    assert summary,'No comparison cases selected'
     (out/('comparison'+suffix+'.json')).write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary,indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--executable',type=Path);p.add_argument('--compare',action='store_true');p.add_argument('--suffix',default='.host');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--executable',type=Path);p.add_argument('--compare',action='store_true');p.add_argument('--suffix',default='.host');p.add_argument('--case');a=p.parse_args()
     if not a.compare:
         cases=prepare(a.out)
         if a.executable:
             for c in cases:subprocess.run([str(a.executable.resolve()),str(a.out/(c['name']+'.tsv')),str(a.out/(c['name']+a.suffix+'.jsonl'))],check=True)
             compare(a.out,a.suffix)
         else: print('Prepared',sum(c['frames'] for c in cases),'frames in',len(cases),'retained/synthetic cases')
-    else:compare(a.out,a.suffix)
+    else:compare(a.out,a.suffix,a.case)

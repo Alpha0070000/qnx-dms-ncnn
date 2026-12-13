@@ -2,11 +2,13 @@
 #include "policy.hpp"
 #include <fstream>
 #include <cstring>
+#include <cctype>
 namespace dms {
 // Bit-exact IEEE754 tokens avoid target libc decimal-parser rounding at
 // strict Python boundaries such as dt > 0.5. This is not a policy epsilon change.
 inline double read_real(std::istream& in){
     std::string s;if(!(in>>s)||s.size()!=17||s[0]!='d')throw std::runtime_error("invalid binary64 token");
+    for(size_t i=1;i<s.size();++i)if(!std::isxdigit(static_cast<unsigned char>(s[i])))throw std::runtime_error("invalid binary64 digits");
     size_t end=0;uint64_t bits=std::stoull(s.substr(1),&end,16);
     if(end!=16)throw std::runtime_error("invalid binary64 digits");
     double value;static_assert(sizeof(value)==sizeof(bits),"binary64 required");
