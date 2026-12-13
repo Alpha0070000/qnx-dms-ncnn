@@ -63,7 +63,9 @@ def main():
     fig.text(.5,.01,'Not end-to-end blink detection. Intel/MRL omitted: pretraining overlap. Dashed line: constant-class BA.',ha='center',fontsize=9)
     fig.tight_layout(rect=[0,.045,1,.94])
     fig.savefig(RESULT/'holdout.png',dpi=170)
-    fig.savefig(RESULT/'holdout.svg')
+    svg=RESULT/'holdout.svg'
+    fig.savefig(svg)
+    svg.write_text('\n'.join(line.rstrip() for line in svg.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8',newline='\n')
     plt.close(fig)
     print('Wrote TABLES.md, holdout.png, holdout.svg from frozen aggregate results')
 
