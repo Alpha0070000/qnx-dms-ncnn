@@ -14,6 +14,7 @@ ssh=paramiko.SSHClient();ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy(
 ssh.connect('127.0.0.1',2222,username=os.environ['DMS_QNX_USER'],password=os.environ['DMS_QNX_PASSWORD'],look_for_keys=False,allow_agent=False,timeout=10,
     disabled_algorithms={'macs':[m for m in paramiko.Transport._preferred_macs if m!='hmac-sha2-512']})
 log=[];folder='qnx-policy-20261214';pid=None;service=None
+service_log='service-'+str(time.time_ns())+'.log'
 def run(cmd):
     print('$',cmd,flush=True);_,out,err=ssh.exec_command(cmd,timeout=600)
     body=out.read().decode()+err.read().decode();status=out.channel.recv_exit_status()
@@ -27,11 +28,11 @@ try:
             ftp.put(str(a.work/name),folder+'/'+name);ftp.chmod(folder+'/'+name,0o755)
     run('cd '+folder+' && ./policy_input_test')
     run('cd '+folder+' && ./policy_fault_test ./policy_service')
-    _,stdout,stderr=ssh.exec_command('cd '+folder+' && exec ./policy_service --name dms-policy-integration --fifo 11 > service.log 2>&1')
+    _,stdout,stderr=ssh.exec_command('cd '+folder+' && exec ./policy_service --name dms-policy-integration --fifo 11 > '+service_log+' 2>&1')
     service=stdout.channel
     for i in range(100):
         with ssh.open_sftp() as ftp:
-            try:body=ftp.open(folder+'/service.log').read().decode()
+            try:body=ftp.open(folder+'/'+service_log).read().decode()
             except OSError:body=''
         if 'ready service=' in body:
             pid=int(re.search(r'pid=(\d+)',body)[1]);break
@@ -58,8 +59,8 @@ try:
     run('slog2info -b dms_policy')
 finally:
     if pid:
-        run('kill -TERM '+str(pid))
+        if service and not service.exit_status_ready():run('kill -TERM '+str(pid))
         if service:
             status=service.recv_exit_status();print('service_exit_status='+str(status));assert status==0
-        with ssh.open_sftp() as ftp:ftp.get(folder+'/service.log',str(a.work/'service.log'))
+        with ssh.open_sftp() as ftp:ftp.get(folder+'/'+service_log,str(a.work/'service.log'))
     ssh.close()

@@ -18,7 +18,7 @@ from driver_profile import Context
 
 FEATURES=['onset_min','context','blink_bpm','blink_deviation','closure_ratio','closure_trend','head_decline','precursor_score','score']
 
-def reference(frames,profile,context,reply,window):
+def reference(frames,profile,context,reply,window,driven=100.):
     results=[]
     original_update,original_log=ref.PerceptionWindow.update,ref.log
     state='monitoring'
@@ -49,7 +49,7 @@ def reference(frames,profile,context,reply,window):
     ref.PerceptionWindow.update,ref.log=update,log
     try:
         with contextlib.redirect_stdout(io.StringIO()):
-            summary=ref.replay(iter(frames),profile,initial_context=context,scripted_reply_at_s=reply,blink_window_s=window)
+            summary=ref.replay(iter(frames),profile,initial_context=context,initial_driven_min=driven,scripted_reply_at_s=reply,blink_window_s=window)
     finally:ref.PerceptionWindow.update,ref.log=original_update,original_log
     return results,summary
 
@@ -72,15 +72,22 @@ def prepare(out):
            ('gaps_unknown',edge,ref.INITIAL_CONTEXT,6.,30.),
            ('day_city',synthetic,Context(ref.DEPARTURE.replace(hour=10),'city',24.,'day'),30.8,30.),
            ('unknown300',[replace(f,eye='unknown',ear=None) for f in synthetic],ref.INITIAL_CONTEXT,30.8,30.)]
+    cases += [('night_city',synthetic,Context(ref.DEPARTURE,'city',27.,'night'),30.8,30.),
+              ('day_hot',synthetic,Context(ref.DEPARTURE.replace(hour=10),'highway',27.,'day'),30.8,30.),
+              ('threshold_edge',synthetic,ref.INITIAL_CONTEXT,30.8,30.)]
     manifest=[]
     for name,frames,context,reply,window in cases:
         advances=profile['context_advance_min']
         night,hot,city=context.factors()
-        header=['DMS_POLICY_V1',profile['baseline_fatigue_onset_min'],profile['blink_baseline_bpm'],advances['night_or_dark'],advances['hot_cabin'],advances['city'],profile['hot_above_c'],context.cabin_c,100.,int(night),int(city),reply,window]
+        driven=100.
+        if name=='threshold_edge':
+            from driver_profile import predicted_onset
+            driven=predicted_onset(profile,context)+60*(40/55-.5)-.5
+        header=['DMS_POLICY_V1',profile['baseline_fatigue_onset_min'],profile['blink_baseline_bpm'],advances['night_or_dark'],advances['hot_cabin'],advances['city'],profile['hot_above_c'],context.cabin_c,driven,int(night),int(city),reply,window]
         def real(v):return 'd'+struct.pack('>d',float(v)).hex()
         text=' '.join(str(v) if i in (0,9,10) else real(v) for i,v in enumerate(header))+'\n'+''.join(f'{f.index} {real(f.ts)} {dict(open=0,closed=1,unknown=2)[f.eye]} {f.blink_count} {real(f.head_move if f.head_move is not None else -1)}\n' for f in frames)
         (out/(name+'.tsv')).write_text(text,encoding='utf-8',newline='\n')
-        expected,summary=reference(frames,profile,context,reply,window)
+        expected,summary=reference(frames,profile,context,reply,window,driven)
         (out/(name+'.expected.jsonl')).write_text(''.join(json.dumps(r,separators=(',',':'))+'\n' for r in expected),encoding='utf-8',newline='\n')
         (out/(name+'.reference.txt')).write_text(summary+'\n',encoding='utf-8')
         manifest.append(dict(name=name,frames=len(frames),scope='retained measured QNX fixture' if name=='measured52' else 'synthetic policy case',input_sha256=hashlib.sha256(text.encode()).hexdigest()))

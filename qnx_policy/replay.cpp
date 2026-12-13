@@ -3,6 +3,7 @@
 int main(int argc,char** argv){
     try{
         if(argc!=3)throw std::runtime_error("usage: policy_replay input.tsv output.jsonl");
+        dms::distinct_output(argv[1],argv[2]);
         std::ifstream in(argv[1]);std::ofstream out(argv[2]);
         if(!in||!out)throw std::runtime_error("file open failed");
         dms::Policy policy(dms::read_config(in));dms::Frame f;size_t count=0;

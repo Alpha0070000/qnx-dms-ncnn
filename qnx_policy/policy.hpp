@@ -24,6 +24,14 @@ struct Config {
         for(double x:values)if(!std::isfinite(x))throw std::runtime_error("nonfinite config");
         if(blink<=0||blink_window<=0||blink_window>300||driven<0||reply_at<0||
            (night!=0&&night!=1)||(city!=0&&city!=1))throw std::runtime_error("invalid config");
+        for(int mask=0;mask<8;++mask){
+            double advance=0;
+            if(mask&1)advance+=night_advance;
+            if(mask&2)advance+=hot_advance;
+            if(mask&4)advance+=city_advance;
+            if(!std::isfinite(advance)||!std::isfinite(baseline-advance))
+                throw std::runtime_error("overflowing profile effects");
+        }
     }
 };
 // eye: 0=open, 1=closed, 2=unknown. Negative move encodes unavailable.
@@ -72,7 +80,12 @@ public:
         if(rn&&pn)r.trend=clip((r.closure-double(pc)/pn)/.5);
         if(rmn&&pmn&&pm/pmn>0)r.decline=clip(1-(rm/rmn)/(pm/pmn));
         // R=100(.55C+.25B+.15E+.05M), precursor excludes E and M.
-        r.onset=cfg.baseline-(cfg.night?cfg.night_advance:0)-(cabin>cfg.hot_above?cfg.hot_advance:0)-(cfg.city?cfg.city_advance:0);
+        // Match Python baseline - sum(active advances), including its order.
+        double advance=0;
+        if(cfg.night)advance+=cfg.night_advance;
+        if(cabin>cfg.hot_above)advance+=cfg.hot_advance;
+        if(cfg.city)advance+=cfg.city_advance;
+        r.onset=cfg.baseline-advance;
         r.context=clip(.5+(cfg.driven+f.ts/60-r.onset)/60);
         r.precursor=100*(.55*r.context+.25*r.deviation);
         r.risk=r.precursor+100*(.15*r.trend+.05*r.decline);

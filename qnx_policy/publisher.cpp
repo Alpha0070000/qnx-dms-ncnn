@@ -8,6 +8,8 @@ int main(int argc,char** argv){
         bool json_mode=argc>1&&std::string(argv[1])=="--json";
         int offset=json_mode?2:0;
         if(argc<3+offset||argc>4+offset)throw std::runtime_error("usage: policy_publish input.tsv output.jsonl [service-name] OR policy_publish --json config.tsv events.jsonl output.jsonl [service-name]");
+        dms::distinct_output(json_mode?argv[2]:argv[1],argv[2+offset]);
+        if(json_mode)dms::distinct_output(argv[3],argv[2+offset]);
         std::ifstream config_file(json_mode?argv[2]:argv[1]);
         if(!config_file)throw std::runtime_error("config open failed");
         auto config=dms::read_config(config_file);

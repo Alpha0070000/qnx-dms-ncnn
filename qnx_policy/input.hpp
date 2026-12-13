@@ -3,6 +3,7 @@
 #include <fstream>
 #include <cstring>
 #include <cctype>
+#include <filesystem>
 namespace dms {
 // Bit-exact IEEE754 tokens avoid target libc decimal-parser rounding at
 // strict Python boundaries such as dt > 0.5. This is not a policy epsilon change.
@@ -24,10 +25,17 @@ inline Config read_config(std::istream& in){
     c.validate();return c;
 }
 inline bool read_frame(std::istream& in,Frame& f){
-    if(!(in>>f.index)){if(in.eof())return false;throw std::runtime_error("invalid frame index");}
+    in>>std::ws;
+    if(in.eof())return false;
+    if(!(in>>f.index))throw std::runtime_error("invalid frame index");
     f.ts=read_real(in);
     if(!(in>>f.eye>>f.blinks))throw std::runtime_error("invalid frame fields");
     f.move=read_real(in);
     return true;
+}
+inline void distinct_output(const char* input,const char* output){
+    std::error_code error;
+    if(std::filesystem::equivalent(input,output,error))
+        throw std::runtime_error("output aliases input");
 }
 }
