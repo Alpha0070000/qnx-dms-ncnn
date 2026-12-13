@@ -14,6 +14,21 @@ pipeline under software emulation.
 
 Previous evaluation (2026-12-11): [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
 
+## Eye appearance follow-up — 2026-12-13
+
+The [appearance study](evaluation/APPEARANCE.md) adds **infrared glasses and official light-quality groups (MRL)** plus **RGB natural-pose eye patches (RT-BENE, no glasses)**. It compares pixels, HOG and an official small CNN instead of scanning more EAR cutoffs. All learning/selection uses calibration subjects only; new holdout subjects are MRL 21–37 and RT-BENE 8–16. Primary/code freeze [fbf5f18](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/fbf5f18) precedes test acquisition. A documented reference-CNN class-order correction follows upstream demo code and is pushed as [f21c432](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/f21c432) before any test image is decoded. Learned weights are unchanged by that correction.
+
+**4,720 new held-out eye patches; image-level closed-eye metrics:**
+
+| Domain | Frozen primary pixels P / R / F1 | HOG reference P / R / F1 | Official CNN P / R / F1 |
+|---|---|---|---|
+| MRL infrared | 75.04 / 71.24 / 73.09% | 69.49 / 70.43 / 69.95% | Excluded: MRL pretraining |
+| RT-BENE RGB, no glasses | 72.90 / 61.03 / 66.44% | 62.97 / 78.25 / 69.78% | 86.78 / 47.26 / 61.20% |
+
+HOG improves RGB recall with **294 false positives versus 145** for pixels. MRL glasses primary recall is only **65.89%**. The CNN misses all 42 closed patches for one RGB subject. No option establishes reliable generalized eye closure, and no model is switched or retuned using these test results. **Supplied crops bypass localization: these scores are not blink-event accuracy and cannot be compared to the earlier 45.56% event F1.** RGB glasses and angle-binned pose robustness remain unvalidated. Both corpora appear in training; this is a within-corpus subject-disjoint holdout, not zero-shot cross-dataset validation.
+
+43 checks pass. This experiment runs on host Python only; QNX perception and Agent behavior are unchanged. Original crops/annotations and trained weights stay local: MRL redistribution terms remain unresolved; RT-BENE is CC BY-NC-SA 4.0; the reference CNN is Apache-2.0. Repository MIT applies to our code. Sources, caveats, freeze audit, exact commands and [full tables](evaluation/results/appearance/TABLES.md) are recorded in the report. Existing video remains the explicitly dated previous demonstration.
+
 ## Blink recall follow-up — 2026-12-12
 
 The [new recall study](evaluation/RECALL.md) tunes **only on calibration

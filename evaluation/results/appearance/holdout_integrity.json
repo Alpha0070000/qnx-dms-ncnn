@@ -1,0 +1,116 @@
+{
+  "initial_freeze_commit": "fbf5f189674451b9547579235916455cdf43ecc6",
+  "reference_correction_freeze_commit": "f21c43283bdbbbd6139ba516d3fbf7afe11808b8",
+  "frozen_sources_and_weights_unchanged_after_test": true,
+  "no_test_parameter_selection": true,
+  "rtbene_verified_sources": [
+    {
+      "name": "s012_noglasses_eyes.tar",
+      "size": 9922560,
+      "md5": "e925025262025b3c6145c42b08255ba1",
+      "publisher_md5": "e925025262025b3c6145c42b08255ba1"
+    },
+    {
+      "name": "s012_blink_labels.csv",
+      "size": 31775,
+      "md5": "7722524624f3dcf53116e7081a7de5c7",
+      "publisher_md5": "7722524624f3dcf53116e7081a7de5c7"
+    },
+    {
+      "name": "s011_blink_labels.csv",
+      "size": 329175,
+      "md5": "f1159a7dd8d80880074cd609b0b33cc7",
+      "publisher_md5": "f1159a7dd8d80880074cd609b0b33cc7"
+    },
+    {
+      "name": "s011_noglasses_eyes.tar",
+      "size": 114237440,
+      "md5": "9a9295e571d803e138f9094a6f0331a3",
+      "publisher_md5": "9a9295e571d803e138f9094a6f0331a3"
+    },
+    {
+      "name": "s013_blink_labels.csv",
+      "size": 255725,
+      "md5": "e220c8bccdf1b6c5a3886bfdb30a9d1f",
+      "publisher_md5": "e220c8bccdf1b6c5a3886bfdb30a9d1f"
+    },
+    {
+      "name": "s013_noglasses_eyes.tar",
+      "size": 75264000,
+      "md5": "ad46bc84d80a35c57d36921f411cb5df",
+      "publisher_md5": "ad46bc84d80a35c57d36921f411cb5df"
+    },
+    {
+      "name": "s014_blink_labels.csv",
+      "size": 137850,
+      "md5": "7b3d85a970e90ca4627f2cac39d3a1e6",
+      "publisher_md5": "7b3d85a970e90ca4627f2cac39d3a1e6"
+    },
+    {
+      "name": "s010_blink_labels.csv",
+      "size": 423625,
+      "md5": "4f89f810193adf22ec9f990a05d42bea",
+      "publisher_md5": "4f89f810193adf22ec9f990a05d42bea"
+    },
+    {
+      "name": "s009_noglasses_eyes.tar",
+      "size": 31784960,
+      "md5": "7aad909fc39baaa4cbc53051d7d6c89f",
+      "publisher_md5": "7aad909fc39baaa4cbc53051d7d6c89f"
+    },
+    {
+      "name": "s009_blink_labels.csv",
+      "size": 107425,
+      "md5": "c740478ed59c9c5cf5e34144ab3ed272",
+      "publisher_md5": "c740478ed59c9c5cf5e34144ab3ed272"
+    },
+    {
+      "name": "s014_noglasses_eyes.tar",
+      "size": 41082880,
+      "md5": "68c8282b56afa29fad7cfb50deb7b9cc",
+      "publisher_md5": "68c8282b56afa29fad7cfb50deb7b9cc"
+    },
+    {
+      "name": "s016_noglasses_eyes.tar",
+      "size": 36730880,
+      "md5": "d64f7e91f234ab3ac3ddbf19bbef427a",
+      "publisher_md5": "d64f7e91f234ab3ac3ddbf19bbef427a"
+    },
+    {
+      "name": "s008_noglasses_eyes.tar",
+      "size": 50595840,
+      "md5": "91da9e6da1075e80f60307516055ee6c",
+      "publisher_md5": "91da9e6da1075e80f60307516055ee6c"
+    },
+    {
+      "name": "s016_blink_labels.csv",
+      "size": 116500,
+      "md5": "c449b5da2fee9ecc1c8cbb0f15d179f3",
+      "publisher_md5": "c449b5da2fee9ecc1c8cbb0f15d179f3"
+    },
+    {
+      "name": "s015_noglasses_eyes.tar",
+      "size": 16506880,
+      "md5": "cc2547496bb28ed5298f11c587b67fc6",
+      "publisher_md5": "cc2547496bb28ed5298f11c587b67fc6"
+    },
+    {
+      "name": "s008_blink_labels.csv",
+      "size": 156625,
+      "md5": "039e95cff0b54b8dab95277ed84a2815",
+      "publisher_md5": "039e95cff0b54b8dab95277ed84a2815"
+    },
+    {
+      "name": "s015_blink_labels.csv",
+      "size": 55425,
+      "md5": "825af2e4609c3f1534438777fbf7c45e",
+      "publisher_md5": "825af2e4609c3f1534438777fbf7c45e"
+    },
+    {
+      "name": "s010_noglasses_eyes.tar",
+      "size": 140042240,
+      "md5": "c17f5ce5316cc74356ec09b17b46faac",
+      "publisher_md5": "c17f5ce5316cc74356ec09b17b46faac"
+    }
+  ]
+}
