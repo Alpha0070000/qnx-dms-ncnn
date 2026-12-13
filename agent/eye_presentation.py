@@ -17,7 +17,12 @@ _UNSET = object()
 
 
 def _number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # an int too large to convert to float
+        return False
 
 
 def quality(ear_trend, eye_state, *, calibration_state=_UNSET, paired_valid=None, face_present=True):
