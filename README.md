@@ -1,4 +1,269 @@
-# Driver Monitoring Prototype on QNX 8.0
+# Guardian Agent on QNX 8.0
+
+An offline driver-monitoring prototype with QNX-local perception, an explicit personalized policy, and simulated interventions.
+
+**[Watch the 174.3-second video](https://www.youtube.com/watch?v=jfrmxxP6Zj0) · [Submitted Devpost project](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Judge's guide: claims and evidence](JUDGE.md) · [Toolchain codelab](docs/CODELAB.md)**
+
+**Architecture:** QNX perception → local FIFO adapter → native messages → QNX C++ policy → simulated interventions. Python is the reference implementation and host profile trainer/report generator. Perception remains offline batch inference; detection accuracy did not improve and real-world fatigue prediction remains unvalidated.
+
+**Version:** the current video shows the reviewed native-policy extension merged as `0c86f2f` and documented at `cc58520`. [`submitted-20261213`](https://github.com/Alpha0070000/qnx-dms-ncnn/tree/submitted-20261213) freezes the earlier `54f6cfe` snapshot and its [167.7-second archived video](https://www.youtube.com/watch?v=eScSngp7Yq8); it does not identify the current 174.3-second video. [Submission history](docs/SUBMISSION.md).
+
+![Current QNX-native architecture, host synthetic profile training and simulated tools explicitly separated](docs/gallery/architecture.png)
+
+## Repository map
+
+| Location | Purpose and where to start |
+|---|---|
+| [JUDGE.md](JUDGE.md) | Claim → concrete evidence, all honest limits and shortest verification path |
+| [docs/](docs) | [Step-by-step CODELAB](docs/CODELAB.md), submission receipts and [gallery provenance](docs/GALLERY.md) |
+| [toolchains/](toolchains) | Project-local x86_64 QNX CMake adaptation; upstream ncnn source unchanged |
+| [test/](test) | **Perception C++**: `dms_pipeline.cpp`, landmark/face/SqueezeNet tests, RFB decode/NMS and WFLW helpers |
+| [qnx_policy/](qnx_policy) | **Native policy C++**: `policy.hpp`, `service.cpp`, `publisher.cpp`, `ipc.hpp`; [review](qnx_policy/REVIEW.md) and exact target evidence |
+| [agent/](agent) | Python reference, synthetic profile generator, host reports, optional experimental eye postprocessing and retained fixtures |
+| [evaluation/](evaluation) | Frozen protocols, calibration/independent negative results and tests; new independent RGB media remain unused |
+| [demo/](demo) | Video scope, narration, renderer sources, archived versions and publication receipts |
+
+## Verification and scope
+
+The existing reviewed evidence records 95 host tests, 9 parity cases / 3,052 frames per execution path, and 25 target protocol/lifecycle assertions. These are software/integration checks, not fatigue accuracy. Profile history is synthetic; training remains host-side; tools/reply are simulated. All target latency must be read with its **QNX 8.0 / QEMU 11.0.3 TCG software emulation / scalar-SSE2, single-thread ncnn perception** context. [All limits](JUDGE.md#honest-limits).
+
+Start with [JUDGE.md](JUDGE.md#how-to-verify--shortest-path) for inspection without SDK/model/media download, or the [codelab](docs/CODELAB.md) to understand the ncnn toolchain and teardown fixes. No files were moved or renamed for this navigation.
+
+## Build & run
+
+Prerequisites: QNX SDP 8.0 (non-commercial licence), the official QEMU Quick
+Start image, ncnn, CMake >= 3.13, Ninja.
+
+### 1. Cross-compile ncnn for QNX x86_64
+
+The upstream ncnn tree ships a QNX toolchain file for aarch64 only. This repo
+adds `toolchains/x86_64-qnx.toolchain.cmake` (same file, adapted to x86_64) so
+it matches the official QEMU Quick Start image, which is x86_64.
+
+```bat
+:: run from a cmd.exe shell, from this repo's root
+call C:\Users\Alpha\qnx800\qnxsdp-env.bat
+set "PATH=D:\anaconda\Scripts;D:\msys64\ucrt64\bin;%PATH%"
+
+git clone https://github.com/Tencent/ncnn.git ../ncnn
+git -C ../ncnn checkout f8cd618ea92cf9247196b7383687491ac6e84b81
+cmake -S ../ncnn -B ../ncnn/build-qnx-scalar -G Ninja ^
+  -DCMAKE_BUILD_TYPE=Release ^
+  -DCMAKE_TOOLCHAIN_FILE=%CD%\toolchains\x86_64-qnx.toolchain.cmake ^
+  -DNCNN_BUILD_TOOLS=OFF -DNCNN_BUILD_EXAMPLES=OFF ^
+  -DNCNN_BUILD_BENCHMARK=OFF -DNCNN_BUILD_TESTS=OFF ^
+  -DNCNN_VULKAN=OFF -DNCNN_OPENMP=OFF -DNCNN_SHARED_LIB=OFF ^
+  -DNCNN_AVX=OFF -DNCNN_AVX2=OFF -DNCNN_AVX512=OFF -DNCNN_FMA=OFF ^
+  -DNCNN_FMA4=OFF -DNCNN_XOP=OFF -DNCNN_F16C=OFF
+cmake --build ../ncnn/build-qnx-scalar -j 8
+:: result: ../ncnn/build-qnx-scalar/src/libncnn.a
+```
+
+The build above was verified on 2026-12-07: it produces an ELF64 x86-64
+`libncnn.a` with QNX SDP 8.0's `x86_64-pc-nto-qnx8.0.0-g++` (GNU 12.2.0).
+
+### 2. Build the perception tests
+
+Use the ncnn source headers and the generated headers from the **same**
+scalar build as the archive. The validation used [ncnn f8cd618](https://github.com/Tencent/ncnn/tree/f8cd618ea92cf9247196b7383687491ac6e84b81)
+with AVX, AVX2, AVX512, FMA, FMA4, XOP and F16C disabled. The x86-64 SSE2
+baseline remained enabled. Use the direct QNX C++ compiler for both the
+archive and the applications. In this SDK, the qcc wrapper defines unix
+macros that change the inline ncnn allocator path.
+
+From the QNX SDP environment, with this repo and the ncnn checkout under the
+same parent and an existing scalar build in ncnn/build-qnx-scalar, compile the four programs.
+
+~~~
+$ncnn = (Resolve-Path ../ncnn).Path
+$build = "$ncnn/build-qnx-scalar"
+foreach ($name in 'test_face_detect', 'test_landmark', 'test_squeezenet', 'dms_pipeline') {
+    & "$env:QNX_HOST/usr/bin/x86_64-pc-nto-qnx8.0.0-g++.exe" -std=gnu++11 -O2 "-I$ncnn/src" "-I$build/src" -o $name "test/$name.cpp" "$build/src/libncnn.a"
+    if ($LASTEXITCODE) { throw "QNX build failed for $name" }
+}
+~~~
+
+### 3. Prepare the sequence and run inside QEMU
+
+- [UltraFace RFB-320 weights](https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB/tree/dffdddda9794a50607cba8f318507a28c1c27cab/ncnn/data/version-RFB)
+- [PFLD WFLW-98 ncnn weights](https://github.com/polarisZhao/PFLD-pytorch/tree/b00750c37deaf5d133933d080d4b7a6421826812/output).
+  The upstream [ncnn example](https://github.com/polarisZhao/PFLD-pytorch/tree/b00750c37deaf5d133933d080d4b7a6421826812#5-pytorch---onnx---ncnn)
+  specifies 112×112 BGR divided by 255, with blobs named input_1 and 415.
+  [camera.py](https://github.com/polarisZhao/PFLD-pytorch/blob/b00750c37deaf5d133933d080d4b7a6421826812/camera.py)
+  supplies the padded, 1.1× square crop.
+- The test clip is [Woman Looking at Camera and Blinking](https://www.pexels.com/video/woman-looking-at-camera-and-blinking-5336774/)
+  by Andy Barbour under the [Pexels License](https://www.pexels.com/license/).
+  Download the [640×360 rendition](https://videos.pexels.com/video-files/5336774/5336774-sd_640_360_25fps.mp4)
+  as blink.mp4. The command below starts after the initial eye-closure
+  interval and preserves the aspect ratio.
+
+~~~sh
+ffmpeg -ss 1.4 -i blink.mp4 -an -vf "fps=5,scale=320:240:force_original_aspect_ratio=decrease,pad=320:240:(ow-iw)/2:(oh-ih)/2" -frames:v 60 -pix_fmt bgr24 -f rawvideo frames.bgr
+ffmpeg -f rawvideo -pixel_format bgr24 -video_size 320x240 -framerate 5 -i frames.bgr -vf "select=eq(n\,5)" -frames:v 1 -pix_fmt bgr24 -f rawvideo front.bgr
+~~~
+
+Launch QEMU from the official Quick Start image directory.
+
+~~~bat
+qemu-system-x86_64.exe -smp 8 --cpu max -m 4G ^
+  -drive file=output/disk-qemu.vmdk,if=ide -kernel output/ifs.bin -nographic ^
+  -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22 ^
+  -device virtio-net-pci,netdev=net0
+~~~
+
+From the Windows directory containing the executables and prepared assets,
+use the Quick Start guest account to transfer them.
+
+~~~sh
+ssh -p 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1 "mkdir -p dms-sequence-validation"
+scp -P 2222 -o MACs=hmac-sha2-512 test_face_detect test_landmark dms_pipeline RFB-320.param RFB-320.bin pfld-sim.param pfld-sim.bin front.bgr frames.bgr qnxuser@127.0.0.1:dms-sequence-validation/
+ssh -p 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1
+~~~
+
+Run the tests inside QNX.
+
+~~~sh
+cd ~/dms-sequence-validation
+chmod +x test_face_detect test_landmark dms_pipeline
+./test_face_detect RFB-320.bin RFB-320.param front.bgr
+./test_landmark pfld-sim.param pfld-sim.bin front.bgr 98.67 35.70 216.29 201.34
+./dms_pipeline RFB-320.param RFB-320.bin pfld-sim.param pfld-sim.bin frames.bgr events.jsonl 0.291
+~~~
+
+For a different image, replace the four coordinates with its RFB face box.
+For the automatic 70%-of-open-median threshold, omit the final argument.
+Run this command on Windows to retrieve the output file.
+
+~~~sh
+scp -P 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1:dms-sequence-validation/events.jsonl .
+~~~
+
+### EAR and events
+
+For each eye, EAR = (d(p2,p6) + d(p3,p5)) / (2 × d(p1,p4)), where d is
+Euclidean distance. The two EARs are averaged. The
+[WFLW index reference](https://huggingface.co/arthursilvadantas/drowsiness-detection-landmarks)
+gives the zero-based six-point order as (60,61,63,64,65,67) for the
+subject's right eye and (72,71,69,68,75,73) for the subject's left eye.
+
+The calibration assumes most usable frames show open eyes. EARs below 70%
+of the clip median are excluded from the provisional open set, then 70% of
+that set's median is the closure threshold. The optional last argument
+allows a measured per-clip calibration. The sample setting of 0.291 is
+the rounded midpoint between 0.286894 (highest EAR among the visually
+closed calibration frames) and 0.295071 (lowest EAR among the reopened
+calibration frames). A run of closed samples
+bracketed by open observations increments blink_count upon reopening.
+Missing faces yield unknown eye state and interrupt a possible blink.
+Each sample represents 0.2 seconds of clip time. head_move is the change
+in face-box center in pixels between adjacent detections, including detector
+jitter and any image motion. Both stage times include pre/postprocessing.
+
+
+## Agent layer
+
+The Python implementation below remains the profile trainer and reference. The same risk/windows/state-machine logic now also runs in the reviewed [QNX C++ policy service](qnx_policy/README.md), merged as `0c86f2f`. Training and template reports remain host-side. The new target path uses imported synthetic profile parameters and simulated tool requests. Its 9-case / 3,052-frame parity and fault results are in [REVIEW.md](qnx_policy/REVIEW.md).
+
+The host-side Python 3.10+ demo generates a synthetic driver's history,
+learns a profile, and replays the 52 QNX perception rows in timestamp order.
+The [input fixture](agent/demo_events.jsonl) contains measured telemetry from
+the Pexels clip above. The trip context, driver reply, service-area lookup,
+and cabin cooling are simulated. The end-of-trip safety report uses a
+deterministic template.
+
+Run from the repository root.
+
+~~~sh
+python agent/dms_agent.py --events agent/demo_events.jsonl --output-dir out/agent
+~~~
+
+The command generates trip_history.json, driver_profile.json and
+safety_report.txt, and prints the frame observations and tool calls.
+The repository includes the [generated profile](agent/driver_profile.json)
+and [full demo transcript](agent/demo_transcript.txt).
+
+### Driver profile
+
+Seed 487 generates two trips per day for 14 days (28 trips). Each trip has
+local departure time, duration, road type, cabin temperature, light level,
+rested blink rate, and fatigue onset with blink rate at that point. The
+generator starts from 150 minutes on a cool daytime highway trip. Night
+advances onset by 60 minutes, temperature above 26 °C by 12 minutes, and
+city driving delays onset by 55 minutes, with up to 3 minutes of noise.
+
+The profile marks the driver and history as synthetic. It reports the
+rested blink rate learned from the synthetic trips, mean EAR seeded from
+46 measured open-eye rows, the baseline onset, and the scenario estimates.
+Context advances are the mean matched-cell differences across the other
+factors. A negative advance means later onset. The learned baseline was
+149.84 minutes, with advances of 59.64 minutes at night and 12.84 minutes in
+a hot cabin, and a delay of 55.92 minutes in the city.
+
+### Risk score and interventions
+
+The four inputs are scaled to [0, 1].
+
+- **C** = clip(0.5 + (minutes driven − predicted onset) / 60). Predicted
+  onset is the learned baseline minus the sum of active context advances.
+  Night hours and dark lighting share one factor. Road and cabin temperature
+  select the other learned advances.
+- **B** = clip(abs(recent blink rate − personal baseline) / personal
+  baseline), using the trailing 30 seconds of valid observed eye time. The legacy
+  configuration used four seconds.
+- **E** = clip(positive change in closed-eye share / 0.5), comparing the
+  last 1.2 seconds with the preceding 1.2 seconds.
+- **M** = clip(1 − recent mean head_move / preceding mean head_move), using
+  the same windows. Unavailable estimates contribute zero.
+
+Total risk = 100 × (0.55C + 0.25B + 0.15E + 0.05M).
+The preventive gate uses 100 × (0.55C + 0.25B) and fires at 65. The demo starts
+at 100 minutes on a night highway trip with a 27 °C cabin, compared with
+77.36 minutes of learned onset. In the legacy four-second-window demonstration, frame 20 (4.00 s) crosses the preventive
+gate at 73.31. The simulated tools call voice_reminder, rest_stop_lookup and
+cabin_precool in that order. They report an 8.4 km service area and a
+25 °C cabin target.
+
+Frame 30 injects the driver's reply and puts escalation on a one-second
+hold while monitoring continues. Frame 31 reaches 0.40 seconds of closure.
+Frame 32 worsens to 0.60 seconds and overrides the hold, issuing a strong
+warning. A second sustained closure issues a warning on frame 42.
+The Agent returns to monitoring after at least 0.80 seconds of open eyes
+and a decline in closed-eye share. Observed recovery refers to improvement
+in the underlying replay after the simulated intervention. The 5 fps clip
+and four-second blink window are intended for demonstrating the policy.
+
+## Challenges
+
+Earlier builds retained _exit to bypass destructors. The older failure's
+GDB stack reached ncnn::fastFree through Mat::release and Mat::~Mat.
+In this SDK the qcc wrapper defines __unix__ and the direct C++ compiler
+used for the archive omits it. ncnn's inline allocator takes different
+branches: POSIX allocation/free versus manual alignment with a stored
+base pointer. A mismatch across the application and archive can hand
+the wrong base pointer to free. The prior installed headers also differed
+from the scalar build in generated configuration. The allocator mismatch
+is the supported explanation for the observed abort; the evidence
+localizes it to the application/library build boundary.
+
+The test programs now return normally. After rebuilding with the archive's
+direct compiler and matching headers, test_face_detect, test_landmark,
+test_squeezenet and dms_pipeline all returned 0 in the QNX 8.0 guest with
+normal cleanup. The 52 replay rows match the original output field for
+field with the same input and threshold. This exit verification leaves
+the perception algorithms and ncnn upstream sources as they were.
+
+## Demo and license
+
+- Current public video: https://www.youtube.com/watch?v=jfrmxxP6Zj0
+- Submitted project: https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0
+- Project code: [MIT LICENSE](LICENSE); SDK/model/data terms are separate.
+
+## Experiment log
+
+The following previous opening, overview and experiment/validation records are retained verbatim from `cc58520`, including failures, scope notes and original numbers. They are historical records; the current judge's guide and version mapping are above.
+
+<details>
+<summary>Open the complete retained experiment record</summary>
 
 **Reviewed QNX policy extension merged to main — December 14, 2026.** Merge commit [0c86f2f](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/0c86f2f) adds QNX-local C++ risk/state-machine execution, a JSONL/FIFO adapter, native IPC, lifecycle fault handling and slog2. Review fixes pass 95 host tests, 9 parity cases / 3,052 frames per path, and 25 target protocol/lifecycle assertions. [Full review](qnx_policy/REVIEW.md) · [Current evidence](qnx_policy/review-evidence). The original submitted version remains frozen at [`submitted-20261213`](https://github.com/Alpha0070000/qnx-dms-ncnn/tree/submitted-20261213) (`54f6cfe`). Profile training remains host-side and imports synthetic parameters. Perception remains an offline batch. Tool effects are simulated.
 
@@ -181,137 +446,6 @@ The [current transcript](agent/demo_transcript.txt) and
 The fixed threshold failed to generalize; fatigue-prediction accuracy
 remains unmeasured.
 
-## Build & run
-
-Prerequisites: QNX SDP 8.0 (non-commercial licence), the official QEMU Quick
-Start image, ncnn, CMake >= 3.13, Ninja.
-
-### 1. Cross-compile ncnn for QNX x86_64
-
-The upstream ncnn tree ships a QNX toolchain file for aarch64 only. This repo
-adds `toolchains/x86_64-qnx.toolchain.cmake` (same file, adapted to x86_64) so
-it matches the official QEMU Quick Start image, which is x86_64.
-
-```bat
-:: run from a cmd.exe shell, from this repo's root
-call C:\Users\Alpha\qnx800\qnxsdp-env.bat
-set "PATH=D:\anaconda\Scripts;D:\msys64\ucrt64\bin;%PATH%"
-
-git clone https://github.com/Tencent/ncnn.git ../ncnn
-git -C ../ncnn checkout f8cd618ea92cf9247196b7383687491ac6e84b81
-cmake -S ../ncnn -B ../ncnn/build-qnx-scalar -G Ninja ^
-  -DCMAKE_BUILD_TYPE=Release ^
-  -DCMAKE_TOOLCHAIN_FILE=%CD%\toolchains\x86_64-qnx.toolchain.cmake ^
-  -DNCNN_BUILD_TOOLS=OFF -DNCNN_BUILD_EXAMPLES=OFF ^
-  -DNCNN_BUILD_BENCHMARK=OFF -DNCNN_BUILD_TESTS=OFF ^
-  -DNCNN_VULKAN=OFF -DNCNN_OPENMP=OFF -DNCNN_SHARED_LIB=OFF ^
-  -DNCNN_AVX=OFF -DNCNN_AVX2=OFF -DNCNN_AVX512=OFF -DNCNN_FMA=OFF ^
-  -DNCNN_FMA4=OFF -DNCNN_XOP=OFF -DNCNN_F16C=OFF
-cmake --build ../ncnn/build-qnx-scalar -j 8
-:: result: ../ncnn/build-qnx-scalar/src/libncnn.a
-```
-
-The build above was verified on 2026-12-07: it produces an ELF64 x86-64
-`libncnn.a` with QNX SDP 8.0's `x86_64-pc-nto-qnx8.0.0-g++` (GNU 12.2.0).
-
-### 2. Build the perception tests
-
-Use the ncnn source headers and the generated headers from the **same**
-scalar build as the archive. The validation used [ncnn f8cd618](https://github.com/Tencent/ncnn/tree/f8cd618ea92cf9247196b7383687491ac6e84b81)
-with AVX, AVX2, AVX512, FMA, FMA4, XOP and F16C disabled. The x86-64 SSE2
-baseline remained enabled. Use the direct QNX C++ compiler for both the
-archive and the applications. In this SDK, the qcc wrapper defines unix
-macros that change the inline ncnn allocator path.
-
-From the QNX SDP environment, with this repo and the ncnn checkout under the
-same parent and an existing scalar build in ncnn/build-qnx-scalar, compile the four programs.
-
-~~~
-$ncnn = (Resolve-Path ../ncnn).Path
-$build = "$ncnn/build-qnx-scalar"
-foreach ($name in 'test_face_detect', 'test_landmark', 'test_squeezenet', 'dms_pipeline') {
-    & "$env:QNX_HOST/usr/bin/x86_64-pc-nto-qnx8.0.0-g++.exe" -std=gnu++11 -O2 "-I$ncnn/src" "-I$build/src" -o $name "test/$name.cpp" "$build/src/libncnn.a"
-    if ($LASTEXITCODE) { throw "QNX build failed for $name" }
-}
-~~~
-
-### 3. Prepare the sequence and run inside QEMU
-
-- [UltraFace RFB-320 weights](https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB/tree/dffdddda9794a50607cba8f318507a28c1c27cab/ncnn/data/version-RFB)
-- [PFLD WFLW-98 ncnn weights](https://github.com/polarisZhao/PFLD-pytorch/tree/b00750c37deaf5d133933d080d4b7a6421826812/output).
-  The upstream [ncnn example](https://github.com/polarisZhao/PFLD-pytorch/tree/b00750c37deaf5d133933d080d4b7a6421826812#5-pytorch---onnx---ncnn)
-  specifies 112×112 BGR divided by 255, with blobs named input_1 and 415.
-  [camera.py](https://github.com/polarisZhao/PFLD-pytorch/blob/b00750c37deaf5d133933d080d4b7a6421826812/camera.py)
-  supplies the padded, 1.1× square crop.
-- The test clip is [Woman Looking at Camera and Blinking](https://www.pexels.com/video/woman-looking-at-camera-and-blinking-5336774/)
-  by Andy Barbour under the [Pexels License](https://www.pexels.com/license/).
-  Download the [640×360 rendition](https://videos.pexels.com/video-files/5336774/5336774-sd_640_360_25fps.mp4)
-  as blink.mp4. The command below starts after the initial eye-closure
-  interval and preserves the aspect ratio.
-
-~~~sh
-ffmpeg -ss 1.4 -i blink.mp4 -an -vf "fps=5,scale=320:240:force_original_aspect_ratio=decrease,pad=320:240:(ow-iw)/2:(oh-ih)/2" -frames:v 60 -pix_fmt bgr24 -f rawvideo frames.bgr
-ffmpeg -f rawvideo -pixel_format bgr24 -video_size 320x240 -framerate 5 -i frames.bgr -vf "select=eq(n\,5)" -frames:v 1 -pix_fmt bgr24 -f rawvideo front.bgr
-~~~
-
-Launch QEMU from the official Quick Start image directory.
-
-~~~bat
-qemu-system-x86_64.exe -smp 8 --cpu max -m 4G ^
-  -drive file=output/disk-qemu.vmdk,if=ide -kernel output/ifs.bin -nographic ^
-  -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22 ^
-  -device virtio-net-pci,netdev=net0
-~~~
-
-From the Windows directory containing the executables and prepared assets,
-use the Quick Start guest account to transfer them.
-
-~~~sh
-ssh -p 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1 "mkdir -p dms-sequence-validation"
-scp -P 2222 -o MACs=hmac-sha2-512 test_face_detect test_landmark dms_pipeline RFB-320.param RFB-320.bin pfld-sim.param pfld-sim.bin front.bgr frames.bgr qnxuser@127.0.0.1:dms-sequence-validation/
-ssh -p 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1
-~~~
-
-Run the tests inside QNX.
-
-~~~sh
-cd ~/dms-sequence-validation
-chmod +x test_face_detect test_landmark dms_pipeline
-./test_face_detect RFB-320.bin RFB-320.param front.bgr
-./test_landmark pfld-sim.param pfld-sim.bin front.bgr 98.67 35.70 216.29 201.34
-./dms_pipeline RFB-320.param RFB-320.bin pfld-sim.param pfld-sim.bin frames.bgr events.jsonl 0.291
-~~~
-
-For a different image, replace the four coordinates with its RFB face box.
-For the automatic 70%-of-open-median threshold, omit the final argument.
-Run this command on Windows to retrieve the output file.
-
-~~~sh
-scp -P 2222 -o MACs=hmac-sha2-512 qnxuser@127.0.0.1:dms-sequence-validation/events.jsonl .
-~~~
-
-### EAR and events
-
-For each eye, EAR = (d(p2,p6) + d(p3,p5)) / (2 × d(p1,p4)), where d is
-Euclidean distance. The two EARs are averaged. The
-[WFLW index reference](https://huggingface.co/arthursilvadantas/drowsiness-detection-landmarks)
-gives the zero-based six-point order as (60,61,63,64,65,67) for the
-subject's right eye and (72,71,69,68,75,73) for the subject's left eye.
-
-The calibration assumes most usable frames show open eyes. EARs below 70%
-of the clip median are excluded from the provisional open set, then 70% of
-that set's median is the closure threshold. The optional last argument
-allows a measured per-clip calibration. The sample setting of 0.291 is
-the rounded midpoint between 0.286894 (highest EAR among the visually
-closed calibration frames) and 0.295071 (lowest EAR among the reopened
-calibration frames). A run of closed samples
-bracketed by open observations increments blink_count upon reopening.
-Missing faces yield unknown eye state and interrupt a possible blink.
-Each sample represents 0.2 seconds of clip time. head_move is the change
-in face-box center in pixels between adjacent detections, including detector
-jitter and any image motion. Both stage times include pre/postprocessing.
-
-
 ## QEMU validation
 
 - The single-image test printed all 98 points. Both eye contours fell
@@ -340,103 +474,4 @@ the recorded fixture. The Python host replay ran with site-packages
 disabled and reproduced the checked-in profile. This check reused the
 installed SDP, official guest disk, and the downloaded model/input assets.
 
-## Agent layer
-
-The Python implementation below remains the profile trainer and reference. The same risk/windows/state-machine logic now also runs in the reviewed [QNX C++ policy service](qnx_policy/README.md), merged as `0c86f2f`. Training and template reports remain host-side. The new target path uses imported synthetic profile parameters and simulated tool requests. Its 9-case / 3,052-frame parity and fault results are in [REVIEW.md](qnx_policy/REVIEW.md).
-
-The host-side Python 3.10+ demo generates a synthetic driver's history,
-learns a profile, and replays the 52 QNX perception rows in timestamp order.
-The [input fixture](agent/demo_events.jsonl) contains measured telemetry from
-the Pexels clip above. The trip context, driver reply, service-area lookup,
-and cabin cooling are simulated. The end-of-trip safety report uses a
-deterministic template.
-
-Run from the repository root.
-
-~~~sh
-python agent/dms_agent.py --events agent/demo_events.jsonl --output-dir out/agent
-~~~
-
-The command generates trip_history.json, driver_profile.json and
-safety_report.txt, and prints the frame observations and tool calls.
-The repository includes the [generated profile](agent/driver_profile.json)
-and [full demo transcript](agent/demo_transcript.txt).
-
-### Driver profile
-
-Seed 487 generates two trips per day for 14 days (28 trips). Each trip has
-local departure time, duration, road type, cabin temperature, light level,
-rested blink rate, and fatigue onset with blink rate at that point. The
-generator starts from 150 minutes on a cool daytime highway trip. Night
-advances onset by 60 minutes, temperature above 26 °C by 12 minutes, and
-city driving delays onset by 55 minutes, with up to 3 minutes of noise.
-
-The profile marks the driver and history as synthetic. It reports the
-rested blink rate learned from the synthetic trips, mean EAR seeded from
-46 measured open-eye rows, the baseline onset, and the scenario estimates.
-Context advances are the mean matched-cell differences across the other
-factors. A negative advance means later onset. The learned baseline was
-149.84 minutes, with advances of 59.64 minutes at night and 12.84 minutes in
-a hot cabin, and a delay of 55.92 minutes in the city.
-
-### Risk score and interventions
-
-The four inputs are scaled to [0, 1].
-
-- **C** = clip(0.5 + (minutes driven − predicted onset) / 60). Predicted
-  onset is the learned baseline minus the sum of active context advances.
-  Night hours and dark lighting share one factor. Road and cabin temperature
-  select the other learned advances.
-- **B** = clip(abs(recent blink rate − personal baseline) / personal
-  baseline), using the trailing 30 seconds of valid observed eye time. The legacy
-  configuration used four seconds.
-- **E** = clip(positive change in closed-eye share / 0.5), comparing the
-  last 1.2 seconds with the preceding 1.2 seconds.
-- **M** = clip(1 − recent mean head_move / preceding mean head_move), using
-  the same windows. Unavailable estimates contribute zero.
-
-Total risk = 100 × (0.55C + 0.25B + 0.15E + 0.05M).
-The preventive gate uses 100 × (0.55C + 0.25B) and fires at 65. The demo starts
-at 100 minutes on a night highway trip with a 27 °C cabin, compared with
-77.36 minutes of learned onset. In the legacy four-second-window demonstration, frame 20 (4.00 s) crosses the preventive
-gate at 73.31. The simulated tools call voice_reminder, rest_stop_lookup and
-cabin_precool in that order. They report an 8.4 km service area and a
-25 °C cabin target.
-
-Frame 30 injects the driver's reply and puts escalation on a one-second
-hold while monitoring continues. Frame 31 reaches 0.40 seconds of closure.
-Frame 32 worsens to 0.60 seconds and overrides the hold, issuing a strong
-warning. A second sustained closure issues a warning on frame 42.
-The Agent returns to monitoring after at least 0.80 seconds of open eyes
-and a decline in closed-eye share. Observed recovery refers to improvement
-in the underlying replay after the simulated intervention. The 5 fps clip
-and four-second blink window are intended for demonstrating the policy.
-
-## Challenges
-
-Earlier builds retained _exit to bypass destructors. The older failure's
-GDB stack reached ncnn::fastFree through Mat::release and Mat::~Mat.
-In this SDK the qcc wrapper defines __unix__ and the direct C++ compiler
-used for the archive omits it. ncnn's inline allocator takes different
-branches: POSIX allocation/free versus manual alignment with a stored
-base pointer. A mismatch across the application and archive can hand
-the wrong base pointer to free. The prior installed headers also differed
-from the scalar build in generated configuration. The allocator mismatch
-is the supported explanation for the observed abort; the evidence
-localizes it to the application/library build boundary.
-
-The test programs now return normally. After rebuilding with the archive's
-direct compiler and matching headers, test_face_detect, test_landmark,
-test_squeezenet and dms_pipeline all returned 0 in the QNX 8.0 guest with
-normal cleanup. The 52 replay rows match the original output field for
-field with the same input and threshold. This exit verification leaves
-the perception algorithms and ncnn upstream sources as they were.
-
-## Demo
-
-- Video (<= 3 min, public YouTube): https://www.youtube.com/watch?v=uHOWshWpifg
-- Devpost submission: (link added after submission)
-
-## Licence
-
-MIT
+</details>
