@@ -1,0 +1,126 @@
+"""Run full-frame localization/crop/classification without loading source labels."""
+
+from rgb_protocol import registered_ids
+
+import argparse
+import hashlib
+import itertools
+import json
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'agent'))
+from eye_appearance import IntelEye,appearance_probability
+from eye_sequence import NativeLocalizer,ear_from_points,eye_crop
+
+
+def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def crop_grid():
+    return [dict(aligned=a,width_factor=w,aspect=h) for a,w,h in itertools.product([False,True],[1.5,2.],[.6,1.])]
+
+
+def crop_key(config):return f"a{int(config['aligned'])}_w{config['width_factor']:g}_h{config['aspect']:g}"
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--work-dir',type=Path,required=True)
+    p.add_argument('--appearance-dir',type=Path,required=True)
+    p.add_argument('--localizer',type=Path,required=True)
+    p.add_argument('--models',type=Path,nargs=4,required=True,metavar=('FACE_PARAM','FACE_BIN','PFLD_PARAM','PFLD_BIN'))
+    p.add_argument('--split',choices=['calibration','test'],required=True)
+    p.add_argument('--calibration-ids',type=int,nargs='+',help='Only registered calibration IDs, for coverage additions')
+    args=p.parse_args();work=args.work_dir
+    protocol=json.loads((ROOT/'evaluation/rgb_sequence_protocol.json').read_text(encoding='utf-8'))
+    frozen_path=ROOT/'evaluation/results/rgb_sequence/frozen.json'
+    if args.split=='test':
+        frozen=json.loads(frozen_path.read_text(encoding='utf-8'))
+        for name,h in frozen['code_sha256'].items():
+            actual=hashlib.sha256((ROOT/name).read_text(encoding='utf-8').encode()).hexdigest()
+            if actual!=h:raise ValueError('Frozen source changed: '+name)
+        if digest(args.localizer)!=frozen['native_executable_sha256']:raise ValueError('Localizer binary changed')
+        geometries=list({crop_key(v['crop']):v['crop'] for v in frozen['comparators'].values()}.values())
+    else:geometries=crop_grid()
+    spec=protocol['initial_calibration_candidates'] if args.split=='calibration' else protocol['holdout']
+    learned={name:json.loads((args.appearance_dir/'models'/filename).read_text(encoding='utf-8'))
+             for name,filename in [('pixels','selected.json'),('hog','hog_reference.json')]}
+    cnn=IntelEye(args.appearance_dir/'open_closed_eye.onnx')
+    provenance={role:digest(path) for role,path in zip(['native_executable','face_param','face_bin','landmark_param','landmark_bin','pixels','hog','cnn'],[args.localizer,*args.models,args.appearance_dir/'models/selected.json',args.appearance_dir/'models/hog_reference.json',args.appearance_dir/'open_closed_eye.onnx'])}
+    if args.split=='test' and provenance!=frozen['inference_assets_sha256']:raise ValueError('Inference assets differ from frozen calibration')
+    out=work/'inference'/args.split;out.mkdir(parents=True,exist_ok=True)
+    ids=registered_ids(protocol,work,args.split)
+    if args.calibration_ids:
+        if args.split!='calibration' or not set(args.calibration_ids)<=set(ids):raise ValueError('Only registered calibration subsets are permitted')
+        ids=args.calibration_ids
+    if args.split=='test':
+        snapshot=dict(ids=ids,eyewear_audit_sha256=hashlib.sha256((work/'test_eyewear_audit.json').read_text(encoding='utf-8').encode()).hexdigest(),
+                      eligibility_sha256=hashlib.sha256((work/'test_supplement_eyewear_eligibility.json').read_text(encoding='utf-8').encode()).hexdigest())
+        guard=work/'test_selection.json'
+        if guard.exists() and json.loads(guard.read_text(encoding='utf-8'))!=snapshot:raise ValueError('Test cohort or eyewear flags changed after inference began')
+        guard.write_text(json.dumps(snapshot,indent=2)+'\n',encoding='utf-8',newline='\n')
+    for sid in ids:
+        source=work/'source'/spec['split']/str(sid)/'video.mp4'
+        folder=out/str(sid);folder.mkdir(exist_ok=True)
+        bank=folder/'bank.npz'
+        if args.split=='test' and bank.exists():raise ValueError('Test video already processed; do not overwrite')
+        signature={'video_sha256':digest(source),'assets':provenance}
+        existing=folder/'localization.jsonl';info=folder/'localization_sources.json'
+        locations=None
+        if existing.exists():
+            if json.loads(info.read_text(encoding='utf-8'))!=signature:raise ValueError('Cached localization provenance differs')
+            locations=[json.loads(line) for line in existing.read_text(encoding='utf-8').splitlines()]
+        cap=cv2.VideoCapture(str(source))
+        if not cap.isOpened():raise ValueError('Cannot open source video')
+        width=int(cap.get(cv2.CAP_PROP_FRAME_WIDTH));height=int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT));fps=float(cap.get(cv2.CAP_PROP_FPS))
+        if not np.isfinite(fps) or fps<=0:raise ValueError('Invalid source FPS')
+        batches={crop_key(g):[] for g in geometries};positions={k:[] for k in batches};reasons={k:[] for k in batches}
+        rows=[];index=0;localizer=None
+        with (folder/'native.log').open('wb') as log:
+            if locations is None:localizer=NativeLocalizer(args.localizer,args.models,width,height,log)
+            try:
+                while True:
+                    ok,image=cap.read()
+                    if not ok:break
+                    row=localizer.frame(image) if locations is None else locations[index]
+                    if row['frame']!=index:raise ValueError('Native frame numbering differs')
+                    row={**row,'timestamp_s':index/fps,'ear':ear_from_points(row['landmarks'])}
+                    rows.append(row)
+                    for geometry in geometries:
+                        key=crop_key(geometry);status=[]
+                        for eye in [0,1]:
+                            patch,reason=eye_crop(image,row['landmarks'],row['face_box'],eye,**geometry)
+                            status.append(reason)
+                            if patch is not None:batches[key].append(patch);positions[key].append((index,eye))
+                        reasons[key].append(status)
+                    index+=1
+            finally:
+                cap.release()
+                if localizer is not None:localizer.close()
+        if locations is not None and len(locations)!=index:raise ValueError('Cached localization frame count differs')
+        if not rows:raise ValueError('Empty video')
+        if locations is None:
+            existing.write_text(''.join(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n' for row in rows),encoding='utf-8',newline='\n')
+            info.write_text(json.dumps(signature,indent=2)+'\n',encoding='utf-8',newline='\n')
+        probabilities={}
+        for geometry in geometries:
+            key=crop_key(geometry);images=np.asarray(batches[key],dtype=np.uint8)
+            for family in ['pixels','hog','cnn']:
+                values=np.full((index,2),np.nan,dtype=np.float32)
+                if len(images):
+                    prediction=cnn.probabilities(images) if family=='cnn' else appearance_probability(images,learned[family])
+                    for (frame,eye),value in zip(positions[key],prediction):values[frame,eye]=value
+                probabilities[key+'_'+family]=values
+        np.savez_compressed(bank,**probabilities)
+        meta={'width':width,'height':height,'fps':fps,'frames':index,'source_video_sha256':signature['video_sha256'],
+              'inference_assets_sha256':provenance,'crop_reasons':reasons,'scope':'Full source RGB frames; no source labels supplied to inference'}
+        (folder/'meta.json').write_text(json.dumps(meta,indent=2)+'\n',encoding='utf-8',newline='\n')
+        print(f'{args.split}/{sid}: {index} full-resolution frames at {fps:g} fps, {len(geometries)} crop geometries',flush=True)
+
+
+if __name__=='__main__':main()
