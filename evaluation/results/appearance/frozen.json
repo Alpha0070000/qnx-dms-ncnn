@@ -295,10 +295,10 @@
       }
     }
   },
-  "protocol_sha256": "b616967b6803e0788eb67935b7c48ace9f59565610ea7ce726fdde75ee515f0c",
+  "protocol_sha256": "2c08b6b4d6cc85bb512bb47a61909d7913dee176aa3450466a44bc92656c65ac",
   "code_sha256": {
     "evaluation/evaluate_appearance.py": "f8fbaf91f47ea83e7a7ba6749e287ecef40cd6d0980d8ded3dcc66f16fddf705",
-    "agent/eye_appearance.py": "07f5e9426d3735027af3ddf2e75b6baf30b7ca175df9a06f2eff5bd31ca35e6e",
+    "agent/eye_appearance.py": "e307ca77d45ab91922ab503752801f6f6780291014af1bb8da318316bcdf6222",
     "evaluation/prepare_appearance.py": "198eddf2af3982c7d4fe8a7dfbd8609dfc0c37e71985aba96875d3ce127b0851"
   },
   "calibration_cache_sha256": {

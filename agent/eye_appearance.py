@@ -53,7 +53,7 @@ class IntelEye:
             x=np.transpose(x,(2,0,1))[None]
             prediction=self.session.run(None,{self.input:x})[0].reshape(-1)
             if len(prediction)!=2 or not np.isfinite(prediction).all():raise ValueError('Invalid official model output')
-            values.append(float(prediction[1]))  # Official class order: open, closed.
+            values.append(float(prediction[0]))  # Official gaze demo: index 1 larger => open; index 0 => closed.
         return np.asarray(values)
 
 

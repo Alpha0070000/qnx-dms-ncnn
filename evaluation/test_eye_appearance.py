@@ -65,7 +65,7 @@ class AppearanceTests(unittest.TestCase):
                 return [np.array([[[[.2]],[[.8]]]],np.float32)]
         model=IntelEye.__new__(IntelEye);model.session=Session();model.input='input.1'
         image=np.zeros((32,32,3),np.uint8);image[:]=[0,127,255]
-        self.assertAlmostEqual(model.probabilities([image])[0],.8,places=6)
+        self.assertAlmostEqual(model.probabilities([image])[0],.2,places=6)
 
     def test_invalid_image_rejected(self):
         with self.assertRaises(ValueError):resized_bgr(None)

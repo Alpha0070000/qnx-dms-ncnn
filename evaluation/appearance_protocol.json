@@ -98,7 +98,7 @@
     "size": 46164,
     "license": "Apache-2.0",
     "input": "BGR, NCHW 1x3x32x32, (pixel-127)/255",
-    "output": "softmax class 0=open, 1=closed",
+    "output": "softmax index 0=closed, 1=open, following official gaze demo eye_state_estimator.cpp: leftEyeState = outputValue[0] < outputValue[1], true=open as results_marker.cpp confirms. README lists [open, closed] ambiguously/inconsistently.",
     "training": "MRL Eye Dataset; NOT eligible as independently evaluated model on MRL holdout. External reference only; RT-BENE holdout can be independently evaluated."
   },
   "mrl_source": "https://mrl.cs.vsb.cz/eyedataset.html",
@@ -115,5 +115,6 @@
     "RT-BENE no-glasses data does not independently validate eyewear performance",
     "MRL CNN reference has pretraining overlap; exclude it from primary MRL holdout claims"
   ],
-  "calibration_only_amendment": "After comparing calibration candidates only, freeze the best HOG candidate as an additional feature-ablation reference alongside selected and pixel_reference, because the selected model is itself the pixel reference. No held-out images decoded or RT-BENE test files acquired. No change to primary model selection, decision cutoff, split or sampling."
+  "calibration_only_amendment": "After comparing calibration candidates only, freeze the best HOG candidate as an additional feature-ablation reference alongside selected and pixel_reference, because the selected model is itself the pixel reference. No held-out images decoded or RT-BENE test files acquired. No change to primary model selection, decision cutoff, split or sampling.",
+  "reference_class_mapping_amendment": "Calibration reference showed near-inverted predictions. Before ANY held-out image was decoded, checked official gaze demo code and corrected CNN class index from 1 to 0. Initial freeze fbf5f18 precedes RT-BENE holdout acquisition; holdout downloads were in progress during this correction, but no holdout images or labels were used to change mapping. Primary learned model, features, selection, cutoff and subjects are unchanged. Preserve initial freeze and inverted calibration diagnostic; push amended freeze before holdout preparation/inference."
 }
