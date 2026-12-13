@@ -1,10 +1,11 @@
 # Updated English demonstration
 
 The December 13 update is **167.7 seconds**, 1280x720 H.264/AAC, with offline
-Microsoft Zira Desktop English synthetic narration. YouTube publication and
-replacement of the submitted Devpost video are pending account verification.
-The already submitted project and its existing December 11 public video remain
-available while the replacement is prepared.
+Microsoft Zira Desktop English synthetic narration. The [updated video](https://www.youtube.com/watch?v=eScSngp7Yq8) is Public and playable.
+The existing Devpost submission now embeds it and contains the matching story.
+The finalization page still confirms SUBMITTED, 5/5 steps done and Project submitted!
+The [publication receipt](evidence-v3/publication.json) records readback checks.
+The earlier [December 11 video](https://www.youtube.com/watch?v=uHOWshWpifg) remains archived.
 
 ## What this version shows
 
@@ -17,8 +18,8 @@ available while the replacement is prepared.
 7. Working integration, remaining limits and reproduction links.
 
 The [chapter timings](evidence-v3/chapters.txt), [narration](evidence-v3/narration.txt)
-and [file metadata/hash](evidence-v3/video_metadata.json) describe the rendered
-candidate. The narration and visual content were shortened before final encoding
+and [file metadata/hash](evidence-v3/video_metadata.json) describe the published
+file. The narration and visual content were shortened before final encoding
 to stay below the submission's three-minute limit.
 
 ## Actual QNX execution evidence

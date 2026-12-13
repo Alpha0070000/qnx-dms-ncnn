@@ -1,6 +1,6 @@
 # Driver Monitoring Prototype on QNX 8.0
 
-**Submitted to QNX Global Hackathon on December 13, 2026.** The Devpost page confirmed **Project submitted!** The submission code baseline is [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6). [Project page](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and evidence](docs/SUBMISSION.md) · [Public video, recorded December 11](https://www.youtube.com/watch?v=uHOWshWpifg).
+**Submitted to QNX Global Hackathon on December 13, 2026.** The Devpost page confirmed **Project submitted!** The submission code baseline is [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6). [Project page](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and evidence](docs/SUBMISSION.md) · [Updated public video, December 13, 167.7 seconds](https://www.youtube.com/watch?v=eScSngp7Yq8).
 
 An edge-AI driver-monitoring prototype for QNX 8.0 x86_64. The current
 perception test processes a recorded image sequence in the QEMU Quick
@@ -14,7 +14,9 @@ The project adapts ncnn's existing QNX support to the x86_64 Quick Start
 image. Timing on the QEMU TCG validation setup measures this offline
 pipeline under software emulation.
 
-Previous evaluation (2026-12-11): [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
+Current demonstration (2026-12-13): [167.7-second English video](https://www.youtube.com/watch?v=eScSngp7Yq8), with fresh QNX guest SSH evidence, EAR trend and quality flags, negative RGB/tracking results and a labeled synthetic policy replay. [Sources and publication receipt](demo/VIDEO_V3.md).
+
+Archived evaluation (2026-12-11): [176.2-second narrated demonstration](https://www.youtube.com/watch?v=uHOWshWpifg). It separates measured integration, held-out blink results and synthetic policy behavior.
 
 ## System and evidence overview
 
@@ -29,7 +31,7 @@ Previous evaluation (2026-12-11): [176.2-second narrated demonstration](https://
 | Host policy | Measured JSONL replay or a separate 60-second scripted fixture | Explicit risk/state-machine behavior, EAR-trend quality display and simulated tools; fixed-template reports |
 | Host RGB experiments | Full-frame calibration clips, eye crops, appearance classifiers and tracking | Negative blink-count evidence; this experimental chain has not been deployed to QNX |
 
-Solid teal arrows carry measured telemetry; dashed amber arrows carry synthetic inputs. The new RGB holdout remains unused. Real-driver fatigue prediction, causal intervention benefit and real-hardware performance remain unvalidated. The December 11 video predates the December 13 RGB/tracking study and presentation changes; the submitted story and current documentation include those later results.
+Solid teal arrows carry measured telemetry; dashed amber arrows carry synthetic inputs. The new RGB holdout remains unused. Real-driver fatigue prediction, causal intervention benefit and real-hardware performance remain unvalidated. The December 13 video and submitted story include the RGB/tracking negative results and current EAR-trend presentation. The earlier December 11 video remains archived.
 
 ## RGB continuous-video study status — 2026-12-13
 
@@ -37,7 +39,7 @@ Solid teal arrows carry measured telemetry; dashed amber arrows carry synthetic 
 
 The [full study and review handoff](evaluation/RGB_SEQUENCE.md) connects host-side RFB-320, PFLD-98, full-resolution eye crops, appearance classification and causal blink events. Calibration covers 38 RGB clips, including 7 clear-glasses clips, with 13,452 frames and 153 valid complete target blinks. All 288 initial candidates fail the declared precision requirements. The fallback yields TP48/FP177/FN105, precision 21.33%, recall 31.37%, F1 25.40%. Two controlled corner-smoothing variants reduce F1 to 23.65% and 22.74%. These are calibration results only.
 
-The [published artifacts](evaluation/results/rgb_sequence) preserve the initial failed run. Their `frozen.json` is a **superseded initial snapshot**, whose source hashes no longer match this review checkpoint. It is not a final freeze or authorization to start independent testing. Final parameter selection is not pursued. No reliability improvement is established. This host-only experiment has not been deployed to QNX. The existing demo has not been updated; the submission notes are updated.
+The [published artifacts](evaluation/results/rgb_sequence) preserve the initial failed run. Their `frozen.json` is a **superseded initial snapshot**, whose source hashes no longer match this review checkpoint. It is not a final freeze or authorization to start independent testing. Final parameter selection is not pursued. No reliability improvement is established. This host-only experiment has not been deployed to QNX. The December 13 video and submitted story include these negative results.
 
 **IoU tracking experiment (calibration only, negative).** A last attempt before stopping replaced largest-face selection with IoU-continuity tracking over up to three detected faces. The new localizer reproduces the original largest-face boxes and landmarks on all 13,452 frames, so differences are attributable to tracking, not to a changed detector. Tracking cut CNN false positives from 177 to 146 but lost five true positives; pooled precision stayed essentially flat (21.33%→22.75%) and F1 slipped (25.40%→25.15%), while relative-EAR precision remained near 7%. Target-face coverage fell from 76.05% to 65.62% of 13,255 target-visible frames, because continuity follows a face that diverges from the publisher-derived dominant track. Unlike the single-subject 2026-12-11 Eyeblink8 comparison (relative precision 68.75%), this multi-person RGB corpus is where blink counting fails. Both tracked CNN and relative-EAR precision stay far below the 50% gate, so blink counting is not promoted. The prototype keeps the largest-face policy; the tracker is calibration-only evidence. The prototype now presents eye state as an EAR trend with an explicit quality/unknown flag rather than a blink count (see [`evaluation/PRESENTATION.md`](evaluation/PRESENTATION.md)). Full report: `evaluation/TRACKING.md`.
 
@@ -54,7 +56,7 @@ The [appearance study](evaluation/APPEARANCE.md) adds **infrared glasses and off
 
 HOG improves RGB recall with **294 false positives versus 145** for pixels. MRL glasses primary recall is only **65.89%**. The CNN misses all 42 closed patches for one RGB subject. No option establishes reliable generalized eye closure, and no model is switched or retuned using these test results. **Supplied crops bypass localization: these scores are not blink-event accuracy and cannot be compared to the earlier 45.56% event F1.** RGB glasses and angle-binned pose robustness remain unvalidated. Both corpora appear in training; this is a within-corpus subject-disjoint holdout, not zero-shot cross-dataset validation.
 
-43 checks pass. This experiment runs on host Python only; QNX perception and Agent behavior are unchanged. Original crops/annotations and trained weights stay local: MRL redistribution terms remain unresolved; RT-BENE is CC BY-NC-SA 4.0; the reference CNN is Apache-2.0. Repository MIT applies to our code. Sources, caveats, freeze audit, exact commands and [full tables](evaluation/results/appearance/TABLES.md) are recorded in the report. Existing video remains the explicitly dated previous demonstration.
+43 checks pass. This experiment runs on host Python only; QNX perception and Agent behavior are unchanged. Original crops/annotations and trained weights stay local: MRL redistribution terms remain unresolved; RT-BENE is CC BY-NC-SA 4.0; the reference CNN is Apache-2.0. Repository MIT applies to our code. Sources, caveats, freeze audit, exact commands and [full tables](evaluation/results/appearance/TABLES.md) are recorded in the report. The December 13 video summarizes the later full-frame RGB/tracking failure. Image-level results remain documented here and in the appearance report.
 
 ## Blink recall follow-up — 2026-12-12
 

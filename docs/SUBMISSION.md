@@ -14,7 +14,8 @@ time of the confirmation; no separate server processing timestamp was supplied.
 | Submitted code baseline | [d92fea6](https://github.com/Alpha0070000/qnx-dms-ncnn/commit/d92fea6) |
 | Merged review | [PR #1](https://github.com/Alpha0070000/qnx-dms-ncnn/pull/1), head 29c66dd |
 | Repository | Public, MIT project-code license, verified during final submission |
-| Video | [Public YouTube demonstration](https://www.youtube.com/watch?v=uHOWshWpifg), approximately 176.2 seconds |
+| Current video | [December 13 Public demonstration](https://www.youtube.com/watch?v=eScSngp7Yq8), 167.7 seconds |
+| Original submitted video | [Archived December 11 demonstration](https://www.youtube.com/watch?v=uHOWshWpifg), approximately 176.2 seconds |
 
 ![Devpost confirmation banner and QNX Global Hackathon submitted-to section](submission-confirmation.png)
 
@@ -29,14 +30,14 @@ to Public under the owner's existing authorization. GitHub API verification
 then returned private=false and MIT. PR #1 was confirmed merged and the main
 SHA matched the baseline above.
 
-The saved Devpost story initially lacked the December 13 negative results.
+At the original submission, the saved Devpost story initially lacked the December 13 negative results.
 The final story was synchronized with the reviewed repository text, followed
 by a note dating the retained video. The [submitted story source](../demo/devpost-story.md)
-includes that note. The technology explanation in Additional info also
+has since been updated to match the new December 13 video. The technology explanation in Additional info also
 distinguishes measured QNX telemetry, current host EAR-trend presentation and
 the separate synthetic policy fixture.
 
-The video was recorded on December 11. It shows measured QNX integration,
+The original submitted video was recorded on December 11. It shows measured QNX integration,
 that earlier held-out blink evaluation, and a fully synthetic policy replay.
 The December 13 RGB/tracking calibration failures and later presentation
 changes are documented in the story and repository, and are absent from that
@@ -59,3 +60,11 @@ unvalidated. The new RGB independent test material remains unused.
 This documentation update does not alter algorithm code, models, thresholds,
 calibration results or independent test material. The [system overview](project-overview.png)
 shows the execution and evidence boundaries.
+
+## December 13 video update
+
+The new [Public English video](https://www.youtube.com/watch?v=eScSngp7Yq8) is 167.7 seconds. Its player reports private=false, unlisted=false, playability=OK and rounded duration 168 seconds. It includes a fresh QNX guest rerun, EAR trends with quality/unknown flags, the retained RGB/tracking negative result and a separate synthetic policy demonstration. Actual runtime evidence is condensed verbatim SSH output with measured source overlays. Native graphical capture was unavailable.
+
+The saved story was read back and matched in full. The public project embeds the new video. Finalization still displayed SUBMITTED, 5/5 steps done and Project submitted! at 23:53:02 Beijing time (15:53:02 UTC). This updates the existing entry without withdrawing it. Eligibility declarations were preserved. The original receipt above remains a historical record of the earlier submission.
+
+[Publication receipt](../demo/evidence-v3/publication.json) · [Complete evidence and source details](../demo/VIDEO_V3.md). No algorithm, model, threshold or evaluation protocol changed. All 182 protected agent/test/toolchain/evaluation files retain their pre-task hashes. The new 32-clip independent RGB holdout remains unused.

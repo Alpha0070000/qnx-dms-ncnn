@@ -1,49 +1,27 @@
 # Updated submission demonstration
 
-The narrated video separates three kinds of evidence:
+[Public English video](https://www.youtube.com/watch?v=eScSngp7Yq8), updated December 13, 2026, **167.7 seconds**, 1280x720 H.264/AAC. YouTube reports Public, playable, private=false and unlisted=false. Devpost embeds this video and its saved story matches `devpost-story.md`.
 
-- Original, measured 52-frame QNX perception on public Pexels footage.
-- Calibration/test-separated blink results from native host inference.
-- A **fully synthetic** 60-second policy fixture with simulated tools and reply.
+The video shows fresh QNX guest SSH output and measured overlays from the original 52-frame public calibration clip, current host EAR-trend and quality flags, the latest negative RGB/tracking calibration results, and a separately labeled synthetic profile/policy replay. Runtime output is typeset verbatim and condensed. Native guest graphical capture was unavailable. Source playback is slowed for readability.
 
-The original 2.20-second preventive lead is historical and is not presented
-as a current measured result. The synthetic fixture's timing demonstrates
-state-machine behavior only. Reopening in a fixed replay is not evidence
-of an intervention's causal effect.
+The original 2.20-second preventive lead is historical. Every policy event, context, driver reply and tool effect in the separate 60-second fixture is synthetic or simulated. Reopening in a fixed replay does not establish intervention efficacy. Reliable blink counting, real-world fatigue prediction and physical-device performance remain unvalidated.
 
 ## Reproduce
 
-On Windows, install Pillow and FFmpeg and enable Microsoft Zira Desktop.
-The original BGR frames are optional and are not distributed here.
+Install Pillow and FFmpeg on Windows and enable Microsoft Zira Desktop for offline synthetic English narration. Obtain the original 52-frame 320x240 raw BGR calibration clip under its source license. Model weights and video files are not bundled.
 
-```sh
-python -m pip install pillow
-python agent/make_policy_demo.py --output-dir out/policy_demo
-python demo/render_demo.py --output-dir out/video --raw-bgr /path/to/original-52-frame-320x240.bgr
-# Omit --raw-bgr to render telemetry without source image frames.
+```powershell
+python demo/render_demo_v3.py --evidence-dir demo/evidence-v3 --output-dir out/video-v3 --raw-bgr /path/to/original-52-frame-320x240.bgr
 ```
 
-The renderer reads the retained summaries and synthetic fixture in
-`evaluation/results/calibrated`. It does not fit parameters or read test
-labels. Microsoft Zira supplies offline synthetic English narration.
-Output includes the MP4, narration text, scene previews and actual segment
-durations. Rendering stops if the video would exceed 180 seconds.
+[Video evidence, scope and reproduction details](VIDEO_V3.md) include the actual guest transcript, exact events, source hashes, narration and chapters. The renderer reads retained derived calibration results and the synthetic fixture. It does not fit parameters or access independent source images/labels. No algorithm, model, threshold or protocol was changed for this update.
 
-Original video attribution: Andy Barbour / [Pexels 5336774](https://www.pexels.com/video/5336774/),
-[Pexels license](https://www.pexels.com/license/).
-Held-out metrics use [Eyeblink8](https://www.blinkingmatters.com/research),
-GPL3 as stated by its publisher; source videos/tags are not bundled and
-their source image frames are not used in this presentation.
+Original footage: Andy Barbour / [Pexels 5336774](https://www.pexels.com/video/5336774/), [Pexels license](https://www.pexels.com/license/). MPEblink source images and eye crops do not appear in the video. Third-party asset terms remain separate from the project-code MIT license.
 
-The source for the final submitted Devpost narrative is `devpost-story.md`.
-It includes the December 13 negative results and an explicit date note for the
-earlier video. The [project overview](../docs/project-overview.png) distinguishes
-measured QNX integration, host processing and synthetic inputs.
+## Publication and submission
 
-## Publication
+**Final hackathon submission succeeded on December 13, 2026.** The original confirmation was observed at 21:34:07 Beijing time (13:34:07 UTC). After the video/story update, finalization again showed SUBMITTED, 5/5 steps done and Project submitted! at 23:53:02 Beijing time (15:53:02 UTC). Submission 1335526 remains entered in QNX Global Hackathon, Automotive & Mobility.
 
-[Public narrated video](https://www.youtube.com/watch?v=uHOWshWpifg), recorded December 11, 2026, 176.2 seconds, 1280x720 H.264/AAC. Public player metadata was rechecked during submission and reported playable, private=false and unlisted=false. The retained video does not show the December 13 RGB/tracking negative results or later EAR-trend presentation changes; the final submitted story explains that scope.
+[Submitted project](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record](../docs/SUBMISSION.md) · [Publication receipt](evidence-v3/publication.json) · [System overview](../docs/project-overview.png)
 
-**Final hackathon submission succeeded on December 13, 2026.** The confirmation **Project submitted!** was observed at 21:34:07 Beijing time (13:34:07 UTC). Submission 1335526 is entered in QNX Global Hackathon, Automotive & Mobility. This supersedes the previous DRAFT 4/5 status.
-
-[Submitted project](https://devpost.com/software/guardian-agent-personalized-fatigue-prediction-on-qnx-8-0) · [Submission record and screenshot](../docs/SUBMISSION.md)
+The [current submitted story source](devpost-story.md) was read back and compared in full after saving. The original submission receipt is retained as a historical record. The [archived December 11 video](https://www.youtube.com/watch?v=uHOWshWpifg) is 176.2 seconds and predates the RGB/tracking failure and current presentation. Its renderer remains in `render_demo.py` for historical reproduction.

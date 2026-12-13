@@ -1,0 +1,29 @@
+{
+  "youtube": {
+    "observed_at": "2026-12-13T15:50:56.742Z",
+    "url": "https://www.youtube.com/watch?v=eScSngp7Yq8",
+    "title": "Guardian Agent on QNX 8.0 | Guest Run, EAR Quality & Negative Results",
+    "private": false,
+    "unlisted": false,
+    "playability": "OK",
+    "duration": "168"
+  },
+  "devpost": {
+    "observed_at": "2026-12-13T15:53:02.286Z",
+    "url": "https://devpost.com/submit-to/31083-qnx-global-hackathon/manage/submissions/1335526-guardian-agent-personalized-fatigue-prediction-on-qnx-8-0/finalization",
+    "submitted": true,
+    "steps": true,
+    "confirmation": true,
+    "video": "https://www.youtube.com/watch?v=eScSngp7Yq8",
+    "repository": "https://github.com/Alpha0070000/qnx-dms-ncnn",
+    "story_exact_match": true
+  },
+  "video_duration_s": 167.7,
+  "video_sha256": "15f2d784c1e84e27b9b3b2fd78528bd08fb66c97a894a99aed9c071e2594986f",
+  "video_source_commit": "242ab02ef168b78f3d2ae7fabe1e9b209fdb8f47",
+  "story_sha256": "8aa805662b3a24c7d961773930bf69b0b4c786d840256a36d43ba7db223d46ed",
+  "protected_files_unchanged": 182,
+  "independent_rgb_holdout_accessed": false,
+  "runtime_evidence": "Fresh guest SSH output, verbatim excerpts condensed, measured overlays; no GUI recording",
+  "voice": "Microsoft Zira Desktop synthetic English"
+}
