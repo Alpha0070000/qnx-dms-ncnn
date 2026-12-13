@@ -11,7 +11,7 @@ settings, model weights and the frozen calibration parameters are untouched.
 
 | Field | Meaning |
 |---|---|
-| `ear_trend` | The smoothed EAR (`ear_filtered` when present, else the raw `ear`). A value to display, not a classification. |
+| `ear_trend` | The smoothed EAR (`ear_filtered` when it is finite, else the raw `ear`). A value to display, not a classification; a non-numeric trend logs as `none`. |
 | `ear_state` | The existing `open` / `closed` / `unknown` state estimate. |
 | `quality` | `ok` \| `low` \| `unknown` — whether this frame's eye signal is worth trusting. |
 | `blink_count_experimental` | `true` when a `blink_count` is present; it stays internal/experimental. |
@@ -23,8 +23,9 @@ settings, model weights and the frozen calibration parameters are untouched.
 1. **unknown** — no face, no landmarks, or no usable EAR (`ear` missing/NaN), or
    the EAR session is still warming up (`calibration_state != 'ready'`, i.e. the
    first ~10 s prefix or a missing baseline).
-2. **low** — a face and EAR are present, but not both eye crops are valid, so the
-   per-eye appearance signal is coverage-degraded (only one eye, or none).
+2. **low** — a face and EAR are present, but the paired eye-crop probabilities are
+   not exactly two finite values in `[0, 1]`, so the per-eye appearance signal is
+   coverage-degraded (one eye, none, or out-of-range).
 3. **ok** — a face and EAR are present with both eye crops valid, or the
    paired-crop signal is not part of the pipeline.
 

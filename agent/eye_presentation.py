@@ -42,14 +42,27 @@ def quality(ear_trend, eye_state, *, calibration_state=_UNSET, paired_valid=None
 
 
 def _paired_valid(pair):
-    """``True`` only for exactly two finite probabilities; else ``False``."""
+    """``True`` only for exactly two finite probabilities in ``[0, 1]``; else ``False``."""
     return (isinstance(pair, (list, tuple)) and len(pair) == 2
-            and all(v is not None and _number(v) for v in pair))
+            and all(v is not None and _number(v) and 0.0 <= v <= 1.0 for v in pair))
+
+
+def _trend(row):
+    """Prefer a finite smoothed EAR, else a finite raw EAR; non-numeric reads as None."""
+    for candidate in (row.get('ear_filtered'), row.get('ear')):
+        if _number(candidate):
+            return candidate
+    return None
+
+
+def trend_label(value):
+    """Format a trend for logs; any non-numeric value (including NaN) reads as ``none``."""
+    return f"{value:.4f}" if _number(value) else 'none'
 
 
 def present(row):
     """Return a copy of a perception row with EAR-trend + quality fields."""
-    trend = row.get('ear_filtered', row.get('ear'))
+    trend = _trend(row)
     face_present = row['face_box'] is not None if 'face_box' in row else True
     calibration_state = row['calibration_state'] if 'calibration_state' in row else _UNSET
     paired_valid = _paired_valid(row['eye_probabilities']) if 'eye_probabilities' in row else None

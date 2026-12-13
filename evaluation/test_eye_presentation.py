@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'agent'), str(ROOT / 'evaluation')]
 
 from ear_calibration import EarCalibration
-from eye_presentation import present, quality
+from eye_presentation import present, quality, trend_label
 
 
 PARAMS = dict(prefix_s=10.0, quantile=0.9, baseline_min_samples=3, median_window_s=0.08, ratio=0.89)
@@ -31,6 +31,10 @@ class QualityTests(unittest.TestCase):
         row = {'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 10, 10], 'eye_probabilities': [0.2]}
         self.assertEqual(present(row)['quality'], 'low')
 
+    def test_out_of_range_probability_is_low(self):
+        row = {'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 10, 10], 'eye_probabilities': [-0.1, 1.1]}
+        self.assertEqual(present(row)['quality'], 'low')
+
     def test_explicit_null_calibration_is_unknown(self):
         row = {'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 10, 10], 'calibration_state': None}
         self.assertEqual(present(row)['quality'], 'unknown')
@@ -50,6 +54,17 @@ class QualityTests(unittest.TestCase):
         out = present({'ear': 0.29, 'ear_filtered': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 1, 1]})
         self.assertEqual(out['ear_trend'], 0.31)
         self.assertEqual(out['ear_state'], 'open')
+
+    def test_malformed_smoothed_ear_falls_back_to_raw(self):
+        out = present({'ear': 0.29, 'ear_filtered': 'bad', 'eye_state': 'open', 'face_box': [0, 0, 1, 1]})
+        self.assertEqual(out['ear_trend'], 0.29)
+        self.assertEqual(out['quality'], 'ok')
+
+    def test_trend_label_rejects_non_numeric(self):
+        self.assertEqual(trend_label('bad'), 'none')
+        self.assertEqual(trend_label(None), 'none')
+        self.assertEqual(trend_label(float('nan')), 'none')
+        self.assertEqual(trend_label(0.31234), '0.3123')
 
     def test_blink_count_is_marked_experimental(self):
         out = present({'ear': 0.31, 'eye_state': 'open', 'face_box': [0, 0, 1, 1], 'blink_count': 2})

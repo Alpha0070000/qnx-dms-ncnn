@@ -10,7 +10,7 @@ from statistics import fmean
 from typing import Iterator
 
 from driver_profile import Context, fit_profile, generate_history, predicted_onset
-from eye_presentation import present, quality
+from eye_presentation import present, quality, trend_label
 
 
 BLINK_WINDOW_S = 30.0
@@ -222,7 +222,7 @@ def replay(frames: Iterator[Frame], profile: dict, *,
         bpm = "warming-up" if risk.blink_bpm is None else f"{risk.blink_bpm:.2f}"
         info = frame.presentation or {}
         trend = info.get("ear_trend", frame.ear)
-        ear = "none" if trend is None else f"{trend:.4f}"
+        ear = trend_label(trend)
         q = info.get("quality") or quality(frame.ear, frame.eye)
         log(frame, f"OBS eye={frame.eye} ear={ear} qual={q} cabin={context.cabin_c:.1f}C driven={driven:.2f}min "
                    f"onset={risk.onset_min:.2f}min blink_bpm={bpm} "
