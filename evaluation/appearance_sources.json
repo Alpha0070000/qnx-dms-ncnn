@@ -1,0 +1,292 @@
+{
+  "rtbene_record": "https://zenodo.org/records/3685316",
+  "license": {
+    "id": "cc-by-nc-sa-4.0"
+  },
+  "files": [
+    {
+      "key": "s000_blink_labels.csv",
+      "size": 335650,
+      "checksum": "md5:a2c04daa26f3d73b1b94c0a94c027755",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s000_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s004_blink_labels.csv",
+      "size": 120375,
+      "checksum": "md5:ad56bd2935cb2fb13ae9d356db2fad2e",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s004_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s012_noglasses_eyes.tar",
+      "size": 9922560,
+      "checksum": "md5:e925025262025b3c6145c42b08255ba1",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s012_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s012_blink_labels.csv",
+      "size": 31775,
+      "checksum": "md5:7722524624f3dcf53116e7081a7de5c7",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s012_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s011_blink_labels.csv",
+      "size": 329175,
+      "checksum": "md5:f1159a7dd8d80880074cd609b0b33cc7",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s011_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s011_noglasses_eyes.tar",
+      "size": 114237440,
+      "checksum": "md5:9a9295e571d803e138f9094a6f0331a3",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s011_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s013_blink_labels.csv",
+      "size": 255725,
+      "checksum": "md5:e220c8bccdf1b6c5a3886bfdb30a9d1f",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s013_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s013_noglasses_eyes.tar",
+      "size": 75264000,
+      "checksum": "md5:ad46bc84d80a35c57d36921f411cb5df",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s013_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s014_blink_labels.csv",
+      "size": 137850,
+      "checksum": "md5:7b3d85a970e90ca4627f2cac39d3a1e6",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s014_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s010_blink_labels.csv",
+      "size": 423625,
+      "checksum": "md5:4f89f810193adf22ec9f990a05d42bea",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s010_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s009_noglasses_eyes.tar",
+      "size": 31784960,
+      "checksum": "md5:7aad909fc39baaa4cbc53051d7d6c89f",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s009_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s000_noglasses_eyes.tar",
+      "size": 98887680,
+      "checksum": "md5:9c4591dd8eb1c6dced120f768c8acd23",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s000_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s009_blink_labels.csv",
+      "size": 107425,
+      "checksum": "md5:c740478ed59c9c5cf5e34144ab3ed272",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s009_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s014_noglasses_eyes.tar",
+      "size": 41082880,
+      "checksum": "md5:68c8282b56afa29fad7cfb50deb7b9cc",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s014_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s016_noglasses_eyes.tar",
+      "size": 36730880,
+      "checksum": "md5:d64f7e91f234ab3ac3ddbf19bbef427a",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s016_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s008_noglasses_eyes.tar",
+      "size": 50595840,
+      "checksum": "md5:91da9e6da1075e80f60307516055ee6c",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s008_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s016_blink_labels.csv",
+      "size": 116500,
+      "checksum": "md5:c449b5da2fee9ecc1c8cbb0f15d179f3",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s016_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s006_blink_labels.csv",
+      "size": 192750,
+      "checksum": "md5:b38f89d1ff9b83fe48eefb8e0a1169bd",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s006_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "rt_bene_subjects.csv",
+      "size": 1615,
+      "checksum": "md5:a07810daaf6d2053a9ed1f782e5f360c",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/rt_bene_subjects.csv/content"
+      }
+    },
+    {
+      "key": "s006_noglasses_eyes.tar",
+      "size": 57067520,
+      "checksum": "md5:01145fb0bd26b2fd1ce76d1a226832da",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s006_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s005_noglasses_eyes.tar",
+      "size": 43233280,
+      "checksum": "md5:691952ac7aeeddf355a390e18dc80bf4",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s005_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s005_blink_labels.csv",
+      "size": 138075,
+      "checksum": "md5:540aee0018730bff5594ae8f9b3181a2",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s005_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s015_noglasses_eyes.tar",
+      "size": 16506880,
+      "checksum": "md5:cc2547496bb28ed5298f11c587b67fc6",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s015_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s001_blink_labels.csv",
+      "size": 268375,
+      "checksum": "md5:e643663fe17a7def64b616b06be992ec",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s001_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s001_noglasses_eyes.tar",
+      "size": 72396800,
+      "checksum": "md5:63784833a779e48a670d183b387cc501",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s001_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s004_noglasses_eyes.tar",
+      "size": 34590720,
+      "checksum": "md5:9a31825d3446a3b25cf23160ec46be7a",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s004_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s002_blink_labels.csv",
+      "size": 242150,
+      "checksum": "md5:df2566fc9218ab81036342ce04d7f2f0",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s002_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s008_blink_labels.csv",
+      "size": 156625,
+      "checksum": "md5:039e95cff0b54b8dab95277ed84a2815",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s008_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s007_noglasses_eyes.tar",
+      "size": 15011840,
+      "checksum": "md5:7ca6f32635c4d8d70a075fd1bcd195a8",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s007_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s002_noglasses_eyes.tar",
+      "size": 69048320,
+      "checksum": "md5:4ae9f7dbd3ec23b9997bbbfa54e05f2b",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s002_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s015_blink_labels.csv",
+      "size": 55425,
+      "checksum": "md5:825af2e4609c3f1534438777fbf7c45e",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s015_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s007_blink_labels.csv",
+      "size": 48250,
+      "checksum": "md5:1b62a3a2c45efbd0af3ef36900151ead",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s007_blink_labels.csv/content"
+      }
+    },
+    {
+      "key": "s010_noglasses_eyes.tar",
+      "size": 140042240,
+      "checksum": "md5:c17f5ce5316cc74356ec09b17b46faac",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s010_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s003_noglasses_eyes.tar",
+      "size": 27545600,
+      "checksum": "md5:e5455af8d9acd1be8eb11118529b9a4e",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s003_noglasses_eyes.tar/content"
+      }
+    },
+    {
+      "key": "s003_blink_labels.csv",
+      "size": 86425,
+      "checksum": "md5:4523566e1784c65fea7d57c6465f0926",
+      "links": {
+        "self": "https://zenodo.org/api/records/3685316/files/s003_blink_labels.csv/content"
+      }
+    }
+  ],
+  "mrl": {
+    "url": "https://mrl.cs.vsb.cz/data/eyedataset/mrlEyes_2018_01.zip",
+    "bytes": 341866898
+  }
+}

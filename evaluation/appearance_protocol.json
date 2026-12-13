@@ -114,5 +114,6 @@
     "IR to RGB domain shift is explicitly reported",
     "RT-BENE no-glasses data does not independently validate eyewear performance",
     "MRL CNN reference has pretraining overlap; exclude it from primary MRL holdout claims"
-  ]
+  ],
+  "calibration_only_amendment": "After comparing calibration candidates only, freeze the best HOG candidate as an additional feature-ablation reference alongside selected and pixel_reference, because the selected model is itself the pixel reference. No held-out images decoded or RT-BENE test files acquired. No change to primary model selection, decision cutoff, split or sampling."
 }

@@ -1,0 +1,202 @@
+{
+  "rtbene_verified_sources": [
+    {
+      "name": "s000_blink_labels.csv",
+      "size": 335650,
+      "md5": "a2c04daa26f3d73b1b94c0a94c027755",
+      "publisher_md5": "a2c04daa26f3d73b1b94c0a94c027755"
+    },
+    {
+      "name": "s004_blink_labels.csv",
+      "size": 120375,
+      "md5": "ad56bd2935cb2fb13ae9d356db2fad2e",
+      "publisher_md5": "ad56bd2935cb2fb13ae9d356db2fad2e"
+    },
+    {
+      "name": "s000_noglasses_eyes.tar",
+      "size": 98887680,
+      "md5": "9c4591dd8eb1c6dced120f768c8acd23",
+      "publisher_md5": "9c4591dd8eb1c6dced120f768c8acd23"
+    },
+    {
+      "name": "s006_blink_labels.csv",
+      "size": 192750,
+      "md5": "b38f89d1ff9b83fe48eefb8e0a1169bd",
+      "publisher_md5": "b38f89d1ff9b83fe48eefb8e0a1169bd"
+    },
+    {
+      "name": "rt_bene_subjects.csv",
+      "size": 1615,
+      "md5": "a07810daaf6d2053a9ed1f782e5f360c",
+      "publisher_md5": "a07810daaf6d2053a9ed1f782e5f360c"
+    },
+    {
+      "name": "s006_noglasses_eyes.tar",
+      "size": 57067520,
+      "md5": "01145fb0bd26b2fd1ce76d1a226832da",
+      "publisher_md5": "01145fb0bd26b2fd1ce76d1a226832da"
+    },
+    {
+      "name": "s005_noglasses_eyes.tar",
+      "size": 43233280,
+      "md5": "691952ac7aeeddf355a390e18dc80bf4",
+      "publisher_md5": "691952ac7aeeddf355a390e18dc80bf4"
+    },
+    {
+      "name": "s005_blink_labels.csv",
+      "size": 138075,
+      "md5": "540aee0018730bff5594ae8f9b3181a2",
+      "publisher_md5": "540aee0018730bff5594ae8f9b3181a2"
+    },
+    {
+      "name": "s001_blink_labels.csv",
+      "size": 268375,
+      "md5": "e643663fe17a7def64b616b06be992ec",
+      "publisher_md5": "e643663fe17a7def64b616b06be992ec"
+    },
+    {
+      "name": "s001_noglasses_eyes.tar",
+      "size": 72396800,
+      "md5": "63784833a779e48a670d183b387cc501",
+      "publisher_md5": "63784833a779e48a670d183b387cc501"
+    },
+    {
+      "name": "s004_noglasses_eyes.tar",
+      "size": 34590720,
+      "md5": "9a31825d3446a3b25cf23160ec46be7a",
+      "publisher_md5": "9a31825d3446a3b25cf23160ec46be7a"
+    },
+    {
+      "name": "s002_blink_labels.csv",
+      "size": 242150,
+      "md5": "df2566fc9218ab81036342ce04d7f2f0",
+      "publisher_md5": "df2566fc9218ab81036342ce04d7f2f0"
+    },
+    {
+      "name": "s007_noglasses_eyes.tar",
+      "size": 15011840,
+      "md5": "7ca6f32635c4d8d70a075fd1bcd195a8",
+      "publisher_md5": "7ca6f32635c4d8d70a075fd1bcd195a8"
+    },
+    {
+      "name": "s002_noglasses_eyes.tar",
+      "size": 69048320,
+      "md5": "4ae9f7dbd3ec23b9997bbbfa54e05f2b",
+      "publisher_md5": "4ae9f7dbd3ec23b9997bbbfa54e05f2b"
+    },
+    {
+      "name": "s007_blink_labels.csv",
+      "size": 48250,
+      "md5": "1b62a3a2c45efbd0af3ef36900151ead",
+      "publisher_md5": "1b62a3a2c45efbd0af3ef36900151ead"
+    },
+    {
+      "name": "s003_noglasses_eyes.tar",
+      "size": 27545600,
+      "md5": "e5455af8d9acd1be8eb11118529b9a4e",
+      "publisher_md5": "e5455af8d9acd1be8eb11118529b9a4e"
+    },
+    {
+      "name": "s003_blink_labels.csv",
+      "size": 86425,
+      "md5": "4523566e1784c65fea7d57c6465f0926",
+      "publisher_md5": "4523566e1784c65fea7d57c6465f0926"
+    }
+  ],
+  "coverage": {
+    "train": {
+      "MRL": {
+        "samples": 2232,
+        "open": 832,
+        "closed": 1400,
+        "subjects": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "RTBENE": {
+        "samples": 1200,
+        "open": 600,
+        "closed": 600,
+        "subjects": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "MRL/glasses=0": {
+        "open": 742,
+        "closed": 1042
+      },
+      "MRL/glasses=1": {
+        "open": 90,
+        "closed": 358
+      },
+      "MRL/light=0": {
+        "open": 714,
+        "closed": 1237
+      },
+      "MRL/light=1": {
+        "open": 118,
+        "closed": 163
+      }
+    },
+    "validation": {
+      "MRL": {
+        "samples": 1125,
+        "open": 600,
+        "closed": 525,
+        "subjects": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "RTBENE": {
+        "samples": 400,
+        "open": 200,
+        "closed": 200,
+        "subjects": [
+          6,
+          7
+        ]
+      },
+      "MRL/glasses=0": {
+        "open": 555,
+        "closed": 475
+      },
+      "MRL/glasses=1": {
+        "open": 45,
+        "closed": 50
+      },
+      "MRL/light=0": {
+        "open": 324,
+        "closed": 170
+      },
+      "MRL/light=1": {
+        "open": 276,
+        "closed": 355
+      }
+    }
+  },
+  "no_test_cache": true,
+  "no_rtbene_test_downloads": true
+}
