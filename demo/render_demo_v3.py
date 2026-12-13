@@ -94,7 +94,8 @@ def main():
             paragraph(d,(50,530),'Goal: personalized fatigue monitoring. This version establishes integration and policy mechanisms. Real-driver fatigue prediction remains unvalidated.',90,26,GOLD)
         elif k==1:
             d.rounded_rectangle((46,190,820,602),radius=12,fill='#111e2e',outline='#344355')
-            quotes=['$ uname -a',uname,'','[Existing QNX dms_pipeline, original 52-frame clip]']+excerpt+['guest_exit_status = 0','52 JSONL rows retrieved and checked.']
+            quotes=['$ uname -a',uname,'']+excerpt+['guest_exit_status = 0']
+            assert all(not line or line in transcript for line in quotes)
             for j,s in enumerate(quotes[:14]):
                 d.text((62,208+j*27),s,font=MONO,fill=TEAL if 'exit_status' in s else FG)
             i=min(51,int(t*52));r=rows[i]

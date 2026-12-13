@@ -10,6 +10,6 @@
     21.1
   ],
   "voice": "Microsoft Zira Desktop, synthetic English narration",
-  "video_sha256": "f0289041a4f96ee1f31295e515e411c508dad354c0baad8286681ffc35f0a181",
+  "video_sha256": "15f2d784c1e84e27b9b3b2fd78528bd08fb66c97a894a99aed9c071e2594986f",
   "scope": "Fresh QNX guest replay plus labeled synthetic policy and retained host calibration results; no independent material accessed"
 }
