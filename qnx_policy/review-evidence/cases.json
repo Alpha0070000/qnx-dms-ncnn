@@ -1,0 +1,56 @@
+[
+  {
+    "name": "measured52",
+    "frames": 52,
+    "scope": "retained measured QNX fixture",
+    "input_sha256": "981f91491f1b481f66ec78a75aa1fea3cac62099a67b731a59348fd0a76b5f05"
+  },
+  {
+    "name": "synthetic300",
+    "frames": 300,
+    "scope": "synthetic policy case",
+    "input_sha256": "022c18b801c59b652bd281e1c33a7cfa82836a2c081e8ab75659f3f95367c4f7"
+  },
+  {
+    "name": "legacy300",
+    "frames": 300,
+    "scope": "synthetic policy case",
+    "input_sha256": "09a8809b5a07075f5d6cf62182bc08bddb381309c14429e93bfb2e9315c92a34"
+  },
+  {
+    "name": "gaps_unknown",
+    "frames": 900,
+    "scope": "synthetic policy case",
+    "input_sha256": "00118dcda7760547928b39b0b7012c1fc861ddb2466935fc88f74e5cc72cba58"
+  },
+  {
+    "name": "day_city",
+    "frames": 300,
+    "scope": "synthetic policy case",
+    "input_sha256": "01320ebcdb8952b36e66eb737e425461ba134bdab8330f79edddde693b8ff197"
+  },
+  {
+    "name": "unknown300",
+    "frames": 300,
+    "scope": "synthetic policy case",
+    "input_sha256": "3a17f4755eb7ba3463b06e7ff223d3b1a853b911cde3d796c20b967ba3dd2bf5"
+  },
+  {
+    "name": "night_city",
+    "frames": 300,
+    "scope": "synthetic policy case",
+    "input_sha256": "36561be6c07cd860e4df363053ff0cca62a89db965c299c0f3e87ee72f93939d"
+  },
+  {
+    "name": "day_hot",
+    "frames": 300,
+    "scope": "synthetic policy case",
+    "input_sha256": "18958cd1087d8141c42fef4e4c1617a9b21542e72203000c48f923bb05686ad3"
+  },
+  {
+    "name": "threshold_edge",
+    "frames": 300,
+    "scope": "synthetic policy case",
+    "input_sha256": "140d2a0888738a9df1c64a72a790bebfaeee771b2a29085910b772d9a341afb3"
+  }
+]

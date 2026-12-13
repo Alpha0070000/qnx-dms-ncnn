@@ -1,0 +1,9 @@
+Safety report [deterministic template; simulated trip and actuators]
+Frames: 300 | peak risk: 49.16/100 (f299 at 59.80s)
+Preventive alert: none | first sustained closure: none | lead: unavailable
+Tool calls: 0 (none)
+Strong warnings: none
+Observed recoveries after interventions: none
+Profile comparison: 100 min in night light on a 27 C highway trip vs 77.36 min predicted onset; exposure margin +22.64 min.
+Recovery records improved closure indicators after a simulated intervention in the replay.
+Presentation: eye state is an EAR trend with a quality flag; blink_count is experimental, not a validated blink-detection metric.
