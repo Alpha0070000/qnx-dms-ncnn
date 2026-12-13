@@ -1,0 +1,13 @@
+Guardian Agent connects perception on QNX eight to a personalized Python policy on the host. We distinguish measured telemetry, synthetic history, and simulated interventions. This offline prototype does not establish real world fatigue prediction.
+
+Here is a fresh run inside QNX eight, x eighty six sixty four. The existing pipeline processes the original fifty two public video frames and returns normally. We show condensed, verbatim S S H output, with the full command and log linked. This run uses QEMU T C G software emulation and scalar inference.
+
+The unchanged host presentation shows measured eye aspect ratio, an estimated eye state, and signal quality. Quality describes signal availability. Eye state accuracy remains unvalidated. These examples are retained host calibration outputs. Missing localization becomes unknown; incomplete paired eye signals become low. Blink counts remain experimental.
+
+Fourteen synthetic days and twenty eight trips produce a personal profile, seeded with measured QNX eye aspect ratio. It recovers injected night, heat, and road effects. Matching linear generation and learning demonstrates this synthetic mechanism. Real driver accuracy requires validation.
+
+Thirty eight calibration clips contained one hundred fifty three valid target blinks. Tracking removed false positives but lost true positives. C N N precision stayed below the fifty percent stop gate. We stopped counting optimization. These are calibration results; the new independent R G B holdout remains unused.
+
+This sixty second replay is entirely synthetic. After thirty seconds, the policy calls a reminder, simulated rest stop lookup, and cooling. A scripted reply defers escalation. Longer closure restores a strong warning. Reopening allows a downgrade, but proves no intervention benefit. Reports use deterministic templates.
+
+The public M I T repository contains our QNX adaptation, fresh runtime log, presentation code, negative results, and reproduction commands. This personal project uses public or synthetic inputs. Reliable fatigue detection and hardware performance still need validation.

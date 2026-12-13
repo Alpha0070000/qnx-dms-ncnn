@@ -1,0 +1,81 @@
+{
+  "ok": {
+    "source": "evaluation\\results\\rgb_sequence\\calibration_events\\104.jsonl",
+    "row": {
+      "frame": 0,
+      "timestamp_s": 0.0,
+      "ear": 0.2200297425456489,
+      "face_box": [
+        1232.474365,
+        394.076355,
+        1460.63916,
+        697.168152
+      ],
+      "face_count": 2,
+      "head_move": null,
+      "closed_probability": 3.604003495638608e-07,
+      "eye_probabilities": [
+        7.20771538453846e-07,
+        2.913380647839858e-11
+      ],
+      "eye_state": "open",
+      "blink_count": 0,
+      "blink_event": null,
+      "ear_trend": 0.2200297425456489,
+      "ear_state": "open",
+      "quality": "ok",
+      "blink_count_experimental": true
+    }
+  },
+  "low": {
+    "source": "evaluation\\results\\rgb_sequence\\calibration_events\\104.jsonl",
+    "row": {
+      "frame": 47,
+      "timestamp_s": 1.9602916666666665,
+      "ear": 0.15781238324739294,
+      "face_box": [
+        441.891205,
+        289.348206,
+        648.609497,
+        642.508179
+      ],
+      "face_count": 2,
+      "head_move": 736.8809197849196,
+      "closed_probability": null,
+      "eye_probabilities": [
+        0.9998370409011841,
+        null
+      ],
+      "eye_state": "unknown",
+      "blink_count": 0,
+      "blink_event": null,
+      "ear_trend": 0.15781238324739294,
+      "ear_state": "unknown",
+      "quality": "low",
+      "blink_count_experimental": true
+    }
+  },
+  "unknown": {
+    "source": "evaluation\\results\\rgb_sequence\\calibration_events\\175.jsonl",
+    "row": {
+      "frame": 1087,
+      "timestamp_s": 45.33695833333333,
+      "ear": null,
+      "face_box": null,
+      "face_count": 0,
+      "head_move": null,
+      "closed_probability": null,
+      "eye_probabilities": [
+        null,
+        null
+      ],
+      "eye_state": "unknown",
+      "blink_count": 25,
+      "blink_event": null,
+      "ear_trend": null,
+      "ear_state": "unknown",
+      "quality": "unknown",
+      "blink_count_experimental": true
+    }
+  }
+}

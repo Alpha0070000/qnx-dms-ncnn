@@ -1,0 +1,7 @@
+00:00 Personalized monitoring, explicit evidence
+00:17 Fresh execution inside QNX 8.0
+00:42 EAR trend and explicit signal quality
+01:10 A profile learned from synthetic history
+01:31 Latest RGB calibration failed the stop gate
+01:56 Closed-loop policy — SYNTHETIC replay
+02:26 Working integration, documented limits

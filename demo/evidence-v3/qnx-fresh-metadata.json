@@ -1,0 +1,39 @@
+{
+  "scope": "Fresh QNX QEMU TCG run of original 52-frame calibration clip; no new independent material",
+  "commands": [
+    {
+      "command": "uname -a",
+      "started_at_utc": "2026-12-13T14:34:38.103287+00:00",
+      "elapsed_wall_s": 0.40600000019185245,
+      "exit_status": 0
+    },
+    {
+      "command": "mkdir -p demo-recording-20261213",
+      "started_at_utc": "2026-12-13T14:34:51.247567+00:00",
+      "elapsed_wall_s": 0.21800000010989606,
+      "exit_status": 0
+    },
+    {
+      "command": "cd demo-recording-20261213 && ../submission-clean-20261210/dms_pipeline ../dms-sequence-validation/RFB-320.param ../dms-sequence-validation/RFB-320.bin ../dms-sequence-validation/pfld-sim.param ../dms-sequence-validation/pfld-sim.bin ../dms-sequence-validation/frames.bgr events.jsonl 0.291",
+      "started_at_utc": "2026-12-13T14:34:51.456081+00:00",
+      "elapsed_wall_s": 216.10999999986961,
+      "exit_status": 0
+    },
+    {
+      "command": "cd demo-recording-20261213 && wc -l events.jsonl && head -n 2 events.jsonl",
+      "started_at_utc": "2026-12-13T14:38:27.573287+00:00",
+      "elapsed_wall_s": 0.2190000000409782,
+      "exit_status": 0
+    }
+  ],
+  "assets_sha256": {
+    "submission-clean-20261210/dms_pipeline": "90141bebf4133a4f8ed3df2563d51f6fa1a6478b1de92fb94a0880227355cac4",
+    "dms-sequence-validation/frames.bgr": "c4f9aed0cee1e9462dec649c7b6bf772eadf378c4a77c02a107a86f52e3dccf5",
+    "dms-sequence-validation/RFB-320.param": "182288b3e1919b66d6de0a82c0e63f67eee09207d7c46f1d55144a03a751f980",
+    "dms-sequence-validation/RFB-320.bin": "4f2554426934e9623f0e25c0825c3a14e807277bdffba8ad69aa4881a935bf47",
+    "dms-sequence-validation/pfld-sim.param": "a7f08130dff4d611b0e2f2f155aa59213a9b18a3a7386ba0710e55602f633a04",
+    "dms-sequence-validation/pfld-sim.bin": "d9d3fe52bf40684aaa7792ea6a37d60929af7fd0e133a6bcd91d388245c4fb30"
+  },
+  "frames": 52,
+  "runtime": "QNX 8.0 x86_64, QEMU 11.0.3 TCG, existing scalar/SSE2 build, one ncnn thread"
+}
